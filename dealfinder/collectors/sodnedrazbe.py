@@ -36,6 +36,7 @@ def parse_rows(rows, source="sodnedrazbe", site_url="https://sodnedrazbe.si/", f
             if sid not in seen:
                 seen.add(sid)
                 subjects.append(it)
+        subjects.sort(key=lambda s: str(s.get("subjectId")))  # stabilen vrstni red med zagoni
         head = subjects[0]
         buildings = [s for s in subjects if _rel(s, "propertyKindRelation") != "Zemljiška parcela"]
         parcels = [s for s in subjects if _rel(s, "propertyKindRelation") == "Zemljiška parcela"]
@@ -83,7 +84,7 @@ def parse_rows(rows, source="sodnedrazbe", site_url="https://sodnedrazbe.si/", f
                 area_m2=area,
                 land_m2=land,
                 year_built=main.get("constructionYear"),
-                price=to_float(head.get("startingPrice")),
+                price=max((to_float(s.get("startingPrice")) or 0 for s in subjects), default=0) or None,
                 estimated_price=est,
                 seller=_rel(head, "courtRelation") or (f"org. {head['organization']}" if head.get("organization") else ""),
                 description=" | ".join(descs)[:2000],

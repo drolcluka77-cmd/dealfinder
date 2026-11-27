@@ -188,3 +188,15 @@ def test_backoff_on_429(monkeypatch):
     slept = []
     monkeypatch.setattr(base.time, "sleep", lambda s: slept.append(s))
     assert c.fetch("https://www.gohome.si/x") == "ok" and slept == [1, 1]
+
+
+def test_gohome_partial_when_page_cap(monkeypatch):
+    from dealfinder.collectors.gohome import GoHomeCollector
+    html = (FX / "gohome_list.html").read_text().replace(
+        "<ul", '<p>Za iskalni niz "hiša" je bilo najdenih 1.739 nepremičninskih oglasov</p><ul', 1
+    ).replace('rel="next"', "")
+    c = GoHomeCollector(paths=["/nepremicnine/hisa"], delay=0)
+    monkeypatch.setattr(c, "allowed", lambda u: True)
+    monkeypatch.setattr(c, "fetch", lambda u: html)
+    res = c.collect()
+    assert len(res.listings) == 3 and not res.complete and "3 od 1739" in res.error

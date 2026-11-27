@@ -84,6 +84,15 @@ def parse_list_page(html):
     return out, (urljoin(BASE, nxt["href"]) if nxt else None)
 
 
+TOTAL_RE = re.compile(r"najden\w*\s+([\d.]+)\s+nepremi", re.I)
+
+
+def parse_total(html):
+    """'... je bilo najdenih 1.739 nepremičninskih oglasov' -> 1739"""
+    m = TOTAL_RE.search(BeautifulSoup(html, "lxml").get_text(" ", strip=True))
+    return int(m.group(1).replace(".", "")) if m else None
+
+
 class GoHomeCollector(Collector):
     name = "gohome"
 
@@ -99,7 +108,7 @@ class GoHomeCollector(Collector):
     def collect(self):
         found, complete, error = {}, True, None
         for path in self.paths:
-            url, n = urljoin(BASE, path), 0
+            url, n, total, got = urljoin(BASE, path), 0, None, 0
             while url:
                 n += 1
                 if self.max_pages and n > self.max_pages:
@@ -109,12 +118,22 @@ class GoHomeCollector(Collector):
                     error, complete = f"robots.txt ne dovoli {url}", False
                     break
                 try:
-                    items, url = parse_list_page(self.fetch(url))
+                    html = self.fetch(url)
+                    items, url = parse_list_page(html)
                 except (Blocked, requests.RequestException) as e:
                     error, complete = str(e), False
                     break
+                if total is None:
+                    total = parse_total(html)
                 for it in items:
+                    if it.source_id not in found:
+                        got += 1
                     found[it.source_id] = it
                 if not items:
                     break
+            # GoHome pokaže največ ~20 strani: zajem je celoten le, če smo dobili (skoraj) vse
+            if total is None or got < 0.95 * total:
+                complete = False
+                if total and not error:
+                    error = f"{path}: zajetih {got} od {total} (omejitev strani)"
         return CollectResult(self.name, list(found.values()), complete=complete, error=error)
