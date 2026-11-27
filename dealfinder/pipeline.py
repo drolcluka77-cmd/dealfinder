@@ -75,6 +75,8 @@ def ingest(db, result, now=None):
         "INSERT INTO runs (source, started_at, n_listings, complete, error) VALUES (?, ?, ?, ?, ?)",
         (result.source, now, len(result.listings), int(result.complete), result.error),
     )
+    # isti oglas večkrat v enem zajemu -> obdrži zadnjega
+    result.listings = list({l.source_id: l for l in result.listings}.values())
     stats = {"new": 0, "price_drop": 0, "price_up": 0, "returned": 0, "removed": 0, "relisted": 0, "cross_posted": 0}
 
     for lst in result.listings:

@@ -256,3 +256,25 @@ def test_pvp_collect_paginates(monkeypatch):
     monkeypatch.setattr(c, "fetch", fake)
     res = c.collect()
     assert calls == [("Umbria", 0), ("Toscana", 0)] and res.complete and len(res.listings) == 4
+
+
+def test_fina_merges_duplicate_rows():
+    from dealfinder.collectors.fina import parse_csv
+    text = (FX / "fina_ocevidnik.csv").read_text(encoding="utf-8")
+    lines = text.strip().split("\n")
+    dup = next(l for l in lines if '"58903"' in l).replace("89500.00", "12000.00").replace('"1.00";"1.00"', '"5.00";"5.00"')
+    ls = parse_csv("\n".join(lines + [dup]), today="2026-11-27")
+    one = [l for l in ls if l.source_id == "58903"]
+    assert len(one) == 1 and one[0].price == 5.0 and one[0].estimated_price == 89500.0
+
+
+def test_duplicates_in_one_run_do_not_create_price_events(db):
+    s = ingest(db, CollectResult("x", [L("1", 100, source="x"), L("1", 90, source="x")], True), iso(T0))
+    assert s["new"] == 1 and s["price_drop"] == 0
+    # stari artefakt v bazi se ob init_schema pobriše
+    lid = db.one("SELECT id, property_id, first_seen FROM listings WHERE source_id='1'")
+    db.execute("INSERT INTO events (listing_id, property_id, at, kind, old_value, new_value) VALUES (?,?,?,?,?,?)",
+               (lid["id"], lid["property_id"], lid["first_seen"], "price_drop", 100, 90))
+    db.commit()
+    db.init_schema()
+    assert db.one("SELECT COUNT(*) AS n FROM events WHERE kind='price_drop'")["n"] == 0

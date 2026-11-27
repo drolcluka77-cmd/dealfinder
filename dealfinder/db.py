@@ -67,4 +67,10 @@ class DB:
                 lines = [ln for ln in stmt.splitlines() if not ln.strip().startswith("--")]
                 if "".join(lines).strip():
                     self.execute("\n".join(lines))
+        # Sprememba cene ob istem času kot prvo opažanje je artefakt podvojenih
+        # vrstic v enem zajemu (ne pravo znižanje) -> pobriši
+        self.execute(
+            "DELETE FROM events WHERE kind IN ('price_drop', 'price_up') AND EXISTS ("
+            "SELECT 1 FROM listings l WHERE l.id = events.listing_id AND l.first_seen = events.at)"
+        )
         self.commit()

@@ -54,7 +54,7 @@ def parse_csv(text, today=None):
         if (r.get("Vrsta predmeta prodaje") or "").strip().lower() != "nekretnina":
             continue
         end = (r.get("Datum i vrijeme završetka nadmetanja") or "").strip()
-        if end and end[:10] < today:
+        if not end or end[:10] < today:
             continue
         opis = (r.get("Opis") or "").strip()
         nap = (r.get("Napomena uz detalje predmeta prodaje") or "").strip()
@@ -104,7 +104,27 @@ def parse_csv(text, today=None):
                 },
             )
         )
-    return out
+    return merge_by_id(out)
+
+
+def merge_by_id(listings):
+    """Isto nadmetanje ima lahko več vrstic (več predmetov) -> ena na ID."""
+    by = {}
+    for l in listings:
+        if l.source_id not in by:
+            by[l.source_id] = l
+            continue
+        a = by[l.source_id]
+        a.price = max(x for x in (a.price, l.price, 0) if x is not None) or None
+        a.estimated_price = max(x for x in (a.estimated_price, l.estimated_price, 0) if x is not None) or None
+        a.area_m2 = a.area_m2 or l.area_m2
+        a.land_m2 = a.land_m2 or l.land_m2
+        if l.description and l.description not in a.description:
+            a.description = (a.description + " | " + l.description)[:1200]
+        a.extra["occupied"] = a.extra.get("occupied") or l.extra.get("occupied")
+        if l.share != "1/1":
+            a.share = l.share
+    return list(by.values())
 
 
 class FinaCollector(Collector):
