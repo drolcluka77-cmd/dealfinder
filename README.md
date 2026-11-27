@@ -1,0 +1,99 @@
+# Dealfinder – iskalnik distressed nepremičninskih priložnosti (MVP)
+
+Vsak dan zajame sodne dražbe in oglase z Nepremicnine.net. Beleži zgodovino
+(prvič/zadnjič opaženo, spremembe cene, umike, ponovne objave) in združi isti
+objekt iz več oglasov. Vsakemu objektu izračuna **distress score** (0–100),
+ob ponedeljkih pa pošlje digest z najboljšimi kandidati do `MAX_PRICE`.
+
+## Viri
+
+| Vir | Kako | Pokritost |
+|---|---|---|
+| **SodneDrazbe.si** | javni JSON API, ki ga uporablja stran (`api.sodnedrazbe.si/public/publication/list`) | vse objave nepremičnin (izvršbe + stečaji), ~600 objav |
+| **Nepremicnine.net** | HTML seznam kategorij (kartice `.property-box`), upošteva robots.txt, 4 s zamika | privzeto prvih 40 strani kategorije »hiša« |
+
+Iz Nepremicnine.net se hranijo le povezava in osnovna dejstva (cena, m², leto,
+kraj, prodajalec, kratek povzetek). Ne hranijo se slike in celotni opisi.
+
+## Distress score
+
+| Signal | Točke |
+|---|---|
+| sodna dražba / stečajna prodaja | +30 |
+| 2. prodaja / 3. ali kasnejša | +10 / +20 |
+| izklicna cena ≤70 % / ≤50 % ocenjene vrednosti | +15 / +25 |
+| cena znižana ≥10 % / ≥20 % (od prvega opažanja, tudi čez ponovne objave) | +10 / +20 |
+| ≥2 znižanji | +5 |
+| opažen ≥90 / ≥180 dni (`LONG_DAYS`) | +10 / +15 |
+| ponovno objavljen pod novim ID-jem | +10 |
+| na več portalih | +5 |
+| distress ključne besede (SLO/IT/HR/FR) | +10 |
+| fit ključne besede (grad, dvorec, posestvo, castello …) | +5 |
+| €/m² pod 60 % / 75 % mediane kraja (≥5 primerjav) | +15 / +8 |
+| **kazen:** le solastniški delež (npr. 1/8) | −25 |
+| **kazen:** samo zemljišče brez objekta | −10 |
+
+Uteži so v `dealfinder/scoring.py`, ključne besede v `dealfinder/config.py`.
+
+## Lokalno
+
+```bash
+pip install -r requirements.txt
+python -m dealfinder init
+python -m dealfinder collect --source sodnedrazbe
+python -m dealfinder collect --source nepremicnine
+python -m dealfinder score
+python -m dealfinder top --limit 20
+python -m dealfinder digest --out digest.html     # --send za pošiljanje
+python -m dealfinder export --out kandidati.csv   # za Excel / Sheets
+python -m dealfinder deal add --property 12 --stage desk_check --note "preveri ZK in bremena"
+python -m dealfinder deal list
+python -m pytest -q
+```
+
+Brez `DATABASE_URL` se uporabi lokalna datoteka `dealfinder.db` (SQLite).
+
+## Railway
+
+1. Nov projekt → **Deploy from GitHub repo** (ali `railway up` iz te mape).
+2. **+ New → Database → PostgreSQL**. V servisu dealfinder dodaj spremenljivko
+   `DATABASE_URL = ${{Postgres.DATABASE_URL}}`.
+3. Spremenljivke:
+   - `DIGEST_TO` – tvoj e-mail (več naslovov ločiš z vejico)
+   - `DIGEST_FROM` – preverjen pošiljatelj v Brevu
+   - `BREVO_API_KEY` – ali namesto tega `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`
+   - po želji `MAX_PRICE` (500000), `MIN_SCORE` (35), `LONG_DAYS` (90),
+     `NEPREMICNINE_MAX_PAGES` (40), `NEPREMICNINE_CATEGORIES` (seznam URL-jev, ločenih z vejico)
+4. `railway.json` nastavi cron `15 5 * * *` (UTC, približno 6:15 po našem času):
+   vsak dan zajem in score, ob ponedeljkih še digest.
+
+Ročni zagon na Railwayu: `railway run python -m dealfinder top`.
+
+## Omejitve in naslednji koraki
+
+- **Nepremicnine.net lahko blokira strežniške IP-je.** Zajem se ob 403/429
+  ustavi in zabeleži napako v tabeli `runs`, umaknjeni oglasi se v tem primeru
+  ne označijo. Če se blokade ponavljajo, preveri pogoje uporabe portala in
+  zaprosi za dostop, ali uporabi e-poštna obvestila portala kot vir.
+- SodneDrazbe.si nima neposredne povezave na posamezno objavo, zato digest
+  izpiše **ID objave** in opravilno številko (npr. `St 875/2024`). Po njem
+  iščeš na strani.
+- Pri dražbah vedno preveri ZK, bremena, solastniški delež, varščino in rok prijave.
+- Naslednji viri: PVP / astegiudiziarie.it (IT), FINA e-Dražbe (HR),
+  Immobiliare/Casa.it, Njuškalo. Vsak je nov razred v `dealfinder/collectors/`
+  z metodo `collect()`, ki vrne `CollectResult`.
+- Deduplikacija je namenoma konzervativna (kraj + površina ±3 % + zemljišče ±10 %
+  ali koordinate <400 m). Podobnost slik je za 2. fazo.
+
+## Struktura
+
+```
+dealfinder/
+  collectors/   sodnedrazbe.py, nepremicnine.py, base.py
+  pipeline.py   zapis, posnetki, dogodki, dedupe
+  scoring.py    distress score + mediane €/m²
+  digest.py     besedilo/HTML + pošiljanje (Brevo / SMTP)
+  schema.sql    properties, listings, snapshots, events, runs, deals
+  __main__.py   CLI
+tests/          parserji na resničnih vzorcih + celoten tok
+```

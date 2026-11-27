@@ -1,0 +1,130 @@
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
+
+from dealfinder import digest, scoring
+from dealfinder.collectors.base import CollectResult, Listing
+from dealfinder.collectors.nepremicnine import NepremicnineCollector, parse_list_page
+from dealfinder.collectors.sodnedrazbe import parse_rows
+from dealfinder.db import DB
+from dealfinder.pipeline import ingest, is_same_property
+
+FX = Path(__file__).parent / "fixtures"
+CAT = "https://www.nepremicnine.net/oglasi-prodaja/slovenija/hisa/"
+T0 = datetime(2026, 6, 1, 6, tzinfo=timezone.utc)
+
+
+def iso(dt):
+    return dt.replace(microsecond=0).isoformat()
+
+
+@pytest.fixture
+def db():
+    d = DB("sqlite:///:memory:")
+    d.init_schema()
+    yield d
+    d.close()
+
+
+def L(sid, price, **kw):
+    base = dict(source="nepremicnine", source_id=sid, url=f"https://x/{sid}", title="KAMNIK, CENTER",
+                city="Kamnik", area_m2=250, land_m2=900, property_type="Hiša, Samostojna")
+    base.update(kw)
+    return Listing(price=price, **base)
+
+
+# --- parserji ---------------------------------------------------------------
+def test_parse_nepremicnine():
+    items, pages = parse_list_page((FX / "nepremicnine_list.html").read_text(), CAT)
+    assert [i.source_id for i in items] == ["7526790", "6387983", "6462270"]
+    b = items[1]
+    assert (b.price, b.area_m2, b.land_m2, b.year_built, b.city) == (395000, 400, 700, 1800, "Bodešče")
+    assert pages == {2, 3}
+
+
+def test_parse_sodnedrazbe():
+    data = json.loads((FX / "sodnedrazbe_list.json").read_text())
+    ls = {l.source_id: l for l in parse_rows(data["list"])}
+    nov = ls["20261127-0101-001"]          # hiša + parcela v paketu, 11. prodaja
+    assert nov.is_forced_sale and nov.sale_round == 11
+    assert nov.area_m2 == pytest.approx(54.6) and nov.land_m2 == 1792
+    assert nov.estimated_price == 63140 and nov.price == pytest.approx(20223.36)
+    prag = ls["20261126-0101-002"]         # ocena celote, ne seštevek
+    assert prag.estimated_price == 19300 and prag.share == "11/80"
+
+
+# --- pipeline ---------------------------------------------------------------
+def test_price_drop_remove_relist_and_score(db):
+    # dan 0: dva oglasa, zajem celoten
+    ingest(db, CollectResult("nepremicnine", [L("1", 400000), L("2", 300000, city="Bled", title="BLED", area_m2=120)], True), iso(T0))
+    # dan 30: znižanje
+    ingest(db, CollectResult("nepremicnine", [L("1", 340000), L("2", 300000, city="Bled", title="BLED", area_m2=120)], True), iso(T0 + timedelta(30)))
+    # dan 60: oglas 1 izgine
+    s = ingest(db, CollectResult("nepremicnine", [L("2", 300000, city="Bled", title="BLED", area_m2=120)], True), iso(T0 + timedelta(60)))
+    assert s["removed"] == 1
+    # dan 100: isti objekt pod novim ID-jem in nižjo ceno
+    s = ingest(db, CollectResult("nepremicnine", [L("9", 299000, description="Nujno prodam"), L("2", 300000, city="Bled", title="BLED", area_m2=120)], True), iso(T0 + timedelta(100)))
+    assert s["relisted"] == 1
+
+    pids = {r["property_id"] for r in db.all("SELECT property_id FROM listings WHERE source_id IN ('1','9')")}
+    assert len(pids) == 1, "ponovna objava mora biti isti objekt"
+
+    scoring.score_all(db, now=T0 + timedelta(100))
+    top = scoring.top_candidates(db, min_score=0)
+    best = top[0]
+    assert best["source_id"] == "9"
+    txt = " ".join(best["reasons"])
+    assert "znižana za 25%" in txt and "ponovno objavljen" in txt and "opažen 100 dni" in txt and "nujno" in txt
+
+
+def test_partial_run_does_not_remove(db):
+    ingest(db, CollectResult("nepremicnine", [L("1", 1), L("2", 2, city="X")], True), iso(T0))
+    s = ingest(db, CollectResult("nepremicnine", [L("1", 1)], False), iso(T0 + timedelta(1)))
+    assert s["removed"] == 0
+
+
+def test_cross_post_detected(db):
+    ingest(db, CollectResult("nepremicnine", [L("1", 200000)], True), iso(T0))
+    s = ingest(db, CollectResult("other", [L("A", 210000, source="other", title="Kamnik center")], True), iso(T0))
+    assert s["cross_posted"] == 1
+
+
+def test_not_same_when_area_differs():
+    a = dict(area_m2=200, land_m2=800, city_norm="kamnik", title="a")
+    assert not is_same_property(a, dict(a, area_m2=240))
+    assert is_same_property(a, dict(a, area_m2=203))
+
+
+def test_auction_scoring_and_digest(db, monkeypatch):
+    data = json.loads((FX / "sodnedrazbe_list.json").read_text())
+    ingest(db, CollectResult("sodnedrazbe", parse_rows(data["list"]), True), iso(T0))
+    scoring.score_all(db, now=T0)
+    top = scoring.top_candidates(db, min_score=0, limit=100)
+    by = {t["source_id"]: t for t in top}
+    nov = by["20261127-0101-001"]
+    assert nov["score"] >= 75  # dražba + 11. prodaja + 32 % ocene
+    # solastniški delež kaznovan
+    assert by["20261126-0101-002"]["score"] < nov["score"]
+    assert any("solastniški" in r for r in by["20261126-0101-002"]["reasons"])
+
+    d = digest.build(db, days=7, now=T0 + timedelta(1))
+    assert "Novinci 42" in d["text"] and "<table" in d["html"]
+    assert "DIGEST_TO" in digest.send(d) or "ni" in digest.send(d)
+
+
+def test_collector_paginates(monkeypatch):
+    html = (FX / "nepremicnine_list.html").read_text()
+    calls = []
+
+    c = NepremicnineCollector(categories=[CAT], max_pages=0, delay=0)
+    monkeypatch.setattr(c, "allowed", lambda url: True)
+
+    def fake(url):
+        calls.append(url)
+        return html if not url.endswith("/3/") else html.replace('href="/oglasi-prodaja/slovenija/hisa/3/"', "")
+    monkeypatch.setattr(c, "fetch", fake)
+    res = c.collect()
+    assert calls == [CAT, CAT + "2/", CAT + "3/"]
+    assert res.complete and len(res.listings) == 3

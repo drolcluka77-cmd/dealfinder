@@ -1,0 +1,149 @@
+"""Distress score 0–100 na objekt (property) + razlogi v slovenščini."""
+import json
+import statistics
+from datetime import datetime, timezone
+
+from . import config
+from .util import norm_text, now_iso, parse_iso, share_is_full
+
+
+def _has_kw(text, words):
+    t = norm_text(text)
+    return [w for w in words if w in t]
+
+
+def price_per_m2_medians(db):
+    """mediana €/m² po kraju (aktivni oglasi z objektom, ne dražbe)."""
+    rows = db.all(
+        "SELECT city_norm, price, area_m2 FROM listings WHERE status = 'active' AND is_forced_sale = 0 "
+        "AND price > 0 AND area_m2 >= 30"
+    )
+    by_city = {}
+    for r in rows:
+        by_city.setdefault(r["city_norm"], []).append(r["price"] / r["area_m2"])
+    return {c: statistics.median(v) for c, v in by_city.items() if len(v) >= 5}
+
+
+def score_property(listings, events, medians, now=None):
+    now = now or datetime.now(timezone.utc)
+    pts, why = 0, []
+
+    def add(p, reason):
+        nonlocal pts
+        pts += p
+        why.append(f"{'+' if p >= 0 else ''}{p} {reason}")
+
+    active = [l for l in listings if l["status"] == "active"] or listings
+    best = min(active, key=lambda l: l["price"] or 1e18)
+
+    # 1) prisilna prodaja
+    forced = [l for l in active if l["is_forced_sale"]]
+    if forced:
+        f = forced[0]
+        add(30, "sodna dražba / stečajna prodaja")
+        rnd = f.get("sale_round") or 1
+        if rnd >= 3:
+            add(20, f"že {rnd}. prodaja")
+        elif rnd == 2:
+            add(10, "2. prodaja")
+        if f.get("estimated_price") and f.get("price"):
+            ratio = f["price"] / f["estimated_price"]
+            if ratio <= 0.5:
+                add(25, f"izklicna cena {ratio:.0%} ocenjene vrednosti")
+            elif ratio <= 0.7:
+                add(15, f"izklicna cena {ratio:.0%} ocenjene vrednosti")
+
+    # 2) znižanja cene
+    drops = [e for e in events if e["kind"] == "price_drop"]
+    first_prices = [e["new_value"] for e in events if e["kind"] == "new" and e["new_value"]]
+    if first_prices and best.get("price"):
+        cut = 1 - best["price"] / max(first_prices)
+        if cut >= 0.2:
+            add(20, f"cena znižana za {cut:.0%}")
+        elif cut >= 0.1:
+            add(10, f"cena znižana za {cut:.0%}")
+    if len(drops) >= 2:
+        add(5, f"{len(drops)}× znižanje cene")
+
+    # 3) čas na trgu (lastno opažanje)
+    first_seen = min(parse_iso(l["first_seen"]) for l in listings)
+    days = (now - first_seen).days
+    if not forced:
+        if days >= 2 * config.LONG_DAYS:
+            add(15, f"opažen {days} dni")
+        elif days >= config.LONG_DAYS:
+            add(10, f"opažen {days} dni")
+
+    # 4) ponovne objave / več virov
+    if any(e["kind"] == "relisted" for e in events):
+        add(10, "ponovno objavljen")
+    if len({l["source"] for l in listings}) > 1:
+        add(5, "na več portalih")
+
+    # 5) ključne besede
+    text = " ".join(f"{l.get('title', '')} {l.get('description', '')}" for l in listings)
+    kws = _has_kw(text, config.DISTRESS_KEYWORDS)
+    if kws and not forced:
+        add(10, "ključne besede: " + ", ".join(kws[:3]))
+    fit = _has_kw(text + " " + " ".join(l.get("property_type") or "" for l in listings), config.FIT_KEYWORDS)
+    if fit:
+        add(5, "tip/fit: " + ", ".join(fit[:3]))
+
+    # 6) €/m² pod mediano kraja
+    if best.get("price") and (best.get("area_m2") or 0) >= 30:
+        med = medians.get(best.get("city_norm"))
+        if med:
+            r = (best["price"] / best["area_m2"]) / med
+            if r < 0.6:
+                add(15, f"€/m² {r:.0%} mediane kraja")
+            elif r < 0.75:
+                add(8, f"€/m² {r:.0%} mediane kraja")
+
+    # kazni
+    if any(not share_is_full(l.get("share")) for l in active):
+        add(-25, f"le solastniški delež ({next(l['share'] for l in active if not share_is_full(l.get('share')))})")
+    is_land = all("zemlji" in norm_text(l.get("property_type")) for l in active)
+    if is_land and not any((l.get("area_m2") or 0) > 0 for l in active):
+        add(-10, "samo zemljišče, brez objekta")
+
+    return max(0, min(100, pts)), why
+
+
+def score_all(db, now=None):
+    now_dt = parse_iso(now) if isinstance(now, str) else (now or datetime.now(timezone.utc))
+    medians = price_per_m2_medians(db)
+    props = db.all("SELECT id FROM properties")
+    for p in props:
+        listings = db.all("SELECT * FROM listings WHERE property_id = ?", (p["id"],))
+        if not listings:
+            continue
+        events = db.all("SELECT * FROM events WHERE property_id = ? ORDER BY at", (p["id"],))
+        s, why = score_property(listings, events, medians, now_dt)
+        db.execute(
+            "UPDATE properties SET score = ?, score_reasons = ?, scored_at = ? WHERE id = ?",
+            (s, json.dumps(why, ensure_ascii=False), now_iso(), p["id"]),
+        )
+    db.commit()
+    return len(props)
+
+
+def top_candidates(db, limit=25, max_price=None, min_score=None, active_only=True):
+    max_price = config.MAX_PRICE if max_price is None else max_price
+    min_score = config.MIN_SCORE if min_score is None else min_score
+    rows = db.all(
+        "SELECT p.id AS property_id, p.score, p.score_reasons, l.* FROM properties p "
+        "JOIN listings l ON l.property_id = p.id "
+        "WHERE p.score >= ? AND l.price <= ? " + ("AND l.status = 'active' " if active_only else "")
+        + "ORDER BY p.score DESC, l.price ASC",
+        (min_score, max_price),
+    )
+    seen, out = set(), []
+    for r in rows:
+        if r["property_id"] in seen:
+            continue
+        seen.add(r["property_id"])
+        r["reasons"] = json.loads(r.pop("score_reasons") or "[]")
+        out.append(r)
+        if len(out) >= limit:
+            break
+    return out

@@ -1,0 +1,2791 @@
+{
+ "pagination": {
+  "countAll": 586,
+  "offset": 0,
+  "limit": 40
+ },
+ "list": [
+  {
+   "id": "c6400909-2e23-4ac1-aa1a-72f1f47691f0",
+   "publicationId": "20261127-0101-001",
+   "status": "waiting_start",
+   "isResale": true,
+   "saleSequenceNumber": "11",
+   "publicationAt": "2026-11-27T07:40:42Z",
+   "saleStartAt": "2026-12-10T11:00:00Z",
+   "saleEndAt": null,
+   "caseNumber": 875,
+   "caseYear": 2024,
+   "insolvencyAdmin": "Špela Kocjančič",
+   "area": "1792",
+   "constructionYear": null,
+   "startingPrice": "20223.36",
+   "estimatedPrice": "5140",
+   "subjectEstimatedPrice": "5140",
+   "securityPrice": "2022.34",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "NOVINCI",
+   "cadastralMunicipalityCode": "339",
+   "parcelNumber": "949/4",
+   "description": null,
+   "label": null,
+   "subjectId": "73b201f7-7869-4fdd-9851-e7f555864ffe",
+   "procedureTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Postopek zaradi insolventnosti in prisilnega prenehanja"
+   },
+   "courtRelation": {
+    "valueCode": "S12",
+    "valueContent": "Okrožno sodišče na Ptuju"
+   },
+   "registerTypeRelation": {
+    "valueCode": "st",
+    "valueContent": "St"
+   },
+   "saleFormRelation": {
+    "valueCode": "01",
+    "valueContent": "Klasična prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Prodaja več stvari (paketno)"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "Novinci 42",
+    "houseNumber": "42",
+    "zip": "2255",
+    "city": "Vitomarci",
+    "latitude": "46.531559",
+    "longitude": "15.97322"
+   }
+  },
+  {
+   "id": "c6400909-2e23-4ac1-aa1a-72f1f47691f0",
+   "publicationId": "20261127-0101-001",
+   "status": "waiting_start",
+   "isResale": true,
+   "saleSequenceNumber": "11",
+   "publicationAt": "2026-11-27T07:40:42Z",
+   "saleStartAt": "2026-12-10T11:00:00Z",
+   "saleEndAt": null,
+   "caseNumber": 875,
+   "caseYear": 2024,
+   "insolvencyAdmin": "Špela Kocjančič",
+   "area": "54.60",
+   "constructionYear": null,
+   "startingPrice": "20223.36",
+   "estimatedPrice": "58000",
+   "subjectEstimatedPrice": "58000",
+   "securityPrice": "2022.34",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "NOVINCI",
+   "cadastralMunicipalityCode": "339",
+   "parcelNumber": null,
+   "description": null,
+   "label": null,
+   "subjectId": "97d9ad75-0cc8-45a6-8e8c-e5f49831b87d",
+   "procedureTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Postopek zaradi insolventnosti in prisilnega prenehanja"
+   },
+   "courtRelation": {
+    "valueCode": "S12",
+    "valueContent": "Okrožno sodišče na Ptuju"
+   },
+   "registerTypeRelation": {
+    "valueCode": "st",
+    "valueContent": "St"
+   },
+   "saleFormRelation": {
+    "valueCode": "01",
+    "valueContent": "Klasična prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Prodaja več stvari (paketno)"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Hiše"
+   },
+   "propertyKindRelation": {
+    "valueCode": "02",
+    "valueContent": "Stavba"
+   },
+   "roomsRelation": {
+    "valueCode": "04",
+    "valueContent": "2-sobno"
+   },
+   "address": {
+    "street": "Novinci 42",
+    "houseNumber": "42",
+    "zip": "2255",
+    "city": "Vitomarci",
+    "latitude": "46.531559",
+    "longitude": "15.97322"
+   }
+  },
+  {
+   "id": "6e4792e6-69d9-4338-81f2-78562731a207",
+   "publicationId": "20261126-0101-002",
+   "status": "waiting_start",
+   "isResale": false,
+   "saleSequenceNumber": "5",
+   "publicationAt": "2026-11-26T18:50:35Z",
+   "saleStartAt": "2026-12-22T14:30:00Z",
+   "saleEndAt": null,
+   "caseNumber": 2082,
+   "caseYear": 2025,
+   "insolvencyAdmin": "Ervin Novak",
+   "area": "2279",
+   "constructionYear": null,
+   "startingPrice": "12700.00",
+   "estimatedPrice": "19300.00",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "1270.00",
+   "shareInTheBasicLegalPosition": "11/80",
+   "cadastralMunicipalityName": "GAJ",
+   "cadastralMunicipalityCode": "2661",
+   "parcelNumber": "599/1",
+   "description": null,
+   "label": null,
+   "subjectId": "20807468-ffe3-4a01-a15b-2d4603e94523",
+   "procedureTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Postopek zaradi insolventnosti in prisilnega prenehanja"
+   },
+   "courtRelation": {
+    "valueCode": "S04",
+    "valueContent": "Okrožno sodišče v Mariboru"
+   },
+   "registerTypeRelation": {
+    "valueCode": "st",
+    "valueContent": "St"
+   },
+   "saleFormRelation": {
+    "valueCode": "01",
+    "valueContent": "Klasična prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "Travniška ulica",
+    "houseNumber": "9",
+    "zip": "2331",
+    "city": "Pragersko",
+    "latitude": "46.390145",
+    "longitude": "15.664331"
+   }
+  },
+  {
+   "id": "6e4792e6-69d9-4338-81f2-78562731a207",
+   "publicationId": "20261126-0101-002",
+   "status": "waiting_start",
+   "isResale": false,
+   "saleSequenceNumber": "5",
+   "publicationAt": "2026-11-26T18:50:35Z",
+   "saleStartAt": "2026-12-22T14:30:00Z",
+   "saleEndAt": null,
+   "caseNumber": 2082,
+   "caseYear": 2025,
+   "insolvencyAdmin": "Ervin Novak",
+   "area": "1074",
+   "constructionYear": null,
+   "startingPrice": "12700.00",
+   "estimatedPrice": "19300.00",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "1270.00",
+   "shareInTheBasicLegalPosition": "11/80",
+   "cadastralMunicipalityName": "GAJ",
+   "cadastralMunicipalityCode": "2661",
+   "parcelNumber": "*154",
+   "description": null,
+   "label": null,
+   "subjectId": "038bb577-c7c0-4e06-9acb-75a3f5ddb2ff",
+   "procedureTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Postopek zaradi insolventnosti in prisilnega prenehanja"
+   },
+   "courtRelation": {
+    "valueCode": "S04",
+    "valueContent": "Okrožno sodišče v Mariboru"
+   },
+   "registerTypeRelation": {
+    "valueCode": "st",
+    "valueContent": "St"
+   },
+   "saleFormRelation": {
+    "valueCode": "01",
+    "valueContent": "Klasična prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Hiše"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "Travniška ulica",
+    "houseNumber": "9",
+    "zip": "2331",
+    "city": "Pragersko",
+    "latitude": "46.390145",
+    "longitude": "15.664331"
+   }
+  },
+  {
+   "id": "4a3c171b-70b0-4253-9bc9-af85d6c86730",
+   "publicationId": "20261126-0104-001",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-26T12:09:17Z",
+   "saleStartAt": "2026-12-28T08:30:01Z",
+   "saleEndAt": "2026-12-28T08:50:01Z",
+   "caseNumber": 78,
+   "caseYear": 2025,
+   "insolvencyAdmin": "OKRAJNO SODIščE NA PTUJU",
+   "area": "4773",
+   "constructionYear": null,
+   "startingPrice": "1586088.70",
+   "estimatedPrice": "2265841.00",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "226584.10",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "ORMOŽ",
+   "cadastralMunicipalityCode": "332",
+   "parcelNumber": "340/12",
+   "description": null,
+   "label": null,
+   "subjectId": "6fc3713e-fda2-47c5-8e75-67abefbb32c4",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S57",
+    "valueContent": "Okrajno sodišče v Ormožu"
+   },
+   "registerTypeRelation": {
+    "valueCode": "i",
+    "valueContent": "I"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Posamična prodaja"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "/",
+    "houseNumber": "/",
+    "zip": "2270",
+    "city": "Ormož",
+    "latitude": "46.408628",
+    "longitude": "16.150815"
+   }
+  },
+  {
+   "id": "c5ea663b-d670-4e78-9934-fd46fd74f23f",
+   "publicationId": "20261126-0104-002",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-26T12:09:04Z",
+   "saleStartAt": "2026-12-28T09:00:00Z",
+   "saleEndAt": "2026-12-28T09:20:00Z",
+   "caseNumber": 78,
+   "caseYear": 2025,
+   "insolvencyAdmin": "OKRAJNO SODIščE NA PTUJU",
+   "area": "3140",
+   "constructionYear": null,
+   "startingPrice": "226129.40",
+   "estimatedPrice": "323042",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "32304.20",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "ORMOŽ",
+   "cadastralMunicipalityCode": "332",
+   "parcelNumber": "234/6",
+   "description": null,
+   "label": null,
+   "subjectId": "8d2ba5ea-8693-4786-a80b-ad7c54491165",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S57",
+    "valueContent": "Okrajno sodišče v Ormožu"
+   },
+   "registerTypeRelation": {
+    "valueCode": "i",
+    "valueContent": "I"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Posamična prodaja"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "/",
+    "houseNumber": "/",
+    "zip": "2270",
+    "city": "Ormož",
+    "latitude": "46.408628",
+    "longitude": "16.150815"
+   }
+  },
+  {
+   "id": "99fe6d2a-88c2-468b-b31c-d66de65f79bc",
+   "publicationId": "20261126-0102-002",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-26T09:44:40Z",
+   "saleStartAt": "2027-02-24T10:00:00Z",
+   "saleEndAt": "2027-02-24T10:15:00Z",
+   "caseNumber": 2055,
+   "caseYear": 2025,
+   "insolvencyAdmin": "OKRAJNO SODIščE V LJUBLJANI",
+   "area": "27.10",
+   "constructionYear": null,
+   "startingPrice": "21000",
+   "estimatedPrice": "21000",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "2100",
+   "shareInTheBasicLegalPosition": "1/8",
+   "cadastralMunicipalityName": "SPODNJA ŠIŠKA",
+   "cadastralMunicipalityCode": "1740",
+   "parcelNumber": null,
+   "description": null,
+   "label": null,
+   "subjectId": "d75d59f9-dad2-484a-b341-968fe55b2e34",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S23",
+    "valueContent": "Okrajno sodišče v Ljubljani"
+   },
+   "registerTypeRelation": {
+    "valueCode": "i",
+    "valueContent": "I"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Posamična prodaja"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Stanovanja"
+   },
+   "propertyKindRelation": {
+    "valueCode": "03",
+    "valueContent": "Posamezni del stavbe"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "Na jami",
+    "houseNumber": "9",
+    "zip": "1000",
+    "city": "Ljubljana",
+    "latitude": "46.06538",
+    "longitude": "14.492614"
+   }
+  },
+  {
+   "id": "575e3f28-529d-407b-a255-ba4bf8e9f8a6",
+   "publicationId": "20261126-0102-001",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-26T08:20:41Z",
+   "saleStartAt": "2027-01-08T07:30:01Z",
+   "saleEndAt": "2027-01-08T07:45:01Z",
+   "caseNumber": 60,
+   "caseYear": 2025,
+   "insolvencyAdmin": "OKRAJNO SODIščE V LITIJI",
+   "area": "635.00",
+   "constructionYear": null,
+   "startingPrice": "23742.60",
+   "estimatedPrice": "33918.00",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "3391.80",
+   "shareInTheBasicLegalPosition": "1/3",
+   "cadastralMunicipalityName": "VODICE",
+   "cadastralMunicipalityCode": "1844",
+   "parcelNumber": "317/2",
+   "description": null,
+   "label": null,
+   "subjectId": "4b15b6b9-2b94-4003-b6b1-6c05519a4653",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S55",
+    "valueContent": "Okrajno sodišče v Litiji"
+   },
+   "registerTypeRelation": {
+    "valueCode": "i",
+    "valueContent": "I"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Posamična prodaja"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Stanovanja"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "Moravška Gora",
+    "houseNumber": "100",
+    "zip": "1274",
+    "city": "Gabrovka",
+    "latitude": "46.012364",
+    "longitude": "14.973274"
+   }
+  },
+  {
+   "id": "cb531208-fbc6-482d-8eef-94f713b33ec2",
+   "publicationId": "20261125-0103-003",
+   "status": "waiting_start",
+   "isResale": false,
+   "saleSequenceNumber": "4",
+   "publicationAt": "2026-11-25T13:55:36Z",
+   "saleStartAt": "2026-12-23T08:00:00Z",
+   "saleEndAt": null,
+   "caseNumber": 1859,
+   "caseYear": 2024,
+   "insolvencyAdmin": "Anže Ozimek",
+   "area": "235.8",
+   "constructionYear": null,
+   "startingPrice": "39000",
+   "estimatedPrice": "78000",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "3900",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "LAHOMNO",
+   "cadastralMunicipalityCode": "1030",
+   "parcelNumber": null,
+   "description": null,
+   "label": null,
+   "subjectId": "0b5f2939-9cd6-400a-8905-e07575bc6c45",
+   "procedureTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Postopek zaradi insolventnosti in prisilnega prenehanja"
+   },
+   "courtRelation": {
+    "valueCode": "S03",
+    "valueContent": "Okrožno sodišče v Ljubljani"
+   },
+   "registerTypeRelation": {
+    "valueCode": "st",
+    "valueContent": "St"
+   },
+   "saleFormRelation": {
+    "valueCode": "01",
+    "valueContent": "Klasična prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Posamična prodaja"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Poslovni prostori"
+   },
+   "propertyKindRelation": {
+    "valueCode": "03",
+    "valueContent": "Posamezni del stavbe"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "Lahomno",
+    "houseNumber": "33",
+    "zip": "3270",
+    "city": "Laško",
+    "latitude": "46.141947",
+    "longitude": "15.25541"
+   }
+  },
+  {
+   "id": "fb535c71-ff15-463d-9c91-49d9d2cc0419",
+   "publicationId": "20261125-0103-002",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-25T12:00:09Z",
+   "saleStartAt": "2027-01-06T09:00:01Z",
+   "saleEndAt": "2027-01-06T09:30:01Z",
+   "caseNumber": 187,
+   "caseYear": 2023,
+   "insolvencyAdmin": "OKRAJNO SODIščE V TRBOVLJAH",
+   "area": "22.40",
+   "constructionYear": null,
+   "startingPrice": "40000",
+   "estimatedPrice": "56900",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "5690.00",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "TRBOVLJE",
+   "cadastralMunicipalityCode": "1871",
+   "parcelNumber": null,
+   "description": null,
+   "label": null,
+   "subjectId": "fe0fb99c-4663-4f56-9d72-861ba521b334",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S69",
+    "valueContent": "Okrajno sodišče v Trbovljah"
+   },
+   "registerTypeRelation": {
+    "valueCode": "i",
+    "valueContent": "I"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Poslovni prostori"
+   },
+   "propertyKindRelation": {
+    "valueCode": "03",
+    "valueContent": "Posamezni del stavbe"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "Trg svobode",
+    "houseNumber": "14",
+    "zip": "1420",
+    "city": "Trbovlje",
+    "latitude": "46.149954",
+    "longitude": "15.045284"
+   }
+  },
+  {
+   "id": "fb535c71-ff15-463d-9c91-49d9d2cc0419",
+   "publicationId": "20261125-0103-002",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-25T12:00:09Z",
+   "saleStartAt": "2027-01-06T09:00:01Z",
+   "saleEndAt": "2027-01-06T09:30:01Z",
+   "caseNumber": 187,
+   "caseYear": 2023,
+   "insolvencyAdmin": "OKRAJNO SODIščE V TRBOVLJAH",
+   "area": "22.40",
+   "constructionYear": null,
+   "startingPrice": "40000",
+   "estimatedPrice": "56900",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "5690.00",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "TRBOVLJE",
+   "cadastralMunicipalityCode": "1871",
+   "parcelNumber": null,
+   "description": null,
+   "label": null,
+   "subjectId": "0b261fd6-bf1a-4a50-b285-f33f5b212d82",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S69",
+    "valueContent": "Okrajno sodišče v Trbovljah"
+   },
+   "registerTypeRelation": {
+    "valueCode": "i",
+    "valueContent": "I"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Poslovni prostori"
+   },
+   "propertyKindRelation": {
+    "valueCode": "03",
+    "valueContent": "Posamezni del stavbe"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "Trg svobode",
+    "houseNumber": "14",
+    "zip": "1420",
+    "city": "Trbovlje",
+    "latitude": "46.149954",
+    "longitude": "15.045284"
+   }
+  },
+  {
+   "id": "297b69f1-8eac-4a59-9ecb-785c94b5e2e1",
+   "publicationId": "20261124-0101-003",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "2",
+   "publicationAt": "2026-11-25T11:16:04Z",
+   "saleStartAt": "2027-01-20T08:00:00Z",
+   "saleEndAt": "2027-01-20T08:30:00Z",
+   "caseNumber": 154,
+   "caseYear": 2020,
+   "insolvencyAdmin": "OKRAJNO SODIščE V MURSKI SOBOTI",
+   "area": "414",
+   "constructionYear": null,
+   "startingPrice": "97817",
+   "estimatedPrice": "195634",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "19563.40",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "MURSKA SOBOTA",
+   "cadastralMunicipalityCode": "105",
+   "parcelNumber": "2686/5",
+   "description": null,
+   "label": null,
+   "subjectId": "e7ab4d08-cdf6-4c03-a7ab-b11680aeb78c",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S25",
+    "valueContent": "Okrajno sodišče v Murski Soboti"
+   },
+   "registerTypeRelation": {
+    "valueCode": "i",
+    "valueContent": "I"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Posamična prodaja"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Hiše"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "Naselje ljudske pravice ",
+    "houseNumber": "42",
+    "zip": "9000",
+    "city": "Murska Sobota",
+    "latitude": "46.656061",
+    "longitude": "16.15062"
+   }
+  },
+  {
+   "id": "10bdf104-6efc-443c-b18f-449770ac7060",
+   "publicationId": "20261125-0103-001",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-25T10:20:38Z",
+   "saleStartAt": "2027-01-28T08:00:01Z",
+   "saleEndAt": "2027-01-28T09:00:01Z",
+   "caseNumber": 19,
+   "caseYear": 2015,
+   "insolvencyAdmin": "OKRAJNO SODIščE V MARIBORU",
+   "area": "57.50",
+   "constructionYear": null,
+   "startingPrice": "6294.96",
+   "estimatedPrice": "8992.80",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "899.28",
+   "shareInTheBasicLegalPosition": "12/25",
+   "cadastralMunicipalityName": "MELJE",
+   "cadastralMunicipalityCode": "655",
+   "parcelNumber": null,
+   "description": null,
+   "label": null,
+   "subjectId": "95b7e007-ac24-4aeb-b4c9-fe71b8ffd76f",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S24",
+    "valueContent": "Okrajno sodišče v Mariboru"
+   },
+   "registerTypeRelation": {
+    "valueCode": "in",
+    "valueContent": "In"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Posamična prodaja"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Poslovni prostori"
+   },
+   "propertyKindRelation": {
+    "valueCode": "03",
+    "valueContent": "Posamezni del stavbe"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "Kraljeviča Marka ulica",
+    "houseNumber": "6",
+    "zip": "2000",
+    "city": "Maribor",
+    "latitude": "46.560067",
+    "longitude": "15.663713"
+   }
+  },
+  {
+   "id": "454a83ed-b0c0-4422-b252-0b7a73823204",
+   "publicationId": "20261124-0101-002",
+   "status": "waiting_start",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-24T13:01:01Z",
+   "saleStartAt": "2026-12-15T13:00:00Z",
+   "saleEndAt": null,
+   "caseNumber": 864,
+   "caseYear": 2025,
+   "insolvencyAdmin": "UPRAVITELJ V POSTOPKIH ZARADI INSOLVENTNOSTI Marko Bandelj s.p.",
+   "area": "58",
+   "constructionYear": null,
+   "startingPrice": "13080",
+   "estimatedPrice": "13080",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "1308",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "ČERNELAVCI",
+   "cadastralMunicipalityCode": "111",
+   "parcelNumber": "1259",
+   "description": null,
+   "label": null,
+   "subjectId": "8b2cfe80-c26f-4b66-87b7-ca48414178aa",
+   "procedureTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Postopek zaradi insolventnosti in prisilnega prenehanja"
+   },
+   "courtRelation": {
+    "valueCode": "S05",
+    "valueContent": "Okrožno sodišče v Murski Soboti"
+   },
+   "registerTypeRelation": {
+    "valueCode": "st",
+    "valueContent": "St"
+   },
+   "saleFormRelation": {
+    "valueCode": "01",
+    "valueContent": "Klasična prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Posamična prodaja"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Hiše"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": null
+  },
+  {
+   "id": "070aebbe-8ada-402f-b558-3b16a9faffb0",
+   "publicationId": "20261124-0104-002",
+   "status": "waiting_start",
+   "isResale": true,
+   "saleSequenceNumber": "2",
+   "publicationAt": "2026-11-24T12:23:06Z",
+   "saleStartAt": "2026-12-09T11:00:00Z",
+   "saleEndAt": null,
+   "caseNumber": 184,
+   "caseYear": 2026,
+   "insolvencyAdmin": "Peter Zorič",
+   "area": "7480",
+   "constructionYear": null,
+   "startingPrice": "40320.00",
+   "estimatedPrice": "44800.00",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "4032",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "MESTNI VRH",
+   "cadastralMunicipalityCode": "390",
+   "parcelNumber": "456/146",
+   "description": null,
+   "label": null,
+   "subjectId": "7062af91-90a7-434b-bb24-de6ff04292fe",
+   "procedureTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Postopek zaradi insolventnosti in prisilnega prenehanja"
+   },
+   "courtRelation": {
+    "valueCode": "S12",
+    "valueContent": "Okrožno sodišče na Ptuju"
+   },
+   "registerTypeRelation": {
+    "valueCode": "st",
+    "valueContent": "St"
+   },
+   "saleFormRelation": {
+    "valueCode": "01",
+    "valueContent": "Klasična prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Posamična prodaja"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "Mestni Vrh",
+    "houseNumber": "50",
+    "zip": "2250",
+    "city": "Ptuj",
+    "latitude": "46.447659",
+    "longitude": "15.86564"
+   }
+  },
+  {
+   "id": "c41cae53-46da-49d0-a9e6-e58d618634a6",
+   "publicationId": "20261124-0101-001",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-24T12:16:06Z",
+   "saleStartAt": "2027-01-13T09:00:01Z",
+   "saleEndAt": "2027-01-13T09:30:01Z",
+   "caseNumber": 8,
+   "caseYear": 2024,
+   "insolvencyAdmin": "OKRAJNO SODIščE V MURSKI SOBOTI",
+   "area": "534",
+   "constructionYear": null,
+   "startingPrice": "293357",
+   "estimatedPrice": "293357",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "29335.70",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "MURSKA SOBOTA",
+   "cadastralMunicipalityCode": "105",
+   "parcelNumber": "2072",
+   "description": null,
+   "label": null,
+   "subjectId": "aa9ab5eb-1f2d-457e-b1fa-2e76a0511d72",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S25",
+    "valueContent": "Okrajno sodišče v Murski Soboti"
+   },
+   "registerTypeRelation": {
+    "valueCode": "i",
+    "valueContent": "I"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Posamična prodaja"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Hiše"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "Ulica Juša Kramarja",
+    "houseNumber": "28",
+    "zip": "9000",
+    "city": "Murska Sobota",
+    "latitude": "46.656017",
+    "longitude": "16.163138"
+   }
+  },
+  {
+   "id": "e95638c3-0806-42a6-a54c-f1854f6b58af",
+   "publicationId": "20261124-0104-001",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-24T11:44:37Z",
+   "saleStartAt": "2027-01-14T12:00:01Z",
+   "saleEndAt": "2027-01-14T13:00:01Z",
+   "caseNumber": 145,
+   "caseYear": 2026,
+   "insolvencyAdmin": "OKRAJNO SODIščE V KOPRU",
+   "area": "7.46",
+   "constructionYear": null,
+   "startingPrice": "2035.60",
+   "estimatedPrice": "2908.00",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "290.80",
+   "shareInTheBasicLegalPosition": "2071/20000",
+   "cadastralMunicipalityName": "SEMEDELA",
+   "cadastralMunicipalityCode": "2606",
+   "parcelNumber": "223/44",
+   "description": null,
+   "label": null,
+   "subjectId": "ac19a35f-3e08-40de-b3d8-6b8ff6a41786",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S29",
+    "valueContent": "Okrajno sodišče v Kopru"
+   },
+   "registerTypeRelation": {
+    "valueCode": "i",
+    "valueContent": "I"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "2606",
+    "houseNumber": "223/44",
+    "zip": "6000",
+    "city": "Koper",
+    "latitude": "45.538312",
+    "longitude": "13.760331"
+   }
+  },
+  {
+   "id": "e95638c3-0806-42a6-a54c-f1854f6b58af",
+   "publicationId": "20261124-0104-001",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-24T11:44:37Z",
+   "saleStartAt": "2027-01-14T12:00:01Z",
+   "saleEndAt": "2027-01-14T13:00:01Z",
+   "caseNumber": 145,
+   "caseYear": 2026,
+   "insolvencyAdmin": "OKRAJNO SODIščE V KOPRU",
+   "area": "6.32",
+   "constructionYear": null,
+   "startingPrice": "2035.60",
+   "estimatedPrice": "2908.00",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "290.80",
+   "shareInTheBasicLegalPosition": "2071/20000",
+   "cadastralMunicipalityName": "SEMEDELA",
+   "cadastralMunicipalityCode": "2606",
+   "parcelNumber": "223/47",
+   "description": null,
+   "label": null,
+   "subjectId": "dadcc80b-717e-478a-b836-e9bf7fccb566",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S29",
+    "valueContent": "Okrajno sodišče v Kopru"
+   },
+   "registerTypeRelation": {
+    "valueCode": "i",
+    "valueContent": "I"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "2606",
+    "houseNumber": "223/47",
+    "zip": "6000",
+    "city": "Koper",
+    "latitude": "45.538312",
+    "longitude": "13.760331"
+   }
+  },
+  {
+   "id": "e95638c3-0806-42a6-a54c-f1854f6b58af",
+   "publicationId": "20261124-0104-001",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-24T11:44:37Z",
+   "saleStartAt": "2027-01-14T12:00:01Z",
+   "saleEndAt": "2027-01-14T13:00:01Z",
+   "caseNumber": 145,
+   "caseYear": 2026,
+   "insolvencyAdmin": "OKRAJNO SODIščE V KOPRU",
+   "area": "10.41",
+   "constructionYear": null,
+   "startingPrice": "2035.60",
+   "estimatedPrice": "2908.00",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "290.80",
+   "shareInTheBasicLegalPosition": "1/22",
+   "cadastralMunicipalityName": "SEMEDELA",
+   "cadastralMunicipalityCode": "2606",
+   "parcelNumber": "223/56",
+   "description": null,
+   "label": null,
+   "subjectId": "d2b55f36-69d0-40e5-847c-4919da1b0029",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S29",
+    "valueContent": "Okrajno sodišče v Kopru"
+   },
+   "registerTypeRelation": {
+    "valueCode": "i",
+    "valueContent": "I"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "2606",
+    "houseNumber": "223/56",
+    "zip": "6000",
+    "city": "Koper",
+    "latitude": "45.538312",
+    "longitude": "13.760331"
+   }
+  },
+  {
+   "id": "e95638c3-0806-42a6-a54c-f1854f6b58af",
+   "publicationId": "20261124-0104-001",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-24T11:44:37Z",
+   "saleStartAt": "2027-01-14T12:00:01Z",
+   "saleEndAt": "2027-01-14T13:00:01Z",
+   "caseNumber": 145,
+   "caseYear": 2026,
+   "insolvencyAdmin": "OKRAJNO SODIščE V KOPRU",
+   "area": "3.93",
+   "constructionYear": null,
+   "startingPrice": "2035.60",
+   "estimatedPrice": "2908.00",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "290.80",
+   "shareInTheBasicLegalPosition": "2071/20000",
+   "cadastralMunicipalityName": "SEMEDELA",
+   "cadastralMunicipalityCode": "2606",
+   "parcelNumber": "223/46",
+   "description": null,
+   "label": null,
+   "subjectId": "a4bfefb8-63da-4d3e-bc44-57df98f2c5ed",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S29",
+    "valueContent": "Okrajno sodišče v Kopru"
+   },
+   "registerTypeRelation": {
+    "valueCode": "i",
+    "valueContent": "I"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "2606",
+    "houseNumber": "223/46",
+    "zip": "6000",
+    "city": "Koper",
+    "latitude": "45.538312",
+    "longitude": "13.760331"
+   }
+  },
+  {
+   "id": "e95638c3-0806-42a6-a54c-f1854f6b58af",
+   "publicationId": "20261124-0104-001",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-24T11:44:37Z",
+   "saleStartAt": "2027-01-14T12:00:01Z",
+   "saleEndAt": "2027-01-14T13:00:01Z",
+   "caseNumber": 145,
+   "caseYear": 2026,
+   "insolvencyAdmin": "OKRAJNO SODIščE V KOPRU",
+   "area": "1.55",
+   "constructionYear": null,
+   "startingPrice": "2035.60",
+   "estimatedPrice": "2908.00",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "290.80",
+   "shareInTheBasicLegalPosition": "2071/20000",
+   "cadastralMunicipalityName": "SEMEDELA",
+   "cadastralMunicipalityCode": "2606",
+   "parcelNumber": "223/45",
+   "description": null,
+   "label": null,
+   "subjectId": "291e19b5-0a03-45f2-b630-8abf2c3e894b",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S29",
+    "valueContent": "Okrajno sodišče v Kopru"
+   },
+   "registerTypeRelation": {
+    "valueCode": "i",
+    "valueContent": "I"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "2606",
+    "houseNumber": "223/45",
+    "zip": "6000",
+    "city": "Koper",
+    "latitude": "45.538312",
+    "longitude": "13.760331"
+   }
+  },
+  {
+   "id": "c6d43a05-ff38-44ba-bdf8-c4c1ee6d501f",
+   "publicationId": "20261124-0122-001",
+   "status": "active",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-24T07:32:01Z",
+   "saleStartAt": "2026-11-24T11:00:00Z",
+   "saleEndAt": "2026-12-24T11:00:00Z",
+   "caseNumber": 66,
+   "caseYear": 2026,
+   "insolvencyAdmin": "Angelika Lukačić",
+   "area": "215",
+   "constructionYear": null,
+   "startingPrice": "6450",
+   "estimatedPrice": "6450",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "645",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "ŠMARTNO OB SAVI",
+   "cadastralMunicipalityCode": "1729",
+   "parcelNumber": "141/30",
+   "description": null,
+   "label": null,
+   "subjectId": "aaf57e63-4008-41a5-a1cc-5e5d6fda5c91",
+   "procedureTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Postopek zaradi insolventnosti in prisilnega prenehanja"
+   },
+   "courtRelation": {
+    "valueCode": "S03",
+    "valueContent": "Okrožno sodišče v Ljubljani"
+   },
+   "registerTypeRelation": {
+    "valueCode": "st",
+    "valueContent": "St"
+   },
+   "saleFormRelation": {
+    "valueCode": "01",
+    "valueContent": "Klasična prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "04",
+    "valueContent": "Prodaja z zavezujočim zbiranjem ponudb"
+   },
+   "saleTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Posamična prodaja"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "22",
+    "valueContent": "Drugo"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": null
+  },
+  {
+   "id": "9667d37b-cef1-4244-ad7b-c77dca17048a",
+   "publicationId": "20261123-0104-001",
+   "status": "waiting_start",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-23T09:49:43Z",
+   "saleStartAt": "2027-01-28T08:30:00Z",
+   "saleEndAt": null,
+   "caseNumber": 742,
+   "caseYear": 2026,
+   "insolvencyAdmin": "Špela Turk",
+   "area": "714",
+   "constructionYear": null,
+   "startingPrice": "82000",
+   "estimatedPrice": "72800",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "8200",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "DRAKOVCI",
+   "cadastralMunicipalityCode": "253",
+   "parcelNumber": "1015/2",
+   "description": null,
+   "label": null,
+   "subjectId": "5925f81d-fb6f-47bc-ab79-f55605999b0f",
+   "procedureTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Postopek zaradi insolventnosti in prisilnega prenehanja"
+   },
+   "courtRelation": {
+    "valueCode": "S05",
+    "valueContent": "Okrožno sodišče v Murski Soboti"
+   },
+   "registerTypeRelation": {
+    "valueCode": "st",
+    "valueContent": "St"
+   },
+   "saleFormRelation": {
+    "valueCode": "01",
+    "valueContent": "Klasična prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": null
+  },
+  {
+   "id": "9667d37b-cef1-4244-ad7b-c77dca17048a",
+   "publicationId": "20261123-0104-001",
+   "status": "waiting_start",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-23T09:49:43Z",
+   "saleStartAt": "2027-01-28T08:30:00Z",
+   "saleEndAt": null,
+   "caseNumber": 742,
+   "caseYear": 2026,
+   "insolvencyAdmin": "Špela Turk",
+   "area": "1409",
+   "constructionYear": 1800,
+   "startingPrice": "82000",
+   "estimatedPrice": "72800",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "8200",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "DRAKOVCI",
+   "cadastralMunicipalityCode": "253",
+   "parcelNumber": "1019/2",
+   "description": null,
+   "label": null,
+   "subjectId": "bd7f4ba4-405d-44db-9a7b-6092977bacce",
+   "procedureTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Postopek zaradi insolventnosti in prisilnega prenehanja"
+   },
+   "courtRelation": {
+    "valueCode": "S05",
+    "valueContent": "Okrožno sodišče v Murski Soboti"
+   },
+   "registerTypeRelation": {
+    "valueCode": "st",
+    "valueContent": "St"
+   },
+   "saleFormRelation": {
+    "valueCode": "01",
+    "valueContent": "Klasična prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Hiše"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "Drakovci ",
+    "houseNumber": "45",
+    "zip": "9243",
+    "city": "Mala Nedelja",
+    "latitude": "46.524385",
+    "longitude": "16.025505"
+   }
+  },
+  {
+   "id": "9667d37b-cef1-4244-ad7b-c77dca17048a",
+   "publicationId": "20261123-0104-001",
+   "status": "waiting_start",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-23T09:49:43Z",
+   "saleStartAt": "2027-01-28T08:30:00Z",
+   "saleEndAt": null,
+   "caseNumber": 742,
+   "caseYear": 2026,
+   "insolvencyAdmin": "Špela Turk",
+   "area": "1107",
+   "constructionYear": null,
+   "startingPrice": "82000",
+   "estimatedPrice": "72800",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "8200",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "DRAKOVCI",
+   "cadastralMunicipalityCode": "253",
+   "parcelNumber": "1018",
+   "description": null,
+   "label": null,
+   "subjectId": "c94ed3dc-5ca6-4645-8f88-d97abfbdccee",
+   "procedureTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Postopek zaradi insolventnosti in prisilnega prenehanja"
+   },
+   "courtRelation": {
+    "valueCode": "S05",
+    "valueContent": "Okrožno sodišče v Murski Soboti"
+   },
+   "registerTypeRelation": {
+    "valueCode": "st",
+    "valueContent": "St"
+   },
+   "saleFormRelation": {
+    "valueCode": "01",
+    "valueContent": "Klasična prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": null
+  },
+  {
+   "id": "9667d37b-cef1-4244-ad7b-c77dca17048a",
+   "publicationId": "20261123-0104-001",
+   "status": "waiting_start",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-23T09:49:43Z",
+   "saleStartAt": "2027-01-28T08:30:00Z",
+   "saleEndAt": null,
+   "caseNumber": 742,
+   "caseYear": 2026,
+   "insolvencyAdmin": "Špela Turk",
+   "area": "2940",
+   "constructionYear": null,
+   "startingPrice": "82000",
+   "estimatedPrice": "72800",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "8200",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "DRAKOVCI",
+   "cadastralMunicipalityCode": "253",
+   "parcelNumber": "1017/1",
+   "description": null,
+   "label": null,
+   "subjectId": "800cdc65-7d4d-4e1f-8393-dd3b5a0e51e4",
+   "procedureTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Postopek zaradi insolventnosti in prisilnega prenehanja"
+   },
+   "courtRelation": {
+    "valueCode": "S05",
+    "valueContent": "Okrožno sodišče v Murski Soboti"
+   },
+   "registerTypeRelation": {
+    "valueCode": "st",
+    "valueContent": "St"
+   },
+   "saleFormRelation": {
+    "valueCode": "01",
+    "valueContent": "Klasična prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": null
+  },
+  {
+   "id": "9667d37b-cef1-4244-ad7b-c77dca17048a",
+   "publicationId": "20261123-0104-001",
+   "status": "waiting_start",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-23T09:49:43Z",
+   "saleStartAt": "2027-01-28T08:30:00Z",
+   "saleEndAt": null,
+   "caseNumber": 742,
+   "caseYear": 2026,
+   "insolvencyAdmin": "Špela Turk",
+   "area": "2028",
+   "constructionYear": null,
+   "startingPrice": "82000",
+   "estimatedPrice": "72800",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "8200",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "DRAKOVCI",
+   "cadastralMunicipalityCode": "253",
+   "parcelNumber": "1020/1",
+   "description": null,
+   "label": null,
+   "subjectId": "7d083d3b-cf75-4c32-a939-3a823058ac18",
+   "procedureTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Postopek zaradi insolventnosti in prisilnega prenehanja"
+   },
+   "courtRelation": {
+    "valueCode": "S05",
+    "valueContent": "Okrožno sodišče v Murski Soboti"
+   },
+   "registerTypeRelation": {
+    "valueCode": "st",
+    "valueContent": "St"
+   },
+   "saleFormRelation": {
+    "valueCode": "01",
+    "valueContent": "Klasična prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": null
+  },
+  {
+   "id": "9667d37b-cef1-4244-ad7b-c77dca17048a",
+   "publicationId": "20261123-0104-001",
+   "status": "waiting_start",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-23T09:49:43Z",
+   "saleStartAt": "2027-01-28T08:30:00Z",
+   "saleEndAt": null,
+   "caseNumber": 742,
+   "caseYear": 2026,
+   "insolvencyAdmin": "Špela Turk",
+   "area": "497",
+   "constructionYear": null,
+   "startingPrice": "82000",
+   "estimatedPrice": "72800",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "8200",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "DRAKOVCI",
+   "cadastralMunicipalityCode": "253",
+   "parcelNumber": "1020/2",
+   "description": null,
+   "label": null,
+   "subjectId": "3324b07b-8a7f-4525-aafb-d6d75cf9a3d7",
+   "procedureTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Postopek zaradi insolventnosti in prisilnega prenehanja"
+   },
+   "courtRelation": {
+    "valueCode": "S05",
+    "valueContent": "Okrožno sodišče v Murski Soboti"
+   },
+   "registerTypeRelation": {
+    "valueCode": "st",
+    "valueContent": "St"
+   },
+   "saleFormRelation": {
+    "valueCode": "01",
+    "valueContent": "Klasična prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": null
+  },
+  {
+   "id": "9667d37b-cef1-4244-ad7b-c77dca17048a",
+   "publicationId": "20261123-0104-001",
+   "status": "waiting_start",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-23T09:49:43Z",
+   "saleStartAt": "2027-01-28T08:30:00Z",
+   "saleEndAt": null,
+   "caseNumber": 742,
+   "caseYear": 2026,
+   "insolvencyAdmin": "Špela Turk",
+   "area": "3014",
+   "constructionYear": null,
+   "startingPrice": "82000",
+   "estimatedPrice": "72800",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "8200",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "DRAKOVCI",
+   "cadastralMunicipalityCode": "253",
+   "parcelNumber": "1015/4",
+   "description": null,
+   "label": null,
+   "subjectId": "955e3cb1-da6f-445d-94ef-94ddbc4cd2d8",
+   "procedureTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Postopek zaradi insolventnosti in prisilnega prenehanja"
+   },
+   "courtRelation": {
+    "valueCode": "S05",
+    "valueContent": "Okrožno sodišče v Murski Soboti"
+   },
+   "registerTypeRelation": {
+    "valueCode": "st",
+    "valueContent": "St"
+   },
+   "saleFormRelation": {
+    "valueCode": "01",
+    "valueContent": "Klasična prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": null
+  },
+  {
+   "id": "e894a814-9b60-4fda-8730-d2ea3738a25a",
+   "publicationId": "20261123-0122-001",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "2",
+   "publicationAt": "2026-11-23T08:53:37Z",
+   "saleStartAt": "2027-02-11T09:30:00Z",
+   "saleEndAt": "2027-02-11T10:00:00Z",
+   "caseNumber": 346,
+   "caseYear": 2023,
+   "insolvencyAdmin": "OKRAJNO SODIščE V LJUBLJANI",
+   "area": "535",
+   "constructionYear": null,
+   "startingPrice": "245700.00",
+   "estimatedPrice": "491400.00",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "49140.00",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "GOLO",
+   "cadastralMunicipalityCode": "1708",
+   "parcelNumber": "688/5",
+   "description": null,
+   "label": null,
+   "subjectId": "d5c701fa-8c6e-48ba-adac-e44502387bda",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S23",
+    "valueContent": "Okrajno sodišče v Ljubljani"
+   },
+   "registerTypeRelation": {
+    "valueCode": "i",
+    "valueContent": "I"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "22",
+    "valueContent": "Drugo"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "Škrilje",
+    "houseNumber": "63 E",
+    "zip": "1292",
+    "city": "Ig",
+    "latitude": "45.914655",
+    "longitude": "14.539557"
+   }
+  },
+  {
+   "id": "e894a814-9b60-4fda-8730-d2ea3738a25a",
+   "publicationId": "20261123-0122-001",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "2",
+   "publicationAt": "2026-11-23T08:53:37Z",
+   "saleStartAt": "2027-02-11T09:30:00Z",
+   "saleEndAt": "2027-02-11T10:00:00Z",
+   "caseNumber": 346,
+   "caseYear": 2023,
+   "insolvencyAdmin": "OKRAJNO SODIščE V LJUBLJANI",
+   "area": "300.00",
+   "constructionYear": null,
+   "startingPrice": "245700.00",
+   "estimatedPrice": "491400.00",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "49140.00",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "GOLO",
+   "cadastralMunicipalityCode": "1708",
+   "parcelNumber": "688/4",
+   "description": null,
+   "label": null,
+   "subjectId": "f4a862ad-ef92-4f29-ad5a-c0aecf73351a",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S23",
+    "valueContent": "Okrajno sodišče v Ljubljani"
+   },
+   "registerTypeRelation": {
+    "valueCode": "i",
+    "valueContent": "I"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "22",
+    "valueContent": "Drugo"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "Škrilje",
+    "houseNumber": "63 E",
+    "zip": "1292",
+    "city": "Ig",
+    "latitude": "45.914655",
+    "longitude": "14.539557"
+   }
+  },
+  {
+   "id": "053083de-f5f1-499c-a183-51fcc67ffd3d",
+   "publicationId": "20261120-0103-001",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-20T14:40:32Z",
+   "saleStartAt": "2026-12-23T09:00:01Z",
+   "saleEndAt": "2026-12-23T09:20:01Z",
+   "caseNumber": 27909,
+   "caseYear": 2025,
+   "insolvencyAdmin": "OKRAJNO SODIščE NA PTUJU",
+   "area": "660",
+   "constructionYear": null,
+   "startingPrice": "261402.40",
+   "estimatedPrice": "373432.00",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "37343.20",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "DORNAVA",
+   "cadastralMunicipalityCode": "384",
+   "parcelNumber": "761/2",
+   "description": null,
+   "label": null,
+   "subjectId": "2b438dcd-7434-44d9-b013-a22d651d4fd0",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S32",
+    "valueContent": "Okrajno sodišče na Ptuju"
+   },
+   "registerTypeRelation": {
+    "valueCode": "vl",
+    "valueContent": "VL"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Stanovanja"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": {
+    "valueCode": "04",
+    "valueContent": "2-sobno"
+   },
+   "address": {
+    "street": "Dornava",
+    "houseNumber": "116/d",
+    "zip": "2252",
+    "city": "Dornava",
+    "latitude": "46.434444",
+    "longitude": "15.94783"
+   }
+  },
+  {
+   "id": "053083de-f5f1-499c-a183-51fcc67ffd3d",
+   "publicationId": "20261120-0103-001",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-20T14:40:32Z",
+   "saleStartAt": "2026-12-23T09:00:01Z",
+   "saleEndAt": "2026-12-23T09:20:01Z",
+   "caseNumber": 27909,
+   "caseYear": 2025,
+   "insolvencyAdmin": "OKRAJNO SODIščE NA PTUJU",
+   "area": "1078",
+   "constructionYear": 1998,
+   "startingPrice": "261402.40",
+   "estimatedPrice": "373432.00",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "37343.20",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "DORNAVA",
+   "cadastralMunicipalityCode": "384",
+   "parcelNumber": "762/1",
+   "description": null,
+   "label": null,
+   "subjectId": "2cdc1088-bf68-4cca-81a8-6f760f6e73d8",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S32",
+    "valueContent": "Okrajno sodišče na Ptuju"
+   },
+   "registerTypeRelation": {
+    "valueCode": "vl",
+    "valueContent": "VL"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Poslovni prostori"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": {
+    "valueCode": "04",
+    "valueContent": "2-sobno"
+   },
+   "address": {
+    "street": "Dornava",
+    "houseNumber": "116/d",
+    "zip": "2252",
+    "city": "Dornava",
+    "latitude": "46.434444",
+    "longitude": "15.94783"
+   }
+  },
+  {
+   "id": "053083de-f5f1-499c-a183-51fcc67ffd3d",
+   "publicationId": "20261120-0103-001",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-20T14:40:32Z",
+   "saleStartAt": "2026-12-23T09:00:01Z",
+   "saleEndAt": "2026-12-23T09:20:01Z",
+   "caseNumber": 27909,
+   "caseYear": 2025,
+   "insolvencyAdmin": "OKRAJNO SODIščE NA PTUJU",
+   "area": "418",
+   "constructionYear": 1998,
+   "startingPrice": "261402.40",
+   "estimatedPrice": "373432.00",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "37343.20",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "DORNAVA",
+   "cadastralMunicipalityCode": "384",
+   "parcelNumber": "762/5",
+   "description": null,
+   "label": null,
+   "subjectId": "d1ec8a77-318f-47e1-b408-e5fd56c33e09",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S32",
+    "valueContent": "Okrajno sodišče na Ptuju"
+   },
+   "registerTypeRelation": {
+    "valueCode": "vl",
+    "valueContent": "VL"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Stanovanja"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": {
+    "valueCode": "02",
+    "valueContent": "1-sobno"
+   },
+   "address": {
+    "street": "Dornava",
+    "houseNumber": "116/d",
+    "zip": "2252",
+    "city": "Dornava",
+    "latitude": "46.434444",
+    "longitude": "15.94783"
+   }
+  },
+  {
+   "id": "bd966197-224d-4b0d-82ac-b31a206d4aac",
+   "publicationId": "20261120-0104-005",
+   "status": "waiting_start",
+   "isResale": false,
+   "saleSequenceNumber": "4",
+   "publicationAt": "2026-11-20T13:07:45Z",
+   "saleStartAt": "2026-12-15T12:00:01Z",
+   "saleEndAt": null,
+   "caseNumber": 168,
+   "caseYear": 2025,
+   "insolvencyAdmin": "Insolvenčna pisarna Skrt, pravno in poslovno svetovanje, Nejc Skrt s.p.",
+   "area": "7770",
+   "constructionYear": null,
+   "startingPrice": "5733",
+   "estimatedPrice": "6370",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "573.30",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "SELA",
+   "cadastralMunicipalityCode": "1285",
+   "parcelNumber": "1067/73",
+   "description": null,
+   "label": null,
+   "subjectId": "18e407a3-e760-4830-9a1e-5a57ae41783b",
+   "procedureTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Postopek zaradi insolventnosti in prisilnega prenehanja"
+   },
+   "courtRelation": {
+    "valueCode": "S11",
+    "valueContent": "Okrožno sodišče v Krškem"
+   },
+   "registerTypeRelation": {
+    "valueCode": "st",
+    "valueContent": "St"
+   },
+   "saleFormRelation": {
+    "valueCode": "01",
+    "valueContent": "Klasična prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Posamična prodaja"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": null
+  },
+  {
+   "id": "be159645-a1a8-41f2-9136-ffe75f5d34fb",
+   "publicationId": "20261120-0101-001",
+   "status": "waiting_start",
+   "isResale": false,
+   "saleSequenceNumber": "4",
+   "publicationAt": "2026-11-20T12:37:35Z",
+   "saleStartAt": "2026-12-15T09:00:00Z",
+   "saleEndAt": null,
+   "caseNumber": 168,
+   "caseYear": 2025,
+   "insolvencyAdmin": "Insolvenčna pisarna Skrt, pravno in poslovno svetovanje, Nejc Skrt s.p.",
+   "area": "3510",
+   "constructionYear": null,
+   "startingPrice": "32889.36",
+   "estimatedPrice": "36543.73",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "3288.94",
+   "shareInTheBasicLegalPosition": "1/2",
+   "cadastralMunicipalityName": "DRENOVEC",
+   "cadastralMunicipalityCode": "1255",
+   "parcelNumber": "1182",
+   "description": null,
+   "label": null,
+   "subjectId": "538f83c3-f26f-4a32-a063-cfb803e8a7fe",
+   "procedureTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Postopek zaradi insolventnosti in prisilnega prenehanja"
+   },
+   "courtRelation": {
+    "valueCode": "S11",
+    "valueContent": "Okrožno sodišče v Krškem"
+   },
+   "registerTypeRelation": {
+    "valueCode": "st",
+    "valueContent": "St"
+   },
+   "saleFormRelation": {
+    "valueCode": "01",
+    "valueContent": "Klasična prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Posamična prodaja"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Hiše"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": null
+  },
+  {
+   "id": "79b7cd6a-9e10-450a-9dca-b99566cca068",
+   "publicationId": "20261120-0104-004",
+   "status": "waiting_start",
+   "isResale": true,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-20T12:31:45Z",
+   "saleStartAt": "2026-12-22T09:00:00Z",
+   "saleEndAt": null,
+   "caseNumber": 168,
+   "caseYear": 2025,
+   "insolvencyAdmin": "Insolvenčna pisarna Skrt, pravno in poslovno svetovanje, Nejc Skrt s.p.",
+   "area": "1",
+   "constructionYear": null,
+   "startingPrice": "77000",
+   "estimatedPrice": "63000",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "7700",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "JERESLAVEC",
+   "cadastralMunicipalityCode": "1288",
+   "parcelNumber": "291/1",
+   "description": null,
+   "label": null,
+   "subjectId": "56f502cf-8d07-4fed-a159-3ec0c8e77ce4",
+   "procedureTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Postopek zaradi insolventnosti in prisilnega prenehanja"
+   },
+   "courtRelation": {
+    "valueCode": "S11",
+    "valueContent": "Okrožno sodišče v Krškem"
+   },
+   "registerTypeRelation": {
+    "valueCode": "st",
+    "valueContent": "St"
+   },
+   "saleFormRelation": {
+    "valueCode": "01",
+    "valueContent": "Klasična prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Posamična prodaja"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "/",
+    "houseNumber": "/",
+    "zip": "8258",
+    "city": "Kapele",
+    "latitude": "45.930417",
+    "longitude": "15.677387"
+   }
+  },
+  {
+   "id": "e26e610c-26b1-4d34-9461-a494811535c8",
+   "publicationId": "20261120-0102-001",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-20T11:28:26Z",
+   "saleStartAt": "2027-02-10T07:30:00Z",
+   "saleEndAt": "2027-02-10T07:45:00Z",
+   "caseNumber": 48,
+   "caseYear": 2020,
+   "insolvencyAdmin": "OKRAJNO SODIščE V ŠKOFJI LOKI",
+   "area": "57.40",
+   "constructionYear": 1970,
+   "startingPrice": "121307",
+   "estimatedPrice": "121307.00",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "12130.70",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "ŠKOFJA LOKA",
+   "cadastralMunicipalityCode": "2035",
+   "parcelNumber": null,
+   "description": null,
+   "label": null,
+   "subjectId": "5b0d298d-5d18-4aa8-a6b4-4d2d6c0695b4",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S66",
+    "valueContent": "Okrajno sodišče v Škofji Loki"
+   },
+   "registerTypeRelation": {
+    "valueCode": "i",
+    "valueContent": "I"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Posamična prodaja"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "02",
+    "valueContent": "Stanovanja"
+   },
+   "propertyKindRelation": {
+    "valueCode": "03",
+    "valueContent": "Posamezni del stavbe"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "Partizanska cesta",
+    "houseNumber": "40",
+    "zip": "4220",
+    "city": "Škofja Loka",
+    "latitude": "46.170488",
+    "longitude": "14.304578"
+   }
+  },
+  {
+   "id": "c26c69af-9697-45a1-809b-a2dc65f110fa",
+   "publicationId": "20261120-0104-003",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-20T10:38:20Z",
+   "saleStartAt": "2027-01-19T07:50:00Z",
+   "saleEndAt": "2027-01-19T08:10:00Z",
+   "caseNumber": 276,
+   "caseYear": 2025,
+   "insolvencyAdmin": "OKRAJNO SODIščE V SLOVENSKI BISTRICI",
+   "area": "3669",
+   "constructionYear": null,
+   "startingPrice": "2200",
+   "estimatedPrice": "2201.40",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "220.14",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "VRHOLE PRI KONJICAH",
+   "cadastralMunicipalityCode": "765",
+   "parcelNumber": "1534",
+   "description": null,
+   "label": null,
+   "subjectId": "7769f221-7b96-4b10-a78b-195bfa62cec4",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S63",
+    "valueContent": "Okrajno sodišče v Slovenski Bistrici"
+   },
+   "registerTypeRelation": {
+    "valueCode": "i",
+    "valueContent": "I"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Posamična prodaja"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "/",
+    "houseNumber": "/",
+    "zip": "2310",
+    "city": "Slovenska Bistrica",
+    "latitude": "46.391981",
+    "longitude": "15.572787"
+   }
+  },
+  {
+   "id": "01720cf6-aea6-470d-b423-e023ba25b822",
+   "publicationId": "20261120-0104-002",
+   "status": "pending",
+   "isResale": false,
+   "saleSequenceNumber": "1",
+   "publicationAt": "2026-11-20T10:22:27Z",
+   "saleStartAt": "2027-01-19T07:30:00Z",
+   "saleEndAt": "2027-01-19T07:50:00Z",
+   "caseNumber": 276,
+   "caseYear": 2025,
+   "insolvencyAdmin": "OKRAJNO SODIščE V SLOVENSKI BISTRICI",
+   "area": "5714",
+   "constructionYear": null,
+   "startingPrice": "44900",
+   "estimatedPrice": "44924.82",
+   "subjectEstimatedPrice": null,
+   "securityPrice": "4492.48",
+   "shareInTheBasicLegalPosition": "1/1",
+   "cadastralMunicipalityName": "VRHOLE PRI KONJICAH",
+   "cadastralMunicipalityCode": "765",
+   "parcelNumber": "1609",
+   "description": null,
+   "label": null,
+   "subjectId": "f1da8165-ee74-45b3-afb8-2ac2ed0a2a0f",
+   "procedureTypeRelation": {
+    "valueCode": "01",
+    "valueContent": "Izvršilni postopek"
+   },
+   "courtRelation": {
+    "valueCode": "S63",
+    "valueContent": "Okrajno sodišče v Slovenski Bistrici"
+   },
+   "registerTypeRelation": {
+    "valueCode": "i",
+    "valueContent": "I"
+   },
+   "saleFormRelation": {
+    "valueCode": "02",
+    "valueContent": "Spletna prodaja"
+   },
+   "saleMethodRelation": {
+    "valueCode": "01",
+    "valueContent": "Dražba z zviševanjem cene"
+   },
+   "saleTypeRelation": {
+    "valueCode": "03",
+    "valueContent": "Prodaja premoženja kot celote"
+   },
+   "saleSubjectRelation": {
+    "valueCode": "01",
+    "valueContent": "Nepremičnina"
+   },
+   "subjectTypeRelation": {
+    "valueCode": "04",
+    "valueContent": "Zemljišča"
+   },
+   "propertyKindRelation": {
+    "valueCode": "01",
+    "valueContent": "Zemljiška parcela"
+   },
+   "roomsRelation": null,
+   "address": {
+    "street": "/",
+    "houseNumber": "/",
+    "zip": "2310",
+    "city": "Slovenska Bistrica",
+    "latitude": "46.391981",
+    "longitude": "15.572787"
+   }
+  }
+ ]
+}
