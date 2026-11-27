@@ -60,6 +60,23 @@ class Collector:
             time.sleep(self.delay - dt)
         self._last = time.monotonic()
 
+    def get(self, url, retries=3, **kw):
+        """GET z vljudnim zamikom; ob 429/503 počaka (Retry-After ali naraščajoče) in poskusi znova."""
+        wait = max(self.delay * 3, 20)
+        for attempt in range(retries + 1):
+            self.polite_wait()
+            r = self.session.get(url, timeout=60, **kw)
+            if r.status_code in (429, 503) and attempt < retries:
+                ra = r.headers.get("Retry-After", "")
+                time.sleep(min(int(ra), 300) if ra.isdigit() else wait)
+                wait *= 2
+                continue
+            if r.status_code in (403, 429, 503):
+                raise Blocked(f"HTTP {r.status_code} na {url}")
+            r.raise_for_status()
+            return r
+        raise Blocked(f"preveč poskusov na {url}")
+
     def allowed(self, url):
         """Upošteva robots.txt; če ga ni mogoče prebrati, dovoli."""
         host = "{0.scheme}://{0.netloc}".format(urlparse(url))

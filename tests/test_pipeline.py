@@ -171,3 +171,20 @@ def test_gohome_history_scores_drop_and_age(db):
     txt = " ".join(by["8611389"]["reasons"])
     assert "znižana" not in txt  # -9 % je pod pragom 10 %
     assert "na trgu ~183 dni" in txt
+
+
+def test_backoff_on_429(monkeypatch):
+    import dealfinder.collectors.base as base
+    from dealfinder.collectors.gohome import GoHomeCollector
+
+    class R:
+        def __init__(self, code):
+            self.status_code, self.headers, self.text = code, {"Retry-After": "1"}, "ok"
+        def raise_for_status(self):
+            pass
+    seq = [R(429), R(429), R(200)]
+    c = GoHomeCollector(delay=0)
+    monkeypatch.setattr(c.session, "get", lambda url, **kw: seq.pop(0))
+    slept = []
+    monkeypatch.setattr(base.time, "sleep", lambda s: slept.append(s))
+    assert c.fetch("https://www.gohome.si/x") == "ok" and slept == [1, 1]

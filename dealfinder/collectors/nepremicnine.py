@@ -103,12 +103,7 @@ class NepremicnineCollector(Collector):
         return base if n == 1 else f"{base}{n}/"
 
     def fetch(self, url):
-        self.polite_wait()
-        r = self.session.get(url, timeout=60)
-        if r.status_code in (403, 429, 503):
-            raise Blocked(f"HTTP {r.status_code} na {url}")
-        r.raise_for_status()
-        return r.text
+        return self.get(url, retries=1).text
 
     def collect(self):
         found, complete, error = {}, True, None

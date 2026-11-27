@@ -88,17 +88,13 @@ class GoHomeCollector(Collector):
     name = "gohome"
 
     def __init__(self, paths=None, max_pages=None, **kw):
+        kw.setdefault("delay", config.GOHOME_DELAY)
         super().__init__(**kw)
         self.paths = paths or config.GOHOME_PATHS
         self.max_pages = config.GOHOME_MAX_PAGES if max_pages is None else max_pages
 
     def fetch(self, url):
-        self.polite_wait()
-        r = self.session.get(url, timeout=60)
-        if r.status_code in (403, 429, 503):
-            raise Blocked(f"HTTP {r.status_code} na {url}")
-        r.raise_for_status()
-        return r.text
+        return self.get(url).text
 
     def collect(self):
         found, complete, error = {}, True, None

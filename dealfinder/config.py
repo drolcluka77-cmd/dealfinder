@@ -42,6 +42,7 @@ GOHOME_PATHS = [
     p.strip() for p in os.environ.get("GOHOME_PATHS", "/nepremicnine/hisa").split(",") if p.strip()
 ]
 GOHOME_MAX_PAGES = _int("GOHOME_MAX_PAGES", 80)
+GOHOME_DELAY = float(os.environ.get("GOHOME_DELAY", "12"))
 
 # Vklopljeni viri (ločeni z vejico)
 SOURCES = [
