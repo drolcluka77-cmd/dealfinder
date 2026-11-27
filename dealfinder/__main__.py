@@ -16,7 +16,9 @@ from datetime import datetime, timezone
 
 from . import config, digest, scoring
 from .collectors.nepremicnine import NepremicnineCollector
+from .collectors.fina import FinaCollector
 from .collectors.gohome import GoHomeCollector
+from .collectors.pvp import PVPCollector
 from .collectors.sodnedrazbe import EDrazbeCollector, SodneDrazbeCollector
 from .db import DB
 from .pipeline import ingest
@@ -27,6 +29,8 @@ COLLECTORS = {
     "edrazbe": EDrazbeCollector,
     "gohome": GoHomeCollector,
     "nepremicnine": NepremicnineCollector,
+    "fina": FinaCollector,
+    "pvp": PVPCollector,
 }
 STAGES = ["kandidat", "desk_check", "ogled", "memo", "investitorji", "spv", "zavrnjeno"]
 

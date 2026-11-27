@@ -23,8 +23,9 @@ def _eur(v):
 
 def _label(l):
     extra = json.loads(l["extra"]) if isinstance(l.get("extra"), str) and l["extra"] else (l.get("extra") or {})
-    if l["source"] in ("sodnedrazbe", "edrazbe"):
-        return f"{l['source']} · ID objave {extra.get('publication_id', l['source_id'])} · {extra.get('case', '')}"
+    country = f"[{extra['country']}] " if extra.get("country") else ""
+    if l["source"] in ("sodnedrazbe", "edrazbe", "fina", "pvp"):
+        return f"{country}{l['source']} · ID {extra.get('publication_id', l['source_id'])} · {extra.get('case', '')}"
     if extra.get("via"):
         return f"{l['source']} · {extra['via']}"
     return l["source"]

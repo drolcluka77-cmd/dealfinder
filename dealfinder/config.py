@@ -44,9 +44,18 @@ GOHOME_PATHS = [
 GOHOME_MAX_PAGES = _int("GOHOME_MAX_PAGES", 80)
 GOHOME_DELAY = float(os.environ.get("GOHOME_DELAY", "12"))
 
+# Italija (PVP): regije, ločene z vejico (imena kot na pvp.giustizia.it)
+PVP_REGIONS = [
+    r.strip()
+    for r in os.environ.get("PVP_REGIONS", "Friuli-Venezia Giulia,Veneto,Toscana,Umbria").split(",")
+    if r.strip()
+]
+
 # Vklopljeni viri (ločeni z vejico)
 SOURCES = [
-    s.strip() for s in os.environ.get("SOURCES", "sodnedrazbe,edrazbe,gohome,nepremicnine").split(",") if s.strip()
+    s.strip()
+    for s in os.environ.get("SOURCES", "sodnedrazbe,edrazbe,gohome,nepremicnine,fina,pvp").split(",")
+    if s.strip()
 ]
 
 # Digest: prejemnik in pošiljanje (Brevo API ali SMTP). Brez nastavitev se
@@ -79,5 +88,6 @@ FIT_KEYWORDS = [
     "castello", "dimora storica", "palazzo", "borgo", "villa storica", "casale",
     "dvorac", "kurija", "ladanjska", "imanje",
     "chateau", "manoir", "demeure", "domaine", "maison de maitre",
+    "villa padronale", "d'epoca", "rustico", "agriturismo", "dvorac", "kurija",
     "hotel", "penzion", "gostisce", "turisticn", "apartmaj",
 ]

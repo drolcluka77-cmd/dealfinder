@@ -12,6 +12,8 @@ ob ponedeljkih pa pošlje digest z najboljšimi kandidati do `MAX_PRICE`.
 | **SodneDrazbe.si** | javni JSON API, ki ga uporablja stran (`api.sodnedrazbe.si/public/publication/list`) | vse objave nepremičnin (izvršbe + stečaji), ~600 objav |
 | **eDražbe.si** | isti tip API-ja (`api.sys.edrazbe.si`) – javne dražbe države (MNZJU), občin, družb, upraviteljev | vse objave nepremičnin |
 | **GoHome.si** | HTML seznam (`li.result`), združuje oglase ~34 agencij in portalov, vključno z zgodovino cene | kategorija »hiša«, do 80 strani |
+| **FINA Očevidnik** (HR) | uradni CSV celotnega registra sodnih e-dražb (`ponip.fina.hr/ocevidnik-web/preuzmi/csv`) | vse nepremičnine z nadmetanjem, ki še ni končano (~530) |
+| **PVP** (IT) | JSON API Portale delle Vendite Pubbliche; pot API-ja se poišče ob zagonu | prihajajoče prodaje v regijah `PVP_REGIONS` (privzeto FJK, Benečija, Toskana, Umbrija) do `MAX_PRICE` |
 | **Nepremicnine.net** | HTML seznam kategorij (kartice `.property-box`), upošteva robots.txt, 4 s zamika | privzeto prvih 40 strani kategorije »hiša« (iz Railwaya trenutno 403) |
 
 Iz Nepremicnine.net se hranijo le povezava in osnovna dejstva (cena, m², leto,
@@ -35,6 +37,7 @@ kraj, prodajalec, kratek povzetek). Ne hranijo se slike in celotni opisi.
 | €/m² pod 60 % / 75 % mediane kraja (≥5 primerjav) | +15 / +8 |
 | **kazen:** le solastniški delež (npr. 1/8) | −25 |
 | **kazen:** samo zemljišče brez objekta | −10 |
+| **kazen:** objekt ni prost (stanovalci/stvari; HR in IT podatek) | −10 |
 
 Uteži so v `dealfinder/scoring.py`, ključne besede v `dealfinder/config.py`.
 
@@ -68,7 +71,8 @@ Brez `DATABASE_URL` se uporabi lokalna datoteka `dealfinder.db` (SQLite).
    - po želji `MAX_PRICE` (500000), `MIN_SCORE` (35), `LONG_DAYS` (90),
      `NEPREMICNINE_MAX_PAGES` (40), `NEPREMICNINE_CATEGORIES` (seznam URL-jev, ločenih z vejico),
      `GOHOME_PATHS` (`/nepremicnine/hisa`), `GOHOME_MAX_PAGES` (80),
-     `SOURCES` (`sodnedrazbe,edrazbe,gohome,nepremicnine`)
+     `PVP_REGIONS` (`Friuli-Venezia Giulia,Veneto,Toscana,Umbria`),
+     `SOURCES` (`sodnedrazbe,edrazbe,gohome,nepremicnine,fina,pvp`)
 4. `railway.json` nastavi cron `15 5 * * *` (UTC, približno 6:15 po našem času):
    vsak dan zajem in score, ob ponedeljkih še digest.
 
@@ -84,8 +88,9 @@ Ročni zagon na Railwayu: `railway run python -m dealfinder top`.
   izpiše **ID objave** in opravilno številko (npr. `St 875/2024`). Po njem
   iščeš na strani.
 - Pri dražbah vedno preveri ZK, bremena, solastniški delež, varščino in rok prijave.
-- Naslednji viri: PVP / astegiudiziarie.it (IT), FINA e-Dražbe (HR),
-  Immobiliare/Casa.it, Njuškalo. Vsak je nov razred v `dealfinder/collectors/`
+- Italijanske dražbe znižujejo izhodiščno ceno ob vsakem neuspelem poskusu
+  (običajno −25 %); ker je `source_id` sodišče + postopek + lot, se to vidi kot znižanje cene.
+- Naslednji viri: Immobiliare/Casa.it, Njuškalo (komercialni portali z zaščito pred boti). Vsak je nov razred v `dealfinder/collectors/`
   z metodo `collect()`, ki vrne `CollectResult`.
 - Deduplikacija je namenoma konzervativna (kraj + površina ±3 % + zemljišče ±10 %
   ali koordinate <400 m). Podobnost slik je za 2. fazo.

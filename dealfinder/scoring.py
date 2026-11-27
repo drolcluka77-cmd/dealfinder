@@ -121,7 +121,12 @@ def score_property(listings, events, medians, now=None):
     # kazni
     if any(not share_is_full(l.get("share")) for l in active):
         add(-25, f"le solastniški delež ({next(l['share'] for l in active if not share_is_full(l.get('share')))})")
-    is_land = all("zemlji" in norm_text(l.get("property_type")) for l in active)
+    if any(l["extra"].get("occupied") for l in active):
+        add(-10, "ni prosta (stanovalci/stvari)")
+    is_land = all(
+        any(w in norm_text(l.get("property_type")) for w in ("zemlji", "terren"))
+        for l in active
+    )
     if is_land and not any((l.get("area_m2") or 0) > 0 for l in active):
         add(-10, "samo zemljišče, brez objekta")
 

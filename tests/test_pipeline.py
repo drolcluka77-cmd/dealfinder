@@ -200,3 +200,59 @@ def test_gohome_partial_when_page_cap(monkeypatch):
     monkeypatch.setattr(c, "fetch", lambda u: html)
     res = c.collect()
     assert len(res.listings) == 3 and not res.complete and "3 od 1739" in res.error
+
+
+# --- Hrvaška in Italija -----------------------------------------------------
+def test_parse_fina_csv(db):
+    from dealfinder.collectors.fina import parse_csv
+    ls = {l.source_id: l for l in parse_csv((FX / "fina_ocevidnik.csv").read_text(encoding="utf-8"), today="2026-11-27")}
+    assert set(ls) == {"58903", "59155", "46171", "59255", "55551"}   # brez imovine in končanih
+    p = ls["58903"]
+    assert (p.sale_round, p.price, p.estimated_price, p.city) == (4, 1.0, 89500.0, "Donja Pačetina")
+    assert p.extra["country"] == "HR" and p.extra["procedure"] == "stečaj"
+    assert ls["59255"].share == "1/4"
+    assert ls["46171"].extra["occupied"] and ls["46171"].property_type == "Kuća" and ls["46171"].city == "Rakitje"
+    s = ls["55551"]
+    assert s.property_type == "Stan" and s.area_m2 == 85.52 and s.city == "Split"
+
+    ingest(db, CollectResult("fina", list(ls.values()), True), iso(T0))
+    scoring.score_all(db, now=T0)
+    by = {t["source_id"]: t for t in scoring.top_candidates(db, min_score=0, limit=50)}
+    assert by["58903"]["score"] >= 75 and any("4. prodaja" in r for r in by["58903"]["reasons"])
+    assert any("ni prosta" in r for r in by["46171"]["reasons"])
+
+
+def test_parse_pvp(db):
+    from dealfinder.collectors.pvp import parse_items
+    data = json.loads((FX / "pvp_list.json").read_text())
+    ls = {l.title: l for l in parse_items(data["body"]["content"], "Umbria")}
+    v = next(l for t, l in ls.items() if t.startswith("Villa"))
+    assert v.price == 384000 and v.city == "Alessandria" and v.extra["country"] == "IT"
+    assert v.url.endswith("idAnnuncio=790749") and v.source_id == "0060030091-35-LOTTO UNICO-alessandria"
+    fol = next(l for l in ls.values() if l.city == "Foligno")
+    assert fol.extra["occupied"] and fol.extra["min_offer"] == 157500
+
+    # naslednji poskus prodaje istega lota z nižjo ceno -> price_drop
+    ingest(db, CollectResult("pvp", list(ls.values()), True), iso(T0))
+    again = parse_items([dict(data["body"]["content"][3], id=999, prezzoBaseAsta=288000.0)], "Piemonte")
+    s = ingest(db, CollectResult("pvp", again, False), iso(T0 + timedelta(60)))
+    assert s["price_drop"] == 1
+    scoring.score_all(db, now=T0 + timedelta(60))
+    top = {t["city"]: t for t in scoring.top_candidates(db, min_score=0, limit=50)}
+    r = " ".join(top["Alessandria"]["reasons"])
+    assert "cena znižana za 25%" in r
+    assert "d'epoca" in r or "dimora" in r
+
+
+def test_pvp_collect_paginates(monkeypatch):
+    from dealfinder.collectors.pvp import PVPCollector
+    data = json.loads((FX / "pvp_list.json").read_text())["body"]
+    c = PVPCollector(regions=["Umbria", "Toscana"], delay=0)
+    monkeypatch.setattr(c, "discover_api", lambda: "/ric-x/ric-ms")
+    calls = []
+    def fake(region, page):
+        calls.append((region, page))
+        return data
+    monkeypatch.setattr(c, "fetch", fake)
+    res = c.collect()
+    assert calls == [("Umbria", 0), ("Toscana", 0)] and res.complete and len(res.listings) == 4
