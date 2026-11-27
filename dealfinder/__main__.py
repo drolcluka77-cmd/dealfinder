@@ -16,18 +16,28 @@ from datetime import datetime, timezone
 
 from . import config, digest, scoring
 from .collectors.nepremicnine import NepremicnineCollector
-from .collectors.sodnedrazbe import SodneDrazbeCollector
+from .collectors.gohome import GoHomeCollector
+from .collectors.sodnedrazbe import EDrazbeCollector, SodneDrazbeCollector
 from .db import DB
 from .pipeline import ingest
 from .util import now_iso
 
-COLLECTORS = {"sodnedrazbe": SodneDrazbeCollector, "nepremicnine": NepremicnineCollector}
+COLLECTORS = {
+    "sodnedrazbe": SodneDrazbeCollector,
+    "edrazbe": EDrazbeCollector,
+    "gohome": GoHomeCollector,
+    "nepremicnine": NepremicnineCollector,
+}
 STAGES = ["kandidat", "desk_check", "ogled", "memo", "investitorji", "spv", "zavrnjeno"]
 
 
 def cmd_collect(db, sources):
     for name in sources:
-        res = COLLECTORS[name]().collect()
+        try:
+            res = COLLECTORS[name]().collect()
+        except Exception as e:  # en pokvarjen vir ne sme ustaviti ostalih
+            print(f"[{name}] NAPAKA: {e!r}")
+            continue
         stats = ingest(db, res)
         flag = "celoten" if res.complete else "delni"
         print(f"[{name}] {len(res.listings)} oglasov ({flag} zajem) {stats}" + (f" NAPAKA: {res.error}" if res.error else ""))
@@ -61,7 +71,7 @@ def main(argv=None):
     if a.cmd == "init":
         print(f"Baza pripravljena ({db.kind}).")
     elif a.cmd == "collect":
-        cmd_collect(db, [a.source] if a.source else list(COLLECTORS))
+        cmd_collect(db, [a.source] if a.source else [s for s in config.SOURCES if s in COLLECTORS])
     elif a.cmd == "score":
         print(f"Ocenjenih objektov: {scoring.score_all(db)}")
     elif a.cmd == "top":
@@ -74,7 +84,7 @@ def main(argv=None):
         if a.send:
             print(digest.send(d))
     elif a.cmd == "run":
-        cmd_collect(db, list(COLLECTORS))
+        cmd_collect(db, [s for s in config.SOURCES if s in COLLECTORS])
         print(f"Ocenjenih objektov: {scoring.score_all(db)}")
         if datetime.now(timezone.utc).weekday() == a.digest_weekday:
             d = digest.build(db, days=7)

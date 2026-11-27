@@ -36,6 +36,18 @@ NEPREMICNINE_CATEGORIES = [
 ]
 NEPREMICNINE_MAX_PAGES = _int("NEPREMICNINE_MAX_PAGES", 40)
 
+# GoHome.si: poti seznamov (vsaka mora biti celovit seznam, ne podmnožica,
+# sicer bi oglase, ki izpadejo iz seznama, napačno označili kot umaknjene)
+GOHOME_PATHS = [
+    p.strip() for p in os.environ.get("GOHOME_PATHS", "/nepremicnine/hisa").split(",") if p.strip()
+]
+GOHOME_MAX_PAGES = _int("GOHOME_MAX_PAGES", 80)
+
+# Vklopljeni viri (ločeni z vejico)
+SOURCES = [
+    s.strip() for s in os.environ.get("SOURCES", "sodnedrazbe,edrazbe,gohome,nepremicnine").split(",") if s.strip()
+]
+
 # Digest: prejemnik in pošiljanje (Brevo API ali SMTP). Brez nastavitev se
 # digest le izpiše / shrani v datoteko.
 DIGEST_TO = os.environ.get("DIGEST_TO", "")

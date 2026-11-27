@@ -1,4 +1,5 @@
-"""Sodne dražbe (SodneDrazbe.si) – javni JSON API, ki ga uporablja spletna stran.
+"""Dražbe na platformi Izstop: SodneDrazbe.si (sodišča) in eDražbe.si (država,
+občine, upravitelji ...). Obe strani uporabljata isti javni JSON API.
 
 En zapis v API-ju = en predmet prodaje; ena objava (publication) ima lahko več
 predmetov (npr. hiša + parcele v paketu). Združimo jih v en Listing na objavo.
@@ -19,7 +20,7 @@ def _rel(row, key):
     return r.get("valueContent") or ""
 
 
-def parse_rows(rows):
+def parse_rows(rows, source="sodnedrazbe", site_url="https://sodnedrazbe.si/", forced=True):
     """Seznam zapisov iz API-ja -> seznam Listing (en na objavo)."""
     groups = {}
     for row in rows:
@@ -71,9 +72,9 @@ def parse_rows(rows):
 
         out.append(
             Listing(
-                source="sodnedrazbe",
+                source=source,
                 source_id=str(pub_id),
-                url="https://sodnedrazbe.si/",
+                url=site_url,
                 title=title,
                 property_type=_rel(main, "subjectTypeRelation"),
                 city=city or main.get("cadastralMunicipalityName") or "",
@@ -84,16 +85,19 @@ def parse_rows(rows):
                 year_built=main.get("constructionYear"),
                 price=to_float(head.get("startingPrice")),
                 estimated_price=est,
-                seller=f"{_rel(head, 'courtRelation')}",
+                seller=_rel(head, "courtRelation") or (f"org. {head['organization']}" if head.get("organization") else ""),
                 description=" | ".join(descs)[:2000],
-                is_forced_sale=True,
+                is_forced_sale=forced,
                 sale_round=rnd,
                 auction_date=head.get("saleStartAt"),
                 share=partial or (shares[0] if shares else None),
                 extra={
                     "publication_id": pub_id,
                     "procedure": _rel(head, "procedureTypeRelation"),
-                    "case": f"{_rel(head, 'registerTypeRelation')} {head.get('caseNumber')}/{head.get('caseYear')}",
+                    "public_auction": True,
+                    "sale_method": _rel(head, "saleMethodRelation"),
+                    "organization": head.get("organization"),
+                    "case": f"{_rel(head, 'registerTypeRelation')} {head.get('caseNumber')}/{head.get('caseYear')}".strip(),
                     "sale_form": _rel(head, "saleFormRelation"),
                     "sale_type": _rel(head, "saleTypeRelation"),
                     "status": head.get("status"),
@@ -109,8 +113,12 @@ def parse_rows(rows):
     return out
 
 
-class SodneDrazbeCollector(Collector):
+class IzstopAuctionCollector(Collector):
     name = "sodnedrazbe"
+    api = API
+    origin = "https://sodnedrazbe.si"
+    site_url = "https://sodnedrazbe.si/"
+    forced = True
 
     def fetch_page(self, offset):
         self.polite_wait()
@@ -120,15 +128,18 @@ class SodneDrazbeCollector(Collector):
             "pagination": {"offset": offset, "limit": PAGE},
         }
         r = self.session.post(
-            API,
+            self.api,
             json=body,
-            headers={"Origin": "https://sodnedrazbe.si", "Referer": "https://sodnedrazbe.si/"},
+            headers={"Origin": self.origin, "Referer": self.origin + "/"},
             timeout=60,
         )
         if r.status_code in (401, 403, 429):
             raise Blocked(f"HTTP {r.status_code}")
         r.raise_for_status()
         return r.json()
+
+    def parse(self, rows):
+        return parse_rows(rows, self.name, self.site_url, self.forced)
 
     def collect(self):
         rows, offset, total = [], 0, None
@@ -141,6 +152,19 @@ class SodneDrazbeCollector(Collector):
                     break
                 rows.extend(batch)
                 offset += PAGE
-            return CollectResult(self.name, parse_rows(rows), complete=total is not None and offset >= total)
+            return CollectResult(self.name, self.parse(rows), complete=total is not None and offset >= total)
         except (Blocked, requests.RequestException, ValueError) as e:
-            return CollectResult(self.name, parse_rows(rows), complete=False, error=str(e))
+            return CollectResult(self.name, self.parse(rows), complete=False, error=str(e))
+
+
+class SodneDrazbeCollector(IzstopAuctionCollector):
+    """Sodne dražbe: izvršbe in stečaji."""
+
+
+class EDrazbeCollector(IzstopAuctionCollector):
+    """eDražbe.si: javne dražbe države (MNZJU), občin, družb in upraviteljev."""
+    name = "edrazbe"
+    api = "https://api.sys.edrazbe.si/public/publication/list"
+    origin = "https://mju.edrazbe.si"
+    site_url = "https://mju.edrazbe.si/"
+    forced = False

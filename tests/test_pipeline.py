@@ -128,3 +128,46 @@ def test_collector_paginates(monkeypatch):
     res = c.collect()
     assert calls == [CAT, CAT + "2/", CAT + "3/"]
     assert res.complete and len(res.listings) == 3
+
+
+# --- novi slovenski viri ----------------------------------------------------
+def test_parse_edrazbe_and_score(db):
+    from dealfinder.collectors.sodnedrazbe import EDrazbeCollector
+    data = json.loads((FX / "edrazbe_list.json").read_text())
+    ls = {l.source_id: l for l in EDrazbeCollector(delay=0).parse(data["list"])}
+    assert len(ls) == 5                      # paket Trubarjeva = 1 objava
+    pol = ls["20261106-01010-001"]
+    assert pol.source == "edrazbe" and not pol.is_forced_sale and pol.extra["public_auction"]
+    assert (pol.area_m2, pol.year_built, pol.price, pol.city) == (136.8, 1900, 135600, "Polzela")
+    assert ls["20261104-01040-001"].land_m2 == 835
+    ingest(db, CollectResult("edrazbe", list(ls.values()), True), iso(T0))
+    scoring.score_all(db, now=T0)
+    by = {t["source_id"]: t for t in scoring.top_candidates(db, min_score=0, limit=50)}
+    assert any("javna dražba" in r for r in by["20261106-01010-001"]["reasons"])
+    assert any("solastniški" in r for r in by["20261111-01010-001"]["reasons"])
+
+
+def test_parse_gohome():
+    from dealfinder.collectors.gohome import parse_list_page as gh
+    items, nxt = gh((FX / "gohome_list.html").read_text())
+    assert nxt == "https://www.gohome.si/nepremicnine/hisa/stran-2"
+    by = {i.source_id: i for i in items}
+    p = by["8611389"]
+    assert (p.property_type, p.city, p.price, p.area_m2) == ("Hiša", "Prelože Pri Lokvi", 359000, 178.7)
+    assert p.extra["orig_price"] == 394900 and p.extra["listed_at"] == "2026-05-28"
+    assert p.url.startswith("https://ruj-meridoma.si/")
+    k = by["8614567"]
+    assert k.year_built == 1930 and k.seller == "www.dfi.si"
+    assert by["8642207"].land_m2 == 1072
+
+
+def test_gohome_history_scores_drop_and_age(db):
+    from dealfinder.collectors.gohome import parse_list_page as gh
+    items, _ = gh((FX / "gohome_list.html").read_text())
+    now = datetime(2026, 11, 27, tzinfo=timezone.utc)
+    ingest(db, CollectResult("gohome", items, False), iso(now))
+    scoring.score_all(db, now=now)
+    by = {t["source_id"]: t for t in scoring.top_candidates(db, min_score=0, limit=50)}
+    txt = " ".join(by["8611389"]["reasons"])
+    assert "znižana" not in txt  # -9 % je pod pragom 10 %
+    assert "na trgu ~183 dni" in txt

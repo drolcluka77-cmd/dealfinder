@@ -10,7 +10,9 @@ ob ponedeljkih pa pošlje digest z najboljšimi kandidati do `MAX_PRICE`.
 | Vir | Kako | Pokritost |
 |---|---|---|
 | **SodneDrazbe.si** | javni JSON API, ki ga uporablja stran (`api.sodnedrazbe.si/public/publication/list`) | vse objave nepremičnin (izvršbe + stečaji), ~600 objav |
-| **Nepremicnine.net** | HTML seznam kategorij (kartice `.property-box`), upošteva robots.txt, 4 s zamika | privzeto prvih 40 strani kategorije »hiša« |
+| **eDražbe.si** | isti tip API-ja (`api.sys.edrazbe.si`) – javne dražbe države (MNZJU), občin, družb, upraviteljev | vse objave nepremičnin |
+| **GoHome.si** | HTML seznam (`li.result`), združuje oglase ~34 agencij in portalov, vključno z zgodovino cene | kategorija »hiša«, do 80 strani |
+| **Nepremicnine.net** | HTML seznam kategorij (kartice `.property-box`), upošteva robots.txt, 4 s zamika | privzeto prvih 40 strani kategorije »hiša« (iz Railwaya trenutno 403) |
 
 Iz Nepremicnine.net se hranijo le povezava in osnovna dejstva (cena, m², leto,
 kraj, prodajalec, kratek povzetek). Ne hranijo se slike in celotni opisi.
@@ -20,11 +22,12 @@ kraj, prodajalec, kratek povzetek). Ne hranijo se slike in celotni opisi.
 | Signal | Točke |
 |---|---|
 | sodna dražba / stečajna prodaja | +30 |
+| javna dražba (država, občina, družba) | +15 |
 | 2. prodaja / 3. ali kasnejša | +10 / +20 |
 | izklicna cena ≤70 % / ≤50 % ocenjene vrednosti | +15 / +25 |
 | cena znižana ≥10 % / ≥20 % (od prvega opažanja, tudi čez ponovne objave) | +10 / +20 |
 | ≥2 znižanji | +5 |
-| opažen ≥90 / ≥180 dni (`LONG_DAYS`) | +10 / +15 |
+| opažen ≥90 / ≥180 dni (`LONG_DAYS`), ali datum objave na GoHome, če je starejši | +10 / +15 |
 | ponovno objavljen pod novim ID-jem | +10 |
 | na več portalih | +5 |
 | distress ključne besede (SLO/IT/HR/FR) | +10 |
@@ -63,7 +66,9 @@ Brez `DATABASE_URL` se uporabi lokalna datoteka `dealfinder.db` (SQLite).
    - `DIGEST_FROM` – preverjen pošiljatelj v Brevu
    - `BREVO_API_KEY` – ali namesto tega `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`
    - po želji `MAX_PRICE` (500000), `MIN_SCORE` (35), `LONG_DAYS` (90),
-     `NEPREMICNINE_MAX_PAGES` (40), `NEPREMICNINE_CATEGORIES` (seznam URL-jev, ločenih z vejico)
+     `NEPREMICNINE_MAX_PAGES` (40), `NEPREMICNINE_CATEGORIES` (seznam URL-jev, ločenih z vejico),
+     `GOHOME_PATHS` (`/nepremicnine/hisa`), `GOHOME_MAX_PAGES` (80),
+     `SOURCES` (`sodnedrazbe,edrazbe,gohome,nepremicnine`)
 4. `railway.json` nastavi cron `15 5 * * *` (UTC, približno 6:15 po našem času):
    vsak dan zajem in score, ob ponedeljkih še digest.
 

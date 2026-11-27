@@ -23,8 +23,10 @@ def _eur(v):
 
 def _label(l):
     extra = json.loads(l["extra"]) if isinstance(l.get("extra"), str) and l["extra"] else (l.get("extra") or {})
-    if l["source"] == "sodnedrazbe":
-        return f"ID objave {extra.get('publication_id', l['source_id'])} · {extra.get('case', '')}"
+    if l["source"] in ("sodnedrazbe", "edrazbe"):
+        return f"{l['source']} · ID objave {extra.get('publication_id', l['source_id'])} · {extra.get('case', '')}"
+    if extra.get("via"):
+        return f"{l['source']} · {extra['via']}"
     return l["source"]
 
 

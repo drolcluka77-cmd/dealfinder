@@ -36,11 +36,23 @@ def score_property(listings, events, medians, now=None):
     active = [l for l in listings if l["status"] == "active"] or listings
     best = min(active, key=lambda l: l["price"] or 1e18)
 
-    # 1) prisilna prodaja
+    for l in listings:
+        if isinstance(l.get("extra"), str):
+            try:
+                l["extra"] = json.loads(l["extra"] or "{}")
+            except ValueError:
+                l["extra"] = {}
+        l["extra"] = l.get("extra") or {}
+
+    # 1) prisilna prodaja / javna dražba
     forced = [l for l in active if l["is_forced_sale"]]
-    if forced:
-        f = forced[0]
-        add(30, "sodna dražba / stečajna prodaja")
+    public = [l for l in active if l["extra"].get("public_auction") and not l["is_forced_sale"]]
+    if forced or public:
+        f = (forced or public)[0]
+        if forced:
+            add(30, "sodna dražba / stečajna prodaja")
+        else:
+            add(15, "javna dražba (država, občina, družba)")
         rnd = f.get("sale_round") or 1
         if rnd >= 3:
             add(20, f"že {rnd}. prodaja")
@@ -56,6 +68,7 @@ def score_property(listings, events, medians, now=None):
     # 2) znižanja cene
     drops = [e for e in events if e["kind"] == "price_drop"]
     first_prices = [e["new_value"] for e in events if e["kind"] == "new" and e["new_value"]]
+    first_prices += [l["extra"]["orig_price"] for l in listings if l["extra"].get("orig_price")]
     if first_prices and best.get("price"):
         cut = 1 - best["price"] / max(first_prices)
         if cut >= 0.2:
@@ -68,11 +81,17 @@ def score_property(listings, events, medians, now=None):
     # 3) čas na trgu (lastno opažanje)
     first_seen = min(parse_iso(l["first_seen"]) for l in listings)
     days = (now - first_seen).days
-    if not forced:
+    label = f"opažen {days} dni"
+    listed = [parse_iso(l["extra"]["listed_at"] + "T00:00:00+00:00") for l in listings if l["extra"].get("listed_at")]
+    if listed:
+        pdays = (now - min(listed)).days
+        if pdays > days:
+            days, label = pdays, f"na trgu ~{pdays} dni (datum portala)"
+    if not (forced or public):
         if days >= 2 * config.LONG_DAYS:
-            add(15, f"opažen {days} dni")
+            add(15, label)
         elif days >= config.LONG_DAYS:
-            add(10, f"opažen {days} dni")
+            add(10, label)
 
     # 4) ponovne objave / več virov
     if any(e["kind"] == "relisted" for e in events):
@@ -83,7 +102,7 @@ def score_property(listings, events, medians, now=None):
     # 5) ključne besede
     text = " ".join(f"{l.get('title', '')} {l.get('description', '')}" for l in listings)
     kws = _has_kw(text, config.DISTRESS_KEYWORDS)
-    if kws and not forced:
+    if kws and not (forced or public):
         add(10, "ključne besede: " + ", ".join(kws[:3]))
     fit = _has_kw(text + " " + " ".join(l.get("property_type") or "" for l in listings), config.FIT_KEYWORDS)
     if fit:
