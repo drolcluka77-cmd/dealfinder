@@ -93,6 +93,9 @@ def main(argv=None):
             print(digest.send(d))
     elif a.cmd == "run":
         cmd_collect(db, [s for s in config.SOURCES if s in COLLECTORS])
+        from .collectors.manual import import_pending
+        for fname, src, n, stats in import_pending(db, ingest, now_iso):
+            print(f"[ročni uvoz {fname}] {src}: {n} oglasov {stats}")
         print(f"Ocenjenih objektov: {scoring.score_all(db)}")
         print("--- TOP 15 ---")
         cmd_top(db, 15)

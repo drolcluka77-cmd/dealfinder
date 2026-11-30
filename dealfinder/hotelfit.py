@@ -61,7 +61,8 @@ TYPE_STRONG = [  # že turistična raba ali idealna tipologija
     "hotel", "penzion", "gostisc", "gostilna z", "turisticna kmetija", "turisticni objekt",
     "albergo", "alberghi", "agriturismo", "b&b", "bed and breakfast", "residence",
     "dvorec", "grascina", "kurija", "dvorac", "castello", "dimora storica",
-    "villa storica", "villa padronale", "palazzo", "borgo", "casale", "chateau", "manoir",
+    "villa storica", "villa padronale", "palazzo", "borgo medievale", "antico borgo", "casale",
+    "chateau", "manoir",
 ]
 TYPE_GOOD = [
     "apartmaj", "apartman", "sobe za oddajo", "vila", "villa", "kmetija", "domacija", "posestvo", "imanje", "rustico", "casa colonica",
@@ -127,6 +128,8 @@ def score_fit(listings):
     text = norm_text(" ".join(
         f"{l.get('title', '')} {l.get('property_type', '')} {l.get('description', '')}" for l in active
     ))
+    # imena krajev, ki niso tip objekta
+    text = re.sub(r"citta di castello|castel\w* \w+|borgo \w+(?= -|,)", " ", text)
     ptype = norm_text(" ".join(l.get("property_type") or "" for l in active))
     area = max((l.get("area_m2") or 0) for l in active)
     land = max((l.get("land_m2") or 0) for l in active)

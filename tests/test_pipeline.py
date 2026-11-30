@@ -352,3 +352,15 @@ def test_fina_city_cut():
         "k.o. Šestine.", "k.o. Daruvar i to kčbr. 12, kuća")
     ls = {l.source_id: l for l in fina.parse_csv(rows, today="2026-11-27")}
     assert ls["59155"].city == "Daruvar"
+
+
+def test_manual_import_once(db, tmp_path, monkeypatch):
+    from dealfinder.collectors import manual
+    from dealfinder.util import now_iso
+    f = tmp_path / "2026-11-30.json"
+    f.write_text(json.dumps({"listings": [
+        L("a1", 200000, source="casa").as_dict(), L("b1", 300000, source="njuskalo").as_dict()]}))
+    monkeypatch.setattr(manual, "DATA_DIR", tmp_path)
+    r1 = manual.import_pending(db, ingest, now_iso)
+    r2 = manual.import_pending(db, ingest, now_iso)
+    assert {x[1] for x in r1} == {"casa", "njuskalo"} and r2 == []
