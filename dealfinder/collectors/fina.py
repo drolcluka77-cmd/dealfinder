@@ -61,7 +61,8 @@ def parse_csv(text, today=None):
         text = f"{opis} {nap}"
 
         ko = KO_RE.search(opis)
-        city = ko.group(1).strip().title() if ko else ""
+        city = ko.group(1).strip() if ko else ""
+        city = re.split(r"\s+(?:i\s+to|i|k\.?\s*č|kč|kc|zk|z\.\s*k|u\s+naravi)\b", city, flags=re.I)[0].strip().title()
         ptype = _ptype(opis)
         am = AREA_RE.search(opis) or AREA2_RE.search(opis)
         area = _num(am.group(1)) if am else None

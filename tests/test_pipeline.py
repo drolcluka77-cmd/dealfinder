@@ -342,3 +342,13 @@ def test_suspicious_drop_not_scored(db):
     t = scoring.top_candidates(db, by="distress", min_score=0)[0]
     r = " ".join(t["reasons"])
     assert "znižana" not in r and "preveri" in r
+
+
+def test_fina_city_cut():
+    from dealfinder.collectors.fina import KO_RE
+    import re as _re
+    from dealfinder.collectors import fina
+    rows = (FX / "fina_ocevidnik.csv").read_text(encoding="utf-8").replace(
+        "k.o. Šestine.", "k.o. Daruvar i to kčbr. 12, kuća")
+    ls = {l.source_id: l for l in fina.parse_csv(rows, today="2026-11-27")}
+    assert ls["59155"].city == "Daruvar"
