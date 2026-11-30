@@ -39,9 +39,12 @@ NEPREMICNINE_MAX_PAGES = _int("NEPREMICNINE_MAX_PAGES", 40)
 # GoHome.si: poti seznamov (vsaka mora biti celovit seznam, ne podmnožica,
 # sicer bi oglase, ki izpadejo iz seznama, napačno označili kot umaknjene)
 GOHOME_PATHS = [
-    p.strip() for p in os.environ.get("GOHOME_PATHS", "/nepremicnine/hisa").split(",") if p.strip()
+    p.strip() for p in os.environ.get(
+        "GOHOME_PATHS",
+        "/nepremicnine/hisa,/nepremicnine/hotel,/nepremicnine/penzion,/nepremicnine/kmetija,/nepremicnine/vila",
+    ).split(",") if p.strip()
 ]
-GOHOME_MAX_PAGES = _int("GOHOME_MAX_PAGES", 80)
+GOHOME_MAX_PAGES = _int("GOHOME_MAX_PAGES", 20)
 GOHOME_DELAY = float(os.environ.get("GOHOME_DELAY", "12"))
 
 # Italija (PVP): regije, ločene z vejico (imena kot na pvp.giustizia.it)
@@ -50,6 +53,13 @@ PVP_REGIONS = [
     for r in os.environ.get("PVP_REGIONS", "Friuli-Venezia Giulia,Veneto,Toscana,Umbria").split(",")
     if r.strip()
 ]
+
+# Butični wellness hotel: ciljna velikost objekta (bruto m²) in razvrščanje
+HOTEL_MIN_M2 = _int("HOTEL_MIN_M2", 250)
+HOTEL_MAX_M2 = _int("HOTEL_MAX_M2", 1500)
+FIT_WEIGHT = float(os.environ.get("FIT_WEIGHT", "0.6"))  # delež fit v skupni oceni
+FIT_MIN = _int("FIT_MIN", 40)                             # min. hotel fit za digest
+RANK_BY = os.environ.get("RANK_BY", "hotel")              # "hotel" ali "distress"
 
 # Vklopljeni viri (ločeni z vejico)
 SOURCES = [

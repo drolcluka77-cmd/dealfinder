@@ -3,7 +3,7 @@ import json
 import statistics
 from datetime import datetime, timezone
 
-from . import config
+from . import config, hotelfit
 from .util import norm_text, now_iso, parse_iso, share_is_full
 
 
@@ -143,23 +143,37 @@ def score_all(db, now=None):
             continue
         events = db.all("SELECT * FROM events WHERE property_id = ? ORDER BY at", (p["id"],))
         s, why = score_property(listings, events, medians, now_dt)
+        f, fwhy = hotelfit.score_fit(listings)
+        rank = hotelfit.combined(s, f) if config.RANK_BY == "hotel" else s
         db.execute(
-            "UPDATE properties SET score = ?, score_reasons = ?, scored_at = ? WHERE id = ?",
-            (s, json.dumps(why, ensure_ascii=False), now_iso(), p["id"]),
+            "UPDATE properties SET score = ?, score_reasons = ?, fit_score = ?, fit_reasons = ?, "
+            "rank_score = ?, scored_at = ? WHERE id = ?",
+            (s, json.dumps(why, ensure_ascii=False), f, json.dumps(fwhy, ensure_ascii=False), rank,
+             now_iso(), p["id"]),
         )
     db.commit()
     return len(props)
 
 
-def top_candidates(db, limit=25, max_price=None, min_score=None, active_only=True):
+def top_candidates(db, limit=25, max_price=None, min_score=None, active_only=True, min_fit=None, by=None):
+    """by="hotel": filter fit >= FIT_MIN, razvrsti po skupni oceni; by="distress": po distress točkah."""
+    by = by or config.RANK_BY
     max_price = config.MAX_PRICE if max_price is None else max_price
-    min_score = config.MIN_SCORE if min_score is None else min_score
+    if by == "hotel":
+        min_fit = config.FIT_MIN if min_fit is None else min_fit
+        min_score = 0 if min_score is None else min_score
+        where, order = "COALESCE(p.fit_score, 0) >= ? AND p.score >= ?", "p.rank_score DESC, p.fit_score DESC"
+        params = (min_fit, min_score, max_price)
+    else:
+        min_score = config.MIN_SCORE if min_score is None else min_score
+        where, order = "p.score >= ?", "p.score DESC"
+        params = (min_score, max_price)
     rows = db.all(
-        "SELECT p.id AS property_id, p.score, p.score_reasons, l.* FROM properties p "
-        "JOIN listings l ON l.property_id = p.id "
-        "WHERE p.score >= ? AND l.price <= ? " + ("AND l.status = 'active' " if active_only else "")
-        + "ORDER BY p.score DESC, l.price ASC",
-        (min_score, max_price),
+        "SELECT p.id AS property_id, p.score, p.score_reasons, p.fit_score, p.fit_reasons, p.rank_score, l.* "
+        "FROM properties p JOIN listings l ON l.property_id = p.id "
+        f"WHERE {where} AND l.price <= ? " + ("AND l.status = 'active' " if active_only else "")
+        + f"ORDER BY {order}, l.price ASC",
+        params,
     )
     seen, out = set(), []
     for r in rows:
@@ -167,6 +181,7 @@ def top_candidates(db, limit=25, max_price=None, min_score=None, active_only=Tru
             continue
         seen.add(r["property_id"])
         r["reasons"] = json.loads(r.pop("score_reasons") or "[]")
+        r["fit_reasons"] = json.loads(r.get("fit_reasons") or "[]")
         out.append(r)
         if len(out) >= limit:
             break

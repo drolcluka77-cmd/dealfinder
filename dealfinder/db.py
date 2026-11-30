@@ -67,6 +67,13 @@ class DB:
                 lines = [ln for ln in stmt.splitlines() if not ln.strip().startswith("--")]
                 if "".join(lines).strip():
                     self.execute("\n".join(lines))
+        # migracije: nove kolone
+        for col, typ in (("fit_score", "INTEGER"), ("fit_reasons", "TEXT"), ("rank_score", "INTEGER")):
+            try:
+                self.execute(f"ALTER TABLE properties ADD COLUMN {col} {typ}")
+                self.commit()
+            except Exception:
+                self.conn.rollback()
         # Sprememba cene ob istem času kot prvo opažanje je artefakt podvojenih
         # vrstic v enem zajemu (ne pravo znižanje) -> pobriši
         self.execute(

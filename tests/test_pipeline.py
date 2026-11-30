@@ -72,7 +72,7 @@ def test_price_drop_remove_relist_and_score(db):
     assert len(pids) == 1, "ponovna objava mora biti isti objekt"
 
     scoring.score_all(db, now=T0 + timedelta(100))
-    top = scoring.top_candidates(db, min_score=0)
+    top = scoring.top_candidates(db, by='distress', min_score=0)
     best = top[0]
     assert best["source_id"] == "9"
     txt = " ".join(best["reasons"])
@@ -101,7 +101,7 @@ def test_auction_scoring_and_digest(db, monkeypatch):
     data = json.loads((FX / "sodnedrazbe_list.json").read_text())
     ingest(db, CollectResult("sodnedrazbe", parse_rows(data["list"]), True), iso(T0))
     scoring.score_all(db, now=T0)
-    top = scoring.top_candidates(db, min_score=0, limit=100)
+    top = scoring.top_candidates(db, by='distress', min_score=0, limit=100)
     by = {t["source_id"]: t for t in top}
     nov = by["20261127-0101-001"]
     assert nov["score"] >= 75  # dražba + 11. prodaja + 32 % ocene
@@ -109,7 +109,7 @@ def test_auction_scoring_and_digest(db, monkeypatch):
     assert by["20261126-0101-002"]["score"] < nov["score"]
     assert any("solastniški" in r for r in by["20261126-0101-002"]["reasons"])
 
-    d = digest.build(db, days=7, now=T0 + timedelta(1))
+    d = digest.build(db, days=7, now=T0 + timedelta(1), by='distress')
     assert "Novinci 42" in d["text"] and "<table" in d["html"]
     assert "DIGEST_TO" in digest.send(d) or "ni" in digest.send(d)
 
@@ -142,7 +142,7 @@ def test_parse_edrazbe_and_score(db):
     assert ls["20261104-01040-001"].land_m2 == 835
     ingest(db, CollectResult("edrazbe", list(ls.values()), True), iso(T0))
     scoring.score_all(db, now=T0)
-    by = {t["source_id"]: t for t in scoring.top_candidates(db, min_score=0, limit=50)}
+    by = {t["source_id"]: t for t in scoring.top_candidates(db, by='distress', min_score=0, limit=50)}
     assert any("javna dražba" in r for r in by["20261106-01010-001"]["reasons"])
     assert any("solastniški" in r for r in by["20261111-01010-001"]["reasons"])
 
@@ -167,7 +167,7 @@ def test_gohome_history_scores_drop_and_age(db):
     now = datetime(2026, 11, 27, tzinfo=timezone.utc)
     ingest(db, CollectResult("gohome", items, False), iso(now))
     scoring.score_all(db, now=now)
-    by = {t["source_id"]: t for t in scoring.top_candidates(db, min_score=0, limit=50)}
+    by = {t["source_id"]: t for t in scoring.top_candidates(db, by='distress', min_score=0, limit=50)}
     txt = " ".join(by["8611389"]["reasons"])
     assert "znižana" not in txt  # -9 % je pod pragom 10 %
     assert "na trgu ~183 dni" in txt
@@ -217,7 +217,7 @@ def test_parse_fina_csv(db):
 
     ingest(db, CollectResult("fina", list(ls.values()), True), iso(T0))
     scoring.score_all(db, now=T0)
-    by = {t["source_id"]: t for t in scoring.top_candidates(db, min_score=0, limit=50)}
+    by = {t["source_id"]: t for t in scoring.top_candidates(db, by='distress', min_score=0, limit=50)}
     assert by["58903"]["score"] >= 75 and any("4. prodaja" in r for r in by["58903"]["reasons"])
     assert any("ni prosta" in r for r in by["46171"]["reasons"])
 
@@ -238,7 +238,7 @@ def test_parse_pvp(db):
     s = ingest(db, CollectResult("pvp", again, False), iso(T0 + timedelta(60)))
     assert s["price_drop"] == 1
     scoring.score_all(db, now=T0 + timedelta(60))
-    top = {t["city"]: t for t in scoring.top_candidates(db, min_score=0, limit=50)}
+    top = {t["city"]: t for t in scoring.top_candidates(db, by='distress', min_score=0, limit=50)}
     r = " ".join(top["Alessandria"]["reasons"])
     assert "cena znižana za 25%" in r
     assert "d'epoca" in r or "dimora" in r
@@ -278,3 +278,49 @@ def test_duplicates_in_one_run_do_not_create_price_events(db):
     db.commit()
     db.init_schema()
     assert db.one("SELECT COUNT(*) AS n FROM events WHERE kind='price_drop'")["n"] == 0
+
+
+# --- butični wellness hotel -------------------------------------------------
+def _l(**kw):
+    base = dict(status="active", title="", property_type="", description="", city="", area_m2=None,
+                land_m2=None, lat=None, lon=None)
+    base.update(kw)
+    return base
+
+
+def test_hotel_fit_ranks_manor_over_flat_and_warehouse():
+    from dealfinder.hotelfit import score_fit
+    manor, mr = score_fit([_l(title="Dvorec z gospodarskim poslopjem", property_type="Hiše", area_m2=620,
+                              land_m2=8200, lat=46.24, lon=15.62,
+                              description="Graščina iz 18. stoletja, park, razgled, mirna lega")])
+    flat, _ = score_fit([_l(title="Stanovanje Maribor", property_type="Stanovanja", area_m2=60)])
+    shed, sr = score_fit([_l(title="Skladišče Ljubljana", property_type="Poslovni prostori",
+                             area_m2=900, description="industrijski objekt s skladiščem")])
+    assert manor >= 80 and flat == 0 and shed < 20
+    txt = " ".join(mr)
+    assert "dvorec" in txt and "termalno" in txt and "Rogaška" in txt and "~13 sob" in txt
+    assert "zemljišče 8200" in txt
+
+
+def test_hotel_fit_word_boundaries():
+    from dealfinder.hotelfit import score_fit
+    # "gradbeni" ne sme šteti kot "grad", "parkirišče" ne kot "park"
+    s, why = score_fit([_l(title="Hiša, KAMNIK", property_type="Hiša", area_m2=300,
+                           description="v 4. gradbeni fazi, parkirišče pred hišo")])
+    t = " ".join(why)
+    assert "grad" not in t.replace("gradbeni", "") and "park" not in t
+
+
+def test_hotel_ranking_combines(db, monkeypatch):
+    from dealfinder import config
+    monkeypatch.setattr(config, "RANK_BY", "hotel")
+    ingest(db, CollectResult("nepremicnine", [
+        L("v", 450000, title="VILA, PIRAN", city="Piran", area_m2=480, land_m2=2100,
+          description="Zgodovinska vila s pogledom na morje, vrt, možnost bazena"),
+        L("s", 90000, title="STANOVANJE, PIRAN", city="Piran", area_m2=55, land_m2=None,
+          property_type="Stanovanje", description="Nujno prodam"),
+    ], True), iso(T0))
+    scoring.score_all(db, now=T0)
+    top = scoring.top_candidates(db, min_score=0)
+    assert [t["source_id"] for t in top] == ["v"]          # stanovanje izpade (fit < 40)
+    assert top[0]["fit_score"] >= 70 and top[0]["rank_score"] > 0

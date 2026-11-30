@@ -47,10 +47,13 @@ def cmd_collect(db, sources):
         print(f"[{name}] {len(res.listings)} oglasov ({flag} zajem) {stats}" + (f" NAPAKA: {res.error}" if res.error else ""))
 
 
-def cmd_top(db, limit):
-    for c in scoring.top_candidates(db, limit=limit):
-        print(f"[{c['score']:>3}] {c['price'] or 0:>10,.0f} €  {c['title']}  ({c['source']})")
-        print(f"       {'; '.join(c['reasons'])}\n       {c['url']}")
+def cmd_top(db, limit, by=None):
+    from .digest import _label
+    for c in scoring.top_candidates(db, limit=limit, by=by):
+        print(f"[{c.get('rank_score')}|fit {c.get('fit_score')}|dist {c['score']}] "
+              f"{c['price'] or 0:>10,.0f} €  {c['title']}  ({_label(c)})")
+        print(f"       hotel: {'; '.join(c.get('fit_reasons') or [])}")
+        print(f"       distress: {'; '.join(c['reasons'])}\n       {c['url']}")
 
 
 def main(argv=None):
@@ -60,6 +63,7 @@ def main(argv=None):
     p = sub.add_parser("collect"); p.add_argument("--source", choices=list(COLLECTORS))
     sub.add_parser("score")
     p = sub.add_parser("top"); p.add_argument("--limit", type=int, default=25)
+    p.add_argument("--by", choices=["hotel", "distress"])
     p = sub.add_parser("digest"); p.add_argument("--days", type=int, default=7)
     p.add_argument("--send", action="store_true"); p.add_argument("--out")
     p = sub.add_parser("run"); p.add_argument("--digest-weekday", type=int, default=0)
@@ -79,7 +83,7 @@ def main(argv=None):
     elif a.cmd == "score":
         print(f"Ocenjenih objektov: {scoring.score_all(db)}")
     elif a.cmd == "top":
-        cmd_top(db, a.limit)
+        cmd_top(db, a.limit, a.by)
     elif a.cmd == "digest":
         d = digest.build(db, days=a.days)
         if a.out:
@@ -90,6 +94,8 @@ def main(argv=None):
     elif a.cmd == "run":
         cmd_collect(db, [s for s in config.SOURCES if s in COLLECTORS])
         print(f"Ocenjenih objektov: {scoring.score_all(db)}")
+        print("--- TOP 15 ---")
+        cmd_top(db, 15)
         if datetime.now(timezone.utc).weekday() == a.digest_weekday:
             d = digest.build(db, days=7)
             print(digest.send(d))
@@ -108,14 +114,14 @@ def main(argv=None):
             ):
                 print(f"#{r['property_id']} [{r['stage']}] score {r['score']} {r['title']} {r['price']} – {r['note']}\n   {r['url']}")
     elif a.cmd == "export":
-        rows = scoring.top_candidates(db, limit=1000, min_score=0)
+        rows = scoring.top_candidates(db, limit=5000, min_score=0, min_fit=0)
         cols = ["property_id", "score", "source", "title", "property_type", "city", "price", "estimated_price",
-                "area_m2", "land_m2", "year_built", "sale_round", "auction_date", "share", "first_seen", "url", "reasons"]
+                "area_m2", "land_m2", "year_built", "sale_round", "auction_date", "share", "first_seen", "url", "rank_score", "fit_score", "fit_reasons", "reasons"]
         with open(a.out, "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(cols)
             for r in rows:
-                w.writerow(["; ".join(r["reasons"]) if c == "reasons" else r.get(c) for c in cols])
+                w.writerow(["; ".join(r[c]) if c in ("reasons", "fit_reasons") else r.get(c) for c in cols])
         print(f"Izvoženo {len(rows)} -> {a.out}")
     db.close()
 

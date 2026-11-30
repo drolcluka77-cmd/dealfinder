@@ -41,6 +41,29 @@ kraj, prodajalec, kratek povzetek). Ne hranijo se slike in celotni opisi.
 
 Uteži so v `dealfinder/scoring.py`, ključne besede v `dealfinder/config.py`.
 
+## Butični wellness hotel (privzeti način razvrščanja)
+
+Vsak objekt dobi poleg distress točk še **hotel fit** (0–100, `dealfinder/hotelfit.py`):
+
+| Signal | Točke |
+|---|---|
+| tip: hotel, penzion, gostišče, apartmaji, dvorec, grad, graščina, castello, dimora storica, casale, agriturismo … | +30 |
+| tip: vila, kmetija, posestvo, domačija, rustico, samostojna hiša | +15 |
+| objekt 250–1500 m² (≈ 6–33 sob) / manjši ali večji | +25 / +10 |
+| zemljišče ≥600 / ≥1500 / ≥5000 m² | +4 / +10 / +15 |
+| ≤15 km od turistične točke (Bled, Piran, Brda, Istra, Toskana, Umbrija …) / ≤35 km | +15 / +6 |
+| termalno območje (Rogaška, Olimia, Čatež, Tuhelj, Saturnia, Bagno Vignoni …) | +10 |
+| wellness potencial v opisu: bazen, savna, termalni vrelec, jezero, razgled, gozd, vinograd … | do +15 |
+| **kazen:** stanovanje / del stavbe | −40 |
+| **kazen:** industrija, skladišče, garaža, pisarna | −20 do −35 |
+| **kazen:** objekt < 150 m² | −20 |
+
+Skupna ocena = 60 % hotel fit + 40 % distress (`FIT_WEIGHT`). V digest gredo objekti s
+hotel fit ≥ `FIT_MIN` (40). Za klasični način (samo distress) nastavi `RANK_BY=distress`.
+Ciljno velikost spremeniš s `HOTEL_MIN_M2` / `HOTEL_MAX_M2`.
+
+GoHome zdaj išče: hiša, hotel, penzion, kmetija, vila (`GOHOME_PATHS`).
+
 ## Lokalno
 
 ```bash

@@ -31,10 +31,11 @@ def _label(l):
     return l["source"]
 
 
-def build(db, days=7, now=None, limit=25):
+def build(db, days=7, now=None, limit=25, by=None):
     now = now or datetime.now(timezone.utc)
     since = (now - timedelta(days=days)).replace(microsecond=0).isoformat()
-    cands = top_candidates(db, limit=limit)
+    by = by or config.RANK_BY
+    cands = top_candidates(db, limit=limit, by=by)
     events = db.all(
         "SELECT e.kind, e.at, e.old_value, e.new_value, e.note, l.title, l.url, l.source, l.source_id, "
         "l.price, l.extra, p.score FROM events e JOIN listings l ON l.id = e.listing_id "
@@ -49,13 +50,16 @@ def build(db, days=7, now=None, limit=25):
     # --- text ---
     lines = [f"Dealfinder – pregled zadnjih {days} dni ({now:%d. %m. %Y})", "",
              f"Novih oglasov: {new_count} | sprememb: {len(events)} | kandidatov ≥{config.MIN_SCORE}: {len(cands)}", ""]
-    lines.append("NAJBOLJŠI KANDIDATI")
+    lines.append("NAJBOLJŠI KANDIDATI ZA BUTIČNI WELLNESS HOTEL" if by == "hotel" else "NAJBOLJŠI KANDIDATI")
     for c in cands:
-        lines.append(f"[{c['score']}] {c['title']} – {_eur(c['price'])}"
+        head = f"[skupaj {c.get('rank_score')} | hotel {c.get('fit_score')} | distress {c['score']}]" if by == "hotel" else f"[{c['score']}]"
+        lines.append(f"{head} {c['title']} – {_eur(c['price'])}"
                      + (f" (ocena {_eur(c['estimated_price'])})" if c.get("estimated_price") else ""))
         lines.append(f"    {c.get('property_type') or ''} · {c.get('area_m2') or '?'} m² · zemljišče {c.get('land_m2') or '?'} m²"
                      + (f" · dražba {c['auction_date'][:10]}" if c.get("auction_date") else ""))
-        lines.append(f"    {'; '.join(c['reasons'])}")
+        if by == "hotel":
+            lines.append(f"    hotel: {'; '.join(c.get('fit_reasons') or [])}")
+        lines.append(f"    distress: {'; '.join(c['reasons'])}")
         lines.append(f"    {c['url']}  [{_label(c)}]")
     lines += ["", "SPREMEMBE"]
     for e in events[:60]:
@@ -66,11 +70,13 @@ def build(db, days=7, now=None, limit=25):
     # --- html ---
     esc = html.escape
     rows = "".join(
-        f"<tr><td><b>{c['score']}</b></td><td><a href='{esc(c['url'])}'>{esc(c['title'] or '')}</a><br>"
+        f"<tr><td><b>{c.get('rank_score') if by == 'hotel' else c['score']}</b>"
+        + (f"<br><small>hotel {c.get('fit_score')}<br>distress {c['score']}</small>" if by == "hotel" else "")
+        + f"</td><td><a href='{esc(c['url'])}'>{esc(c['title'] or '')}</a><br>"
         f"<small>{esc(_label(c))}</small></td><td>{_eur(c['price'])}"
         + (f"<br><small>ocena {_eur(c['estimated_price'])}</small>" if c.get("estimated_price") else "")
         + f"</td><td>{esc(c.get('property_type') or '')}<br><small>{c.get('area_m2') or '?'} m² / {c.get('land_m2') or '?'} m²</small></td>"
-        f"<td>{(c.get('auction_date') or '')[:10]}</td><td><small>{esc('; '.join(c['reasons']))}</small></td></tr>"
+        f"<td>{(c.get('auction_date') or '')[:10]}</td><td><small>{esc('; '.join((c.get('fit_reasons') or []) + c['reasons']))}</small></td></tr>"
         for c in cands
     )
     ev = "".join(
@@ -82,7 +88,7 @@ def build(db, days=7, now=None, limit=25):
     body = f"""<html><body style="font-family:Arial,sans-serif;font-size:14px">
 <h2>Dealfinder – zadnjih {days} dni</h2>
 <p>Novih oglasov: <b>{new_count}</b> · sprememb: <b>{len(events)}</b> · kandidatov: <b>{len(cands)}</b> · dražb pred nami: <b>{len(soon)}</b></p>
-<h3>Najboljši kandidati (≤ {_eur(config.MAX_PRICE)})</h3>
+<h3>{"Kandidati za butični wellness hotel" if by == "hotel" else "Najboljši kandidati"} (≤ {_eur(config.MAX_PRICE)})</h3>
 <table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse">
 <tr><th>Score</th><th>Objekt</th><th>Cena</th><th>Tip</th><th>Dražba</th><th>Razlogi</th></tr>{rows}</table>
 <h3>Spremembe</h3><ul>{ev}</ul>
