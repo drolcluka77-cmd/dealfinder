@@ -94,9 +94,9 @@ DISTRESS_KEYWORDS = [
 ]
 
 FIT_KEYWORDS = [
-    "grad", "dvorec", "grascina", "zgodovinska vila", "posestvo", "domacija", "kmetija",
+    "dvorec", "grascina", "zgodovinska vila", "posestvo", "domacija", "kmetija",
     "castello", "dimora storica", "palazzo", "borgo", "villa storica", "casale",
-    "dvorac", "kurija", "ladanjska", "imanje",
+    "kurija", "ladanjska", "imanje",
     "chateau", "manoir", "demeure", "domaine", "maison de maitre",
     "villa padronale", "d'epoca", "rustico", "agriturismo", "dvorac", "kurija",
     "hotel", "penzion", "gostisce", "turisticn", "apartmaj",

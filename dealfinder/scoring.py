@@ -1,5 +1,6 @@
 """Distress score 0–100 na objekt (property) + razlogi v slovenščini."""
 import json
+import re
 import statistics
 from datetime import datetime, timezone
 
@@ -8,8 +9,9 @@ from .util import norm_text, now_iso, parse_iso, share_is_full
 
 
 def _has_kw(text, words):
+    """besede z mejo na začetku (\\basta ne ujame 'nastanitev')"""
     t = norm_text(text)
-    return [w for w in words if w in t]
+    return [w for w in words if re.search(r"\b" + re.escape(w), t)]
 
 
 def price_per_m2_medians(db):
@@ -71,7 +73,9 @@ def score_property(listings, events, medians, now=None):
     first_prices += [l["extra"]["orig_price"] for l in listings if l["extra"].get("orig_price")]
     if first_prices and best.get("price"):
         cut = 1 - best["price"] / max(first_prices)
-        if cut >= 0.2:
+        if cut > 0.6 and not (forced or public):
+            why.append(f"+0 ⚠ nenavadna sprememba cene −{cut:.0%} (preveri oglas)")
+        elif cut >= 0.2:
             add(20, f"cena znižana za {cut:.0%}")
         elif cut >= 0.1:
             add(10, f"cena znižana za {cut:.0%}")

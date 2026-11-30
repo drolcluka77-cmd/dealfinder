@@ -324,3 +324,21 @@ def test_hotel_ranking_combines(db, monkeypatch):
     top = scoring.top_candidates(db, min_score=0)
     assert [t["source_id"] for t in top] == ["v"]          # stanovanje izpade (fit < 40)
     assert top[0]["fit_score"] >= 70 and top[0]["rank_score"] > 0
+
+
+def test_no_false_grad_turisticno_and_asta():
+    from dealfinder.hotelfit import score_fit
+    s, why = score_fit([_l(title="Hiša, PTUJ", property_type="Hiša", area_m2=260,
+                           description="lep pogled na grad, turistična lega")])
+    t = " ".join(why)
+    assert "+30" not in t and "tip: hisa" in t
+    assert scoring._has_kw("možnost nastanitev gostov", ["asta"]) == []
+    assert scoring._has_kw("vendita all'asta giudiziaria", ["asta"]) == ["asta"]
+
+
+def test_suspicious_drop_not_scored(db):
+    ingest(db, CollectResult("nepremicnine", [L("1", 74000, extra={"orig_price": 820000})], False), iso(T0))
+    scoring.score_all(db, now=T0)
+    t = scoring.top_candidates(db, by="distress", min_score=0)[0]
+    r = " ".join(t["reasons"])
+    assert "znižana" not in r and "preveri" in r

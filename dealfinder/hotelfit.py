@@ -58,16 +58,17 @@ HOTSPOTS = [
 HOT_NAMES = {norm_text(n): k for n, _, _, k in HOTSPOTS}
 
 TYPE_STRONG = [  # že turistična raba ali idealna tipologija
-    "hotel", "penzion", "gostisc", "gostilna z", "apartmaj", "apartman", "turisticn",
+    "hotel", "penzion", "gostisc", "gostilna z", "turisticna kmetija", "turisticni objekt",
     "albergo", "alberghi", "agriturismo", "b&b", "bed and breakfast", "residence",
-    "dvorec", "grad", "grascina", "kurija", "dvorac", "castello", "dimora storica",
+    "dvorec", "grascina", "kurija", "dvorac", "castello", "dimora storica",
     "villa storica", "villa padronale", "palazzo", "borgo", "casale", "chateau", "manoir",
 ]
 TYPE_GOOD = [
-    "vila", "villa", "kmetija", "domacija", "posestvo", "imanje", "rustico", "casa colonica",
+    "apartmaj", "apartman", "sobe za oddajo", "vila", "villa", "kmetija", "domacija", "posestvo", "imanje", "rustico", "casa colonica",
     "abitazione tipo rur", "abitazione in ville", "hisa", "kuca", "samostojn",
 ]
 WELLNESS = [
+    "turisticn",
     "termal", "terme", "toplice", "vrelec", "izvir", "sorgente", "bazen", "piscina", "savn",
     "sauna", "wellness", "spa ", "jezero", "lago", "reka", "fiume", "pogled", "razgled",
     "panoram", "vista", "gozd", "bosco", "vinograd", "vigneto", "oljk", "uliv", "morje", "mare",
@@ -83,7 +84,7 @@ FLAT = ["stan", "stanovanje", "etazn", "appartamento", "abitazione tipo eco", "a
         "abitazione tipo pop", "posamezni del stavbe"]
 
 
-FULLWORD = {"grad", "mir", "park", "vrt", "reka", "mare", "spa", "vila", "villa", "hisa", "kuca",
+FULLWORD = { "mir", "park", "vrt", "reka", "mare", "spa", "vila", "villa", "hisa", "kuca",
             "lago", "bosco", "hotel", "borgo", "palazzo", "residence"}
 
 

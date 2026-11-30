@@ -97,8 +97,14 @@ def main(argv=None):
         print("--- TOP 15 ---")
         cmd_top(db, 15)
         if datetime.now(timezone.utc).weekday() == a.digest_weekday:
-            d = digest.build(db, days=7)
-            print(digest.send(d))
+            today = datetime.now(timezone.utc).date().isoformat()
+            sent = db.one("SELECT COUNT(*) AS n FROM runs WHERE source = 'digest' AND started_at >= ?", (today,))
+            if sent["n"]:
+                print("Digest je bil danes že poslan.")
+            else:
+                print(digest.send(digest.build(db, days=7)))
+                db.execute("INSERT INTO runs (source, started_at, complete) VALUES ('digest', ?, 1)", (now_iso(),))
+                db.commit()
     elif a.cmd == "deal":
         if a.action == "add":
             if not a.property:
