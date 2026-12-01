@@ -9,7 +9,9 @@
 <label>Naslednji korak</label><input name="next_step" value="{{ pr.next_step or '' }}"><label>Opombe</label><textarea name="notes">{{ pr.notes or '' }}</textarea>
 <div style="margin-top:8px;display:flex;gap:10px">{% if pr.project_id %}<a href="/projekti/{{ pr.project_id }}" class="small">projekt</a>{% endif %}{% if pr.contact_id %}<a href="/kontakti/{{ pr.contact_id }}" class="small">kontakt</a>{% endif %}<span style="flex:1"></span><button>Shrani</button></div></form>
 <details style="margin-top:16px"><summary class="small">Izbriši proces</summary><form method="post" onsubmit="return confirm('Izbrišem proces?')"><input type="hidden" name="action" value="izbrisi"><button class="danger">Izbriši</button></form></details></div>
-<div class="card"><h2>Pripravi dopis (AI)</h2>
+<div class="card"><h2>E-mail iz predloge</h2>
+<form method="post" style="display:flex;gap:8px"><input type="hidden" name="action" value="predloga"><select name="template_id">{% for t in templates %}<option value="{{ t.id }}">{{ t.name }} ({{ t.language|upper }})</option>{% endfor %}</select><button class="sec" {{ 'disabled' if not templates }}>Pripravi</button></form>
+<h2 style="margin-top:18px">Pripravi dopis (AI)</h2>
 <form method="post"><input type="hidden" name="action" value="dopis"><label>Kaj želiš od prejemnika?</label><textarea name="purpose" placeholder="npr. Poizvedba o namenski rabi parcel 123/4 in 123/5 k.o. … in o pripravi OPPN">{{ pr.next_step or '' }}</textarea>
 <div style="margin-top:8px"><button {{ 'disabled' if not ai_on }}>Pripravi osnutek</button> <span class="small muted">Osnutek gre v Odobritve – nič se ne pošlje brez tebe.</span></div></form>
 <h2 style="margin-top:18px">Sporočila</h2><ul class="feed">{% for o in outbox %}<li>{{ status_pill(o.status, OUTBOX_STATUS) }} {{ o.subject }} <span class="small muted">→ {{ o.to_email or '?' }} · {{ o.created_at|d }}</span></li>{% else %}<li class="muted">Ni sporočil.</li>{% endfor %}</ul>

@@ -45,7 +45,9 @@ def init(db=None):
                 db.execute(stmt)
     db.commit()
     from .agents import ensure_agents
+    from .templates_mail import seed
     ensure_agents(db)
+    seed(db)
     if own:
         db.close()
 

@@ -132,3 +132,13 @@ CREATE TABLE IF NOT EXISTS agent_runs (
     error TEXT
 );
 CREATE INDEX IF NOT EXISTS ix_agent_runs_key ON agent_runs(agent_key, started_at);
+
+CREATE TABLE IF NOT EXISTS templates (
+    id {PK},
+    name TEXT NOT NULL,
+    language TEXT NOT NULL DEFAULT 'sl',
+    subject TEXT NOT NULL,
+    body TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);

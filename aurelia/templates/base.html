@@ -38,7 +38,7 @@ details summary{cursor:pointer;color:var(--acc)}
 </style></head><body>
 <header><div class="brand">AURELIA INVESTMENTS</div>
 <nav>
-{% set nav = [('/', 'Pregled'), ('/prilike', 'Priložnosti'), ('/projekti', 'Projekti'), ('/procesi', 'Procesi'), ('/kontakti', 'Kontakti'), ('/odobritve', 'Odobritve'), ('/agenti', 'Agenti')] %}
+{% set nav = [('/', 'Pregled'), ('/prilike', 'Priložnosti'), ('/projekti', 'Projekti'), ('/procesi', 'Procesi'), ('/kontakti', 'Kontakti'), ('/odobritve', 'Odobritve'), ('/predloge', 'Predloge'), ('/agenti', 'Agenti')] %}
 {% for href, label in nav %}<a href="{{ href }}" class="{{ 'on' if (path == href or (href != '/' and path.startswith(href))) }}">{{ label }}{% if href == '/odobritve' and pending %}<span class="badge">{{ pending }}</span>{% endif %}{% if href == '/agenti' and running %}<span class="badge" style="background:#3a8f6f">●</span>{% endif %}</a>{% endfor %}
 </nav>
 <div class="right small">{% if not ai_on %}<span class="pill warn">AI ni povezan</span>{% endif %}<a href="/logout" style="color:#cfe0d8">Odjava</a></div>

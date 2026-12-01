@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>E-poštne predloge</h1>
+<p class="muted">Predloge uporabiš pri kontaktu (»Povabi na sestanek«) ali procesu. Izpolnjen e-mail gre vedno najprej v Odobritve.</p>
+<details class="card" style="margin-bottom:14px"><summary>Spremenljivke</summary><table>{% for k, v in fields.items() %}<tr><td class="nowrap"><code>{{ k }}</code></td><td class="small">{{ v }}</td></tr>{% endfor %}</table></details>
+{% for t in rows %}
+<form method="post" class="card" style="margin-bottom:14px"><input type="hidden" name="id" value="{{ t.id }}">
+<div class="row"><div><label>Ime</label><input name="name" value="{{ t.name }}"></div><div><label>Jezik</label><select name="language"><option value="sl" {{ 'selected' if t.language == 'sl' }}>slovenščina</option><option value="en" {{ 'selected' if t.language == 'en' }}>angleščina</option></select></div></div>
+<label>Zadeva</label><input name="subject" value="{{ t.subject }}"><label>Besedilo</label><textarea name="body" style="min-height:300px">{{ t.body }}</textarea>
+<div style="margin-top:8px;display:flex;gap:8px"><button>Shrani</button><button class="sec" name="action" value="izbrisi" onclick="return confirm('Izbrišem predlogo?')">Izbriši</button></div></form>
+{% endfor %}
+<details class="card"><summary><b>Nova predloga</b></summary><form method="post">
+<div class="row"><div><label>Ime</label><input name="name" required></div><div><label>Jezik</label><select name="language"><option value="sl">slovenščina</option><option value="en">angleščina</option></select></div></div>
+<label>Zadeva</label><input name="subject" required><label>Besedilo</label><textarea name="body" style="min-height:200px" required>{pozdrav}
+
+{podpis}</textarea><div style="margin-top:8px"><button>Dodaj</button></div></form></details>
+{% endblock %}

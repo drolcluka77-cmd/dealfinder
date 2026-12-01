@@ -25,7 +25,7 @@ from starlette.routing import Route
 from dealfinder import ai, scoring
 from dealfinder.util import now_iso
 
-from . import agents, finance, mail, store
+from . import agents, finance, mail, store, templates_mail
 
 PASSWORD = os.environ.get("PORTAL_PASSWORD", "")
 SECRET = os.environ.get("PORTAL_SECRET") or secrets.token_hex(32)
@@ -375,6 +375,17 @@ async def contact(request, db):
                 store.log(db, f"Status: {old['status']} → {data['status']}", contact_id=cid)
         elif action == "opomba" and form.get("text"):
             store.log(db, form["text"], contact_id=cid)
+        elif action == "predloga" and ival(form.get("template_id")):
+            c = db.one("SELECT * FROM contacts WHERE id = ?", (cid,))
+            project_id = ival(form.get("project_id"))
+            prid = store.insert(db, "processes", {
+                "project_id": project_id, "contact_id": cid, "kind": "investitor" if c["kind"] == "investitor" else c["kind"]
+                if c["kind"] in store.PROCESS_KINDS else "drugo",
+                "title": f"Sestanek – {c['organization'] or c['name']}", "status": "v_teku",
+                "next_step": "Počakati na rezervacijo termina", "created_at": now_iso(), "updated_at": now_iso()})
+            templates_mail.draft(db, ival(form["template_id"]), contact_id=cid, project_id=project_id, process_id=prid)
+            db.commit()
+            return back(request, "/odobritve", "E-mail iz predloge je pripravljen – preglej ga in pošlji.")
         elif action == "izbrisi":
             db.execute("UPDATE processes SET contact_id = NULL WHERE contact_id = ?", (cid,))
             db.execute("DELETE FROM contacts WHERE id = ?", (cid,))
@@ -386,6 +397,8 @@ async def contact(request, db):
     if not c:
         return back(request, "/kontakti", "Kontakt ne obstaja.")
     return render(request, "contact.html", c=c,
+                  templates=db.all("SELECT id, name, language FROM templates ORDER BY language, name"),
+                  projects=db.all("SELECT id, name FROM projects WHERE stage NOT IN ('zakljuceno','opusceno') ORDER BY name"),
                   processes=db.all("SELECT pr.*, p.name AS project_name FROM processes pr LEFT JOIN projects p ON "
                                    "p.id = pr.project_id WHERE pr.contact_id = ? ORDER BY pr.updated_at DESC", (cid,)),
                   activity=db.all("SELECT * FROM activity WHERE contact_id = ? ORDER BY at DESC LIMIT 30", (cid,)),
@@ -445,6 +458,12 @@ async def process(request, db):
         elif action == "opomba" and form.get("text"):
             pr = db.one("SELECT project_id, contact_id FROM processes WHERE id = ?", (prid,))
             store.log(db, form["text"], process_id=prid, project_id=pr["project_id"], contact_id=pr["contact_id"])
+        elif action == "predloga" and ival(form.get("template_id")):
+            pr = db.one("SELECT * FROM processes WHERE id = ?", (prid,))
+            templates_mail.draft(db, ival(form["template_id"]), contact_id=pr["contact_id"],
+                                 project_id=pr["project_id"], process_id=prid)
+            db.commit()
+            return back(request, "/odobritve", "E-mail iz predloge je pripravljen – preglej ga in pošlji.")
         elif action == "dopis":
             agents.spawn("letter_writer", process_id=prid, purpose=form.get("purpose", ""))
             msg = "Pisec dopisov pripravlja osnutek – našel ga boš v Odobritvah."
@@ -458,6 +477,7 @@ async def process(request, db):
     if not pr:
         return back(request, "/procesi", "Proces ne obstaja.")
     return render(request, "process.html", pr=pr,
+                  templates=db.all("SELECT id, name, language FROM templates ORDER BY language, name"),
                   projects=db.all("SELECT id, name FROM projects ORDER BY name"),
                   contacts=db.all("SELECT id, kind, organization, name FROM contacts ORDER BY kind, organization, name"),
                   activity=db.all("SELECT * FROM activity WHERE process_id = ? ORDER BY at DESC", (prid,)),
@@ -511,6 +531,9 @@ async def approval(request, db):
             if o["process_id"]:
                 db.execute("UPDATE processes SET status = 'caka', updated_at = ? WHERE id = ? AND status IN ('odprto','v_teku')",
                            (now_iso(), o["process_id"]))
+            if o["contact_id"]:
+                db.execute("UPDATE contacts SET status = 'kontaktiran', updated_at = ? WHERE id = ? AND kind = 'investitor' "
+                           "AND status IN ('predlog','aktiven')", (now_iso(), o["contact_id"]))
             msg = "Odobreno in poslano."
         except Exception as e:  # noqa: BLE001
             store.update(db, "outbox", oid, {**edits, "status": "napaka", "error": str(e)[:500]})
@@ -519,6 +542,29 @@ async def approval(request, db):
         msg = None
     db.commit()
     return back(request, "/odobritve", msg)
+
+
+# --------------------------------------------------------------------------- predloge
+@page
+async def templates_page(request, db):
+    if request.method == "POST":
+        form = await request.form()
+        tid = ival(form.get("id"))
+        if form.get("action") == "izbrisi" and tid:
+            db.execute("DELETE FROM templates WHERE id = ?", (tid,))
+            msg = "Predloga izbrisana."
+        else:
+            data = {"name": (form.get("name") or "").strip() or "Predloga", "language": form.get("language") or "sl",
+                    "subject": form.get("subject") or "", "body": form.get("body") or "", "updated_at": now_iso()}
+            if tid:
+                store.update(db, "templates", tid, data)
+            else:
+                store.insert(db, "templates", {**data, "created_at": now_iso()})
+            msg = "Predloga shranjena."
+        db.commit()
+        return back(request, "/predloge", msg)
+    return render(request, "templates.html", rows=db.all("SELECT * FROM templates ORDER BY language, name"),
+                  fields=templates_mail.FIELDS)
 
 
 # --------------------------------------------------------------------------- agenti
@@ -610,6 +656,7 @@ routes = [
     Route("/procesi/{id:int}", process, methods=["GET", "POST"]),
     Route("/odobritve", approvals),
     Route("/odobritve/{id:int}", approval, methods=["POST"]),
+    Route("/predloge", templates_page, methods=["GET", "POST"]),
     Route("/agenti", agents_page),
     Route("/agenti/zagon/{id:int}", run_detail),
     Route("/agenti/{key}", agent_action, methods=["POST"]),
