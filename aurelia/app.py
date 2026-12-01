@@ -538,11 +538,13 @@ async def agent_action(request, db):
     if key not in agents.DEFS:
         return back(request, "/agenti", "Neznan agent.")
     form = await request.form()
-    if form.get("action") == "zazeni":
+    if form.get("action") == "zazeni" or (key == "investor_finder" and form.get("action") == "zazeni_drzava"):
         if key in ("analyst", "letter_writer", "presentation"):
             return back(request, "/agenti", "Ta agent se zažene pri priložnosti, procesu ali projektu.")
-        agents.spawn(key)
-        return back(request, "/agenti", "Agent zagnan – stanje spremljaj v dnevniku spodaj.")
+        country = (form.get("country_other") or form.get("country") or "").strip()[:60] if key == "investor_finder" else ""
+        agents.spawn(key, **({"country": country} if country else {}))
+        return back(request, "/agenti", "Agent zagnan" + (f" ({country})" if country else "")
+                    + " – stanje spremljaj v dnevniku spodaj.")
     try:
         cfg = json.loads(form.get("config") or "{}")
     except ValueError:

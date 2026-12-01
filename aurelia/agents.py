@@ -250,15 +250,17 @@ def _domain(url):
     return m.group(1).lower() if m else ""
 
 
-def run_investor_finder(db, cfg, **_):
+def run_investor_finder(db, cfg, country=None, **_):
     projects = db.all("SELECT name, kind, location, budget FROM projects WHERE stage NOT IN ('zakljuceno','opusceno') "
                       "ORDER BY updated_at DESC LIMIT 8")
     known = db.all("SELECT organization, website FROM contacts WHERE kind = 'investitor'")
     known_names = {(k["organization"] or "").strip().lower() for k in known}
     known_domains = {_domain(k["website"]) for k in known if k["website"]}
     proj = "\n".join(f"- {p['name']} ({p['kind']}, {p['location'] or '?'}, proračun {p['budget'] or '?'})" for p in projects)
+    only = (f"\n\nOMEJITEV: išči IZKLJUČNO investitorje s sedežem v državi {country}. Investitorjev iz drugih držav ne "
+            "navajaj, tudi če ustrezajo ostalim merilom.") if country else ""
     prompt = (
-        f"MERILA: {cfg.get('criteria')}\n\nAKTUALNI PROJEKTI:\n{proj or '- (še ni projektov)'}\n\n"
+        f"MERILA: {cfg.get('criteria')}{only}\n\nAKTUALNI PROJEKTI:\n{proj or '- (še ni projektov)'}\n\n"
         f"Že znani (izpusti jih): {', '.join(sorted(n for n in known_names if n))[:2000] or '-'}\n\n"
         f"Z orodjem web_search poišči {int(cfg.get('count') or 10)} novih, realnih investitorjev, ki ustrezajo merilom. "
         "Navedi samo javno objavljene poslovne kontakte (splošni e-mail podjetja, kontaktna stran); osebnih "
@@ -290,7 +292,8 @@ def run_investor_finder(db, cfg, **_):
         known_names.add(org.lower())
         added.append(org)
     db.commit()
-    return f"Dodanih predlogov: {len(added)}\n" + "\n".join(f"- {a}" for a in added)
+    return (f"Država: {country}\n" if country else "") + f"Dodanih predlogov: {len(added)}\n" \
+        + "\n".join(f"- {a}" for a in added)
 
 
 def run_letter_writer(db, cfg, process_id=None, purpose="", **_):
@@ -311,6 +314,7 @@ def run_letter_writer(db, cfg, process_id=None, purpose="", **_):
     )
     need_email = not (c and c["email"])
     link = cfg.get("meeting_link") or os.environ.get("INVESTOR_MEETING_LINK", "")
+    link_sl = cfg.get("meeting_link_sl") or os.environ.get("INVESTOR_MEETING_LINK_SL", "")
     prompt = (
         f"{ctx}\n\nNAMEN DOPISA: {purpose or pr['next_step'] or pr['title']}\n\n"
         "Napiši vljuden, jedrnat poslovni dopis v slovenščini (za tujega prejemnika v angleščini) v imenu pošiljatelja. "
@@ -318,9 +322,9 @@ def run_letter_writer(db, cfg, process_id=None, purpose="", **_):
         "pogoji gradnje, roki) in parcelne številke, če so znane. Ne obljubljaj ničesar, česar ni v podatkih.\n"
         + ("Prejemnikov e-mail ni znan: z web_search poišči uradni javni e-mail ustanove (npr. glavna pisarna/"
            "tajništvo) in navedi vir.\n" if need_email else "")
-        + (f"Če dopis predlaga ali dogovarja sestanek (npr. z investitorjem), vanj vključi povezavo za izbiro termina "
-           f"»{cfg.get('meeting_label') or 'sestanek'}«: {link} – prejemnik naj sam izbere termin.\n"
-           if link else "")
+        + (f"Če dopis predlaga ali dogovarja sestanek (npr. z investitorjem), vanj vključi povezavo za izbiro termina, "
+           f"da prejemnik sam izbere termin: za slovensko pisan dopis {link_sl or link}, za dopis v tujem jeziku {link or link_sl}.\n"
+           if (link or link_sl) else "")
         + f"Podpis:\n{cfg.get('signature', '')}\n\n"
         'Vrni SAMO JSON: {"to_email", "to_name", "subject", "body", "email_source"}'
     )

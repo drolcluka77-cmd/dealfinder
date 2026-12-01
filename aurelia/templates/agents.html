@@ -12,6 +12,9 @@
 <label>Dnevi</label><div>{% set ds = (a.days or '').split(',') %}{% for i, n in [(0,'pon'),(1,'tor'),(2,'sre'),(3,'čet'),(4,'pet'),(5,'sob'),(6,'ned')] %}<label style="display:inline-block;margin-right:8px;color:inherit"><input type="checkbox" name="days" value="{{ i }}" style="width:auto" {{ 'checked' if i|string in ds }}> {{ n }}</label>{% endfor %}</div>
 <div class="row"><div><label>Ura (od)</label><input name="hour" value="{{ a.hour }}"></div><div><label>Mesečni proračun ($)</label><input name="budget" value="{{ '%g'|format(a.monthly_budget_usd) }}"></div></div>
 <details><summary class="small">Nastavitve (JSON)</summary><textarea name="config" style="min-height:160px;font-family:monospace;font-size:12px">{{ a.config_pretty }}</textarea></details>
+{% if a.key == 'investor_finder' %}<div class="row" style="margin-top:8px"><div><label>Samo ena država (neobvezno)</label><select name="country"><option value="">– vse iz meril –</option>
+{% for c in ['Slovenija','Avstrija','Italija','Hrvaška','Nemčija','Švica','Madžarska','Srbija','Velika Britanija','Nizozemska','Združeni arabski emirati','ZDA'] %}<option>{{ c }}</option>{% endfor %}</select></div>
+<div><label>ali vpiši drugo državo</label><input name="country_other" placeholder="npr. Luksemburg"></div></div>{% endif %}
 <div style="margin-top:8px;display:flex;gap:8px"><button class="sec">Shrani</button>{% if a.key in ('deal_finder', 'investor_finder') %}<button name="action" value="zazeni" {{ 'disabled' if (a.key == 'investor_finder' and not ai_on) }}>Zaženi zdaj</button>{% endif %}</div></form></div>
 {% endfor %}
 </div>
