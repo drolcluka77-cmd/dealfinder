@@ -48,7 +48,10 @@ HOTSPOTS = [
     ("Montepulciano", 43.092, 11.781, "vino"), ("Montalcino", 43.058, 11.489, "vino"),
     ("San Gimignano", 43.468, 11.043, "mesto"), ("Lucca", 43.843, 10.505, "mesto"),
     ("Saturnia", 42.648, 11.512, "terme"), ("Bagno Vignoni", 43.028, 11.618, "terme"),
-    ("Montecatini Terme", 43.883, 10.773, "terme"), ("Forte dei Marmi", 43.960, 10.170, "morje"),
+    ("Montecatini Terme", 43.883, 10.773, "terme"), ("Chianciano Terme", 43.060, 11.828, "terme"),
+    ("San Casciano dei Bagni", 42.871, 11.877, "terme"), ("Rapolano Terme", 43.290, 11.604, "terme"),
+    ("Lurisia", 44.270, 7.733, "terme"), ("Sciacca", 37.509, 13.083, "terme"), ("Ischia", 40.731, 13.904, "terme"),
+    ("Salsomaggiore", 44.815, 9.980, "terme"), ("Bormio", 46.467, 10.371, "terme"), ("Merano", 46.669, 11.159, "terme"), ("Forte dei Marmi", 43.960, 10.170, "morje"),
     ("Assisi", 43.070, 12.617, "mesto"), ("Perugia", 43.111, 12.389, "mesto"),
     ("Orvieto", 42.718, 12.111, "mesto"), ("Montefalco", 42.892, 12.651, "vino"),
     ("Spello", 42.989, 12.672, "mesto"), ("Lago Trasimeno", 43.140, 12.100, "jezero"),
@@ -61,7 +64,7 @@ TYPE_STRONG = [  # že turistična raba ali idealna tipologija
     "hotel", "penzion", "gostisc", "gostilna z", "turisticna kmetija", "turisticni objekt",
     "albergo", "alberghi", "agriturismo", "b&b", "bed and breakfast", "residence",
     "dvorec", "grascina", "kurija", "dvorac", "castello", "dimora storica",
-    "villa storica", "villa padronale", "palazzo", "borgo medievale", "antico borgo", "casale",
+    "villa storica", "villa padronale", "palazzo", "masseria", "relais", "residence", "borgo medievale", "antico borgo", "casale",
     "chateau", "manoir",
 ]
 TYPE_GOOD = [
