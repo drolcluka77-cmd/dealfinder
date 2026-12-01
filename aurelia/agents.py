@@ -27,7 +27,7 @@ DEFS = {
         "name": "Deal Finder", "enabled": 1, "days": "0,3", "hour": 6, "budget": 25,
         "about": "Zajame dražbe, portale in AI zajem, oceni hotele in zemljišča, najboljše nove kandidate da v "
                  "pregled analitiku, ob izbranih dneh pošlje digest.",
-        "config": {"sources": config.SOURCES, "ai_sweep_urls": config.AI_SWEEP_URLS, "ai_review_top": 5,
+        "config": {"sources": config.SOURCES + ([] if "aisweep" in config.SOURCES else ["aisweep"]), "ai_sweep_urls": config.AI_SWEEP_URLS, "ai_review_top": 5,
                    "digest_days": [0]},
     },
     "analyst": {
