@@ -47,7 +47,8 @@ DEFS = {
     "letter_writer": {
         "name": "Pisec dopisov (občine, ustanove, arhitekti)", "enabled": 0, "days": "", "hour": 7, "budget": 10,
         "about": "Na zahtevo pripravi dopis za proces (občina, državna ustanova, arhitekt, investitor) in ga da v Odobritve.",
-        "config": {"signature": "Luka Drolc\nAURELIA GROUP d.o.o.\nZaloška cesta 161, Ljubljana"},
+        "config": {"signature": "Luka Drolc\nAURELIA GROUP d.o.o.\nZaloška cesta 161, Ljubljana",
+                   "meeting_link": "", "meeting_label": "Investor Meeting (30 min)"},
     },
     "presentation": {
         "name": "Ustvarjalec predstavitev", "enabled": 0, "days": "", "hour": 7, "budget": 10,
@@ -59,10 +60,17 @@ DEFS = {
 
 def ensure_agents(db):
     for key, d in DEFS.items():
-        if not db.one("SELECT id FROM agents WHERE key = ?", (key,)):
-            store.insert(db, "agents", {"key": key, "name": d["name"], "enabled": d["enabled"], "days": d["days"],
-                                        "hour": d["hour"], "config": json.dumps(d["config"], ensure_ascii=False),
-                                        "monthly_budget_usd": d["budget"]})
+        row = db.one("SELECT id, config FROM agents WHERE key = ?", (key,))
+        if row:  # nove nastavitve dodamo, obstoječih ne spreminjamo
+            cfg = json.loads(row["config"] or "{}")
+            missing = {k: v for k, v in d["config"].items() if k not in cfg}
+            if missing:
+                db.execute("UPDATE agents SET config = ? WHERE id = ?",
+                           (json.dumps({**cfg, **missing}, ensure_ascii=False), row["id"]))
+            continue
+        store.insert(db, "agents", {"key": key, "name": d["name"], "enabled": d["enabled"], "days": d["days"],
+                                    "hour": d["hour"], "config": json.dumps(d["config"], ensure_ascii=False),
+                                    "monthly_budget_usd": d["budget"]})
     db.commit()
 
 
@@ -308,6 +316,9 @@ def run_letter_writer(db, cfg, process_id=None, purpose="", **_):
         "pogoji gradnje, roki) in parcelne številke, če so znane. Ne obljubljaj ničesar, česar ni v podatkih.\n"
         + ("Prejemnikov e-mail ni znan: z web_search poišči uradni javni e-mail ustanove (npr. glavna pisarna/"
            "tajništvo) in navedi vir.\n" if need_email else "")
+        + (f"Če dopis predlaga ali dogovarja sestanek (npr. z investitorjem), vanj vključi povezavo za izbiro termina "
+           f"»{cfg.get('meeting_label') or 'sestanek'}«: {cfg['meeting_link']} – prejemnik naj sam izbere termin.\n"
+           if cfg.get("meeting_link") else "")
         + f"Podpis:\n{cfg.get('signature', '')}\n\n"
         'Vrni SAMO JSON: {"to_email", "to_name", "subject", "body", "email_source"}'
     )
