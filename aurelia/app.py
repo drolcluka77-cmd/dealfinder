@@ -20,7 +20,8 @@ from starlette.middleware import Middleware
 from starlette.middleware.sessions import SessionMiddleware
 from starlette.requests import Request
 from starlette.responses import HTMLResponse, JSONResponse, RedirectResponse
-from starlette.routing import Route
+from starlette.routing import Mount, Route
+from starlette.staticfiles import StaticFiles
 
 from dealfinder import ai, scoring
 from dealfinder.util import now_iso
@@ -638,7 +639,17 @@ def _rescore_if_needed():
         db.close()
 
 
+STATIC = Path(__file__).parent / "static"
+
+
+async def favicon(request: Request):
+    from starlette.responses import FileResponse
+    return FileResponse(STATIC / "favicon.ico", headers={"Cache-Control": "public, max-age=604800"})
+
+
 routes = [
+    Route("/favicon.ico", favicon),
+    Mount("/static", StaticFiles(directory=STATIC), name="static"),
     Route("/login", login, methods=["GET", "POST"]),
     Route("/logout", logout),
     Route("/health", health),
