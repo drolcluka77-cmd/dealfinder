@@ -130,3 +130,9 @@ dealfinder/
   __main__.py   CLI
 tests/          parserji na resničnih vzorcih + celoten tok
 ```
+
+## Tedenski ročni pregled (ponedeljek 19:00)
+
+Portali: Nepremicnine.net, Bolha, Njuškalo, Idealista, Immobiliare.it (le ročno – blokira avtomatski dostop), Casa.it, **Gate-away.com**, **astegiudiziarie.it** (+ astetelematiche.it).
+Rezultat se shrani kot `data/manual/<datum>.json` (seznam Listing objektov) in se ob naslednjem zagonu na Railwayu uvozi enkrat.
+`data/manual/2026-12-01-prijatelj.json` = prijateljeva IT tabela (120 objektov: obratujoči hoteli, casali, dražbe).
