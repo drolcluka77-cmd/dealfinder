@@ -9,6 +9,7 @@ import json
 import os
 import re
 import secrets
+import threading
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -572,7 +573,21 @@ async def lifespan(app):
     db.close()
     if SCHEDULER:
         agents.start_scheduler()
+    threading.Thread(target=_rescore_if_needed, daemon=True).start()
     yield
+
+
+def _rescore_if_needed():
+    """Po nadgradnji: objekti brez strategije še nimajo land fit ocene."""
+    db = store.connect()
+    try:
+        if db.one("SELECT COUNT(*) AS n FROM properties WHERE strategy IS NULL")["n"]:
+            scoring.score_all(db)
+            db.commit()
+    except Exception:  # noqa: BLE001
+        db.conn.rollback()
+    finally:
+        db.close()
 
 
 routes = [

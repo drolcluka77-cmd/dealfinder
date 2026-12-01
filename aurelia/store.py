@@ -1,4 +1,5 @@
 """Dostop do baze za portal (ista baza kot dealfinder)."""
+import re
 from pathlib import Path
 
 from dealfinder.db import DB
@@ -35,14 +36,13 @@ def init(db=None):
     db = db or DB()
     db.init_schema()
     pk = "BIGSERIAL PRIMARY KEY" if db.kind == "pg" else "INTEGER PRIMARY KEY AUTOINCREMENT"
-    ddl = SCHEMA.replace("{PK}", pk)
+    ddl = re.sub(r"--[^\n]*", "", SCHEMA.replace("{PK}", pk))   # komentarji lahko vsebujejo ';' ali '?'
     if db.kind == "sqlite":
         db.conn.executescript(ddl)
     else:
         for stmt in ddl.split(";"):
-            lines = [ln for ln in stmt.splitlines() if not ln.strip().startswith("--")]
-            if "".join(lines).strip():
-                db.execute("\n".join(lines))
+            if stmt.strip():
+                db.execute(stmt)
     db.commit()
     from .agents import ensure_agents
     ensure_agents(db)
