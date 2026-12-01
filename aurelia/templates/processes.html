@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_macros.html" import options, status_pill, contact_select %}
+{% block content %}
+<h1>Procesi</h1>
+<div class="tabs"><a href="?show={{ show }}" class="{{ 'on' if not kind }}">Vsi</a>{% for k, v in PROCESS_KINDS.items() %}<a href="?kind={{ k }}&show={{ show }}" class="{{ 'on' if kind == k }}">{{ v }}</a>{% endfor %}
+<span style="flex:1"></span><a href="?kind={{ kind }}&show={{ 'vsi' if show == 'odprti' else 'odprti' }}">{{ 'Pokaži tudi zaključene' if show == 'odprti' else 'Samo odprti' }}</a></div>
+<div class="card" style="margin-bottom:16px"><table><thead><tr><th>Proces</th><th>Projekt</th><th>Kontakt</th><th>Status</th><th>Rok</th></tr></thead><tbody>
+{% for pr in rows %}<tr><td><a href="/procesi/{{ pr.id }}">{{ pr.title }}</a><div class="small muted">{{ PROCESS_KINDS.get(pr.kind) }}{% if pr.next_step %} · → {{ pr.next_step }}{% endif %}</div></td>
+<td class="small">{% if pr.project_id %}<a href="/projekti/{{ pr.project_id }}">{{ pr.project_name }}</a>{% endif %}</td><td class="small">{% if pr.contact_id %}<a href="/kontakti/{{ pr.contact_id }}">{{ pr.organization or pr.contact_name }}</a>{% endif %}</td>
+<td>{{ status_pill(pr.status, PROCESS_STATUS) }}</td><td class="small nowrap">{{ pr.due_date|d }}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">Ni procesov.</td></tr>{% endfor %}</tbody></table></div>
+<details class="card"><summary><b>Nov proces</b></summary><form method="post">
+<div class="row"><div><label>Vrsta</label><select name="kind">{{ options(PROCESS_KINDS, kind or 'obcina') }}</select></div><div><label>Projekt</label><select name="project_id"><option value="">– brez –</option>{% for p in projects %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></div><div><label>Kontakt</label>{{ contact_select(contacts) }}</div><div><label>Rok</label><input type="date" name="due_date"></div></div>
+<label>Naslov</label><input name="title" required><label>Naslednji korak</label><input name="next_step"><label>Opombe</label><textarea name="notes"></textarea><div style="margin-top:8px"><button>Dodaj</button></div></form></details>
+{% endblock %}

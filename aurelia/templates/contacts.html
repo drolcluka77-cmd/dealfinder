@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% from "_macros.html" import options, status_pill %}
+{% block content %}
+<h1>Kontakti</h1>
+<div class="tabs"><a href="/kontakti" class="{{ 'on' if not kind }}">Vsi</a>{% for k, v in CONTACT_KINDS.items() %}<a href="?kind={{ k }}" class="{{ 'on' if kind == k }}">{{ v }}</a>{% endfor %}</div>
+<form class="noprint" style="margin-bottom:12px;max-width:420px"><input type="hidden" name="kind" value="{{ kind }}"><input name="q" value="{{ q }}" placeholder="Išči po organizaciji, imenu, kraju …"></form>
+<div class="card" style="margin-bottom:16px"><table><thead><tr><th>Kontakt</th><th>Vrsta</th><th>Status</th><th>E-mail / telefon</th>{% if kind == 'investitor' %}<th>Vložek</th>{% endif %}</tr></thead><tbody>
+{% for c in rows %}<tr><td><a href="/kontakti/{{ c.id }}">{{ c.organization or c.name }}</a><div class="small muted">{% if c.organization and c.name %}{{ c.name }}{% if c.role %}, {{ c.role }}{% endif %} · {% endif %}{{ c.city or '' }} {{ c.country or '' }}{% if c.created_by != 'rocno' %} · <span class="pill grey">{{ c.created_by }}</span>{% endif %}</div></td>
+<td class="small">{{ CONTACT_KINDS.get(c.kind) }}</td><td>{{ status_pill(c.status, INVESTOR_STATUS) }}</td><td class="small">{{ c.email or '' }}<br>{{ c.phone or '' }}</td>
+{% if kind == 'investitor' %}<td class="small nowrap">{{ c.ticket_min|eur }} – {{ c.ticket_max|eur }}</td>{% endif %}</tr>
+{% else %}<tr><td colspan="5" class="muted">Ni kontaktov.</td></tr>{% endfor %}</tbody></table></div>
+<details class="card"><summary><b>Nov kontakt</b></summary><form method="post">
+<div class="row"><div><label>Vrsta</label><select name="kind">{{ options(CONTACT_KINDS, kind or 'investitor') }}</select></div><div><label>Organizacija</label><input name="organization"></div><div><label>Ime in priimek</label><input name="name"></div><div><label>Vloga</label><input name="role"></div></div>
+<div class="row"><div><label>E-mail</label><input name="email" type="email"></div><div><label>Telefon</label><input name="phone"></div><div><label>Spletna stran</label><input name="website"></div><div><label>Kraj</label><input name="city"></div><div><label>Država</label><input name="country"></div></div>
+<label>Opombe</label><textarea name="notes"></textarea><div style="margin-top:8px"><button>Dodaj</button></div></form></details>
+{% endblock %}

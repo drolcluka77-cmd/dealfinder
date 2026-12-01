@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% from "_macros.html" import status_pill %}
+{% block content %}
+<h1>Odobritve</h1>
+<p class="muted">Vse, kar pripravijo agenti, čaka tukaj. Sporočilo se pošlje šele, ko klikneš »Odobri in pošlji«.{% if not mail_ok %} <span class="pill warn">Pošiljanje še ni nastavljeno (PORTAL_FROM + BREVO_API_KEY)</span>{% endif %}</p>
+<div class="tabs"><a href="?show=caka" class="{{ 'on' if show == 'caka' }}">Čaka</a><a href="?show=vse" class="{{ 'on' if show != 'caka' }}">Vse</a></div>
+{% for o in rows %}
+<div class="card" style="margin-bottom:14px">
+<div style="display:flex;gap:10px;align-items:center;margin-bottom:6px">{{ status_pill(o.status, OUTBOX_STATUS) }}<span class="small muted">{{ o.created_at|dt }} · {{ o.created_by }}{% if o.project_name %} · <a href="/projekti/{{ o.project_id }}">{{ o.project_name }}</a>{% endif %}{% if o.process_id %} · <a href="/procesi/{{ o.process_id }}">proces</a>{% endif %}</span></div>
+{% if o.error %}<div class="flash">Napaka: {{ o.error }}</div>{% endif %}
+{% if o.status == 'poslano' or o.status == 'zavrnjeno' %}<b>{{ o.subject }}</b> <span class="small muted">→ {{ o.to_email }} · {{ o.sent_at|dt }}</span><details><summary class="small">besedilo</summary><pre>{{ o.body }}</pre></details>
+{% else %}<form method="post" action="/odobritve/{{ o.id }}">
+<div class="row"><div><label>Prejemnik (e-mail)</label><input name="to_email" value="{{ o.to_email or '' }}"></div><div><label>Ime prejemnika</label><input name="to_name" value="{{ o.to_name or '' }}"></div></div>
+<label>Zadeva</label><input name="subject" value="{{ o.subject }}"><label>Besedilo</label><textarea name="body" style="min-height:260px">{{ o.body }}</textarea>
+<label>Opomba (zakaj popravki / zavrnitev)</label><input name="note" value="{{ o.note or '' }}">
+<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button name="action" value="poslji" onclick="return confirm('Pošljem sporočilo na ' + this.form.to_email.value + '?')">Odobri in pošlji</button><button class="sec" name="action" value="shrani">Shrani spremembe</button><button class="sec" name="action" value="popravki">Zahtevaj popravke</button><button class="sec" name="action" value="zavrni">Zavrni</button></div></form>{% endif %}
+</div>
+{% else %}<div class="card muted">Nič ne čaka na odobritev.</div>{% endfor %}
+{% endblock %}

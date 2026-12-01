@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="noprint" style="display:flex;gap:8px;margin-bottom:14px;align-items:center"><a href="/projekti/{{ d.project_id }}">← projekt</a><span style="flex:1"></span>
+<button onclick="window.print()" class="sec">Natisni / shrani PDF</button><a class="btn sec" href="?uredi=1">Uredi</a>
+<form method="post" class="inline" onsubmit="return confirm('Izbrišem dokument?')"><input type="hidden" name="action" value="izbrisi"><button class="danger">Izbriši</button></form></div>
+{% if edit %}<form method="post" class="card"><input type="hidden" name="action" value="shrani"><label>Naslov</label><input name="title" value="{{ d.title }}"><label>HTML vsebina</label><textarea name="html" style="min-height:480px;font-family:monospace;font-size:12px">{{ d.html }}</textarea><div style="margin-top:8px"><button>Shrani</button></div></form>
+{% else %}<div class="doc">{{ d.html|safe }}</div>{% endif %}
+{% endblock %}

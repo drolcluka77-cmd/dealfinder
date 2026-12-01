@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% from "_macros.html" import options, status_pill, feed, note_form, contact_select %}
+{% block content %}
+<h1>{{ p.name }} {{ status_pill(p.stage, PROJECT_STAGES) }}</h1>
+<div class="grid g2">
+<div class="card"><h2>Podatki</h2>
+<form method="post"><input type="hidden" name="action" value="uredi">
+<div class="row"><div><label>Ime</label><input name="name" value="{{ p.name }}"></div><div><label>Vrsta</label><select name="kind">{{ options(PROJECT_KINDS, p.kind) }}</select></div><div><label>Faza</label><select name="stage">{{ options(PROJECT_STAGES, p.stage) }}</select></div></div>
+<div class="row"><div><label>Lokacija</label><input name="location" value="{{ p.location or '' }}"></div><div><label>Občina</label><input name="municipality" value="{{ p.municipality or '' }}"></div><div><label>Povezava</label><input name="url" value="{{ p.url or '' }}"></div></div>
+<div class="row"><div><label>Cena (€)</label><input name="price" value="{{ p.price|int if p.price else '' }}"></div><div><label>Objekt (m²)</label><input name="area_m2" value="{{ p.area_m2|int if p.area_m2 else '' }}"></div><div><label>Zemljišče (m²)</label><input name="land_m2" value="{{ p.land_m2|int if p.land_m2 else '' }}"></div><div><label>Proračun (€)</label><input name="budget" value="{{ p.budget|int if p.budget else '' }}"></div></div>
+<label>Opis</label><textarea name="summary">{{ p.summary or '' }}</textarea><label>Opombe (parcele, ZK, pogoji …)</label><textarea name="notes">{{ p.notes or '' }}</textarea>
+<div style="margin-top:10px;display:flex;gap:8px;align-items:center"><button>Shrani</button>{% if p.property_id %}<a href="/prilike/{{ p.property_id }}" class="small">Izvorna priložnost #{{ p.property_id }}</a>{% endif %}{% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener" class="small">oglas ↗</a>{% endif %}</div></form></div>
+
+<div class="card"><h2>Procesi</h2><table><tbody>
+{% for pr in processes %}<tr><td><a href="/procesi/{{ pr.id }}">{{ pr.title }}</a><div class="small muted">{{ PROCESS_KINDS.get(pr.kind) }}{% if pr.organization or pr.contact_name %} · {{ pr.organization or pr.contact_name }}{% endif %}{% if pr.next_step %} · → {{ pr.next_step }}{% endif %}</div></td><td class="nowrap">{{ status_pill(pr.status, PROCESS_STATUS) }}<div class="small">{{ pr.due_date|d }}</div></td></tr>
+{% else %}<tr><td class="muted">Ni procesov. Dodaj npr. »Poizvedba na občini o namenski rabi«, »Idejna zasnova z arhitektom«.</td></tr>{% endfor %}</tbody></table>
+<details style="margin-top:10px"><summary>Dodaj proces</summary><form method="post" action="/procesi"><input type="hidden" name="project_id" value="{{ p.id }}"><input type="hidden" name="next" value="/projekti/{{ p.id }}">
+<div class="row"><div><label>Vrsta</label><select name="kind">{{ options(PROCESS_KINDS, 'obcina') }}</select></div><div><label>Kontakt</label>{{ contact_select(contacts) }}</div><div><label>Rok</label><input type="date" name="due_date"></div></div>
+<label>Naslov</label><input name="title" required><label>Naslednji korak</label><input name="next_step"><div style="margin-top:8px"><button>Dodaj</button></div></form></details></div>
+
+<div class="card"><h2>Finančne projekcije</h2><table><tbody>
+{% for pj in projections %}{% set r = pj.results|jsonload %}<tr><td><a href="/projekcije/{{ pj.id }}">{{ pj.name }}</a><div class="small muted">{{ MODELS[pj.model][0] }} · {{ pj.updated_at|d }}</div></td>
+<td class="small">{% if pj.model == 'razvoj' %}dobiček {{ 'Dobiček'|fmt(r.get('Dobiček')) }} · na stroške {{ 'Dobiček na stroške'|fmt(r.get('Dobiček na stroške')) }}{% else %}NOI {{ 'NOI'|fmt(r.get('NOI (1. leto)')) }} · IRR {{ 'IRR'|fmt(r.get('IRR lastnega kapitala')) }}{% endif %}</td></tr>
+{% else %}<tr><td class="muted">Še ni projekcije.</td></tr>{% endfor %}</tbody></table>
+<form method="post" style="margin-top:10px;display:flex;gap:8px"><input type="hidden" name="action" value="projekcija"><select name="model" style="width:auto">{% for k, m in MODELS.items() %}<option value="{{ k }}" {{ 'selected' if (k == 'hotel') == (p.kind == 'hotel') }}>{{ m[0] }}</option>{% endfor %}</select><button class="sec">Nova projekcija</button></form></div>
+
+<div class="card"><h2>Predstavitve in dokumenti</h2><ul class="feed">{% for d in documents %}<li><a href="/dokumenti/{{ d.id }}">{{ d.title }}</a> <span class="small muted">{{ d.created_at|dt }} · {{ d.created_by }}</span></li>{% else %}<li class="muted">Ni dokumentov.</li>{% endfor %}</ul>
+<form method="post" style="margin-top:10px"><input type="hidden" name="action" value="predstavitev"><button class="sec" {{ 'disabled' if not ai_on }}>Ustvari predstavitev za investitorje (AI)</button><div class="small muted">Uporabi podatke projekta in zadnjo projekcijo.</div></form></div>
+
+<div class="card"><h2>Dnevnik</h2>{{ note_form('/projekti/' ~ p.id) }}<div style="margin-top:12px">{{ feed(activity) }}</div></div>
+<div class="card"><h2>Sporočila</h2><ul class="feed">{% for o in outbox %}<li>{{ status_pill(o.status, OUTBOX_STATUS) }} {{ o.subject }} <span class="small muted">→ {{ o.to_email or '?' }} · {{ o.created_at|d }}</span></li>{% else %}<li class="muted">Ni sporočil.</li>{% endfor %}</ul>
+<details style="margin-top:20px"><summary class="small">Izbriši projekt</summary><form method="post"><input type="hidden" name="action" value="izbrisi"><label>Vpiši IZBRIŠI za potrditev (izbriše projekcije in dokumente, procese odveže)</label><input name="confirm"><button class="danger" style="margin-top:6px">Izbriši</button></form></details></div>
+</div>
+{% endblock %}

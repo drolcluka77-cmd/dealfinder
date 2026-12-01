@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a href="/agenti">← agenti</a></p>
+{% if r %}<h1>{{ AGENT_DEFS.get(r.agent_key, {}).get('name', r.agent_key) }} · {{ r.status }}</h1>
+<p class="muted">{{ r.started_at|dt }} – {{ r.finished_at|dt }} UTC · {{ r.run_trigger }} · strošek (ocena) {{ '%.3f'|format(r.cost_usd or 0) }} $</p>
+<div class="card"><h2>Povzetek</h2><pre>{{ r.summary or '–' }}</pre>{% if r.error %}<h2>Napaka</h2><pre>{{ r.error }}</pre>{% endif %}</div>
+{% else %}<p>Zagon ne obstaja.</p>{% endif %}
+{% endblock %}

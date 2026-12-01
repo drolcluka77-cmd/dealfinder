@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% from "_macros.html" import feed, note_form %}
+{% block content %}
+{% set l = listings[0] %}
+<h1>{{ l.title or 'Priložnost' }} <span class="muted small">#{{ p.id }}</span></h1>
+<div class="grid g2">
+<div class="card">
+  <div class="row"><div><div class="muted small">Cena</div><b>{{ l.price|eur }}</b></div><div><div class="muted small">Ocenjena vrednost</div>{{ l.estimated_price|eur }}</div>
+  <div><div class="muted small">Objekt / zemljišče</div>{{ l.area_m2|num }} / {{ l.land_m2|num }} m²</div><div><div class="muted small">Kraj</div>{{ l.city or '–' }}</div></div>
+  <h3>Ocene</h3>
+  <p><span class="pill">strategija: {{ 'zemljišče' if p.strategy == 'land' else 'hotel' }}</span> <span class="pill">distress {{ p.score }}</span> <span class="pill">hotel fit {{ p.fit_score }}</span> <span class="pill">zemljišče {{ p.land_score }}</span></p>
+  <div class="reasons"><b>Distress:</b> {{ (p.score_reasons|jsonload)|join('; ') }}<br><b>Hotel:</b> {{ (p.fit_reasons|jsonload)|join('; ') }}<br><b>Zemljišče:</b> {{ (p.land_reasons|jsonload)|join('; ') }}</div>
+  <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+  {% if project %}<a class="btn" href="/projekti/{{ project.id }}">Odpri projekt: {{ project.name }}</a>{% else %}
+  <form method="post" action="/prilike/{{ p.id }}/akcija" class="inline"><input type="hidden" name="action" value="projekt"><button>Ustvari projekt</button></form>{% endif %}
+  <form method="post" action="/prilike/{{ p.id }}/akcija" class="inline"><input type="hidden" name="action" value="ocena"><button class="sec" {{ 'disabled' if not ai_on }}>AI ocena (analitik)</button></form>
+  </div>
+</div>
+<div class="card"><h2>Ocene in opombe</h2>{{ note_form('/prilike/' ~ p.id ~ '/akcija') }}<div style="margin-top:12px">{{ feed(notes) }}</div></div>
+<div class="card"><h2>Oglasi ({{ listings|length }})</h2>
+{% for x in listings %}<div style="margin-bottom:12px"><a href="{{ x.url }}" target="_blank" rel="noopener">{{ x.source }} ↗</a> <span class="pill {{ 'grey' if x.status != 'active' }}">{{ x.status }}</span> {% if x.is_forced_sale %}<span class="pill warn">prisilna prodaja{% if x.sale_round %}, {{ x.sale_round }}. krog{% endif %}</span>{% endif %}
+<div class="small muted">{{ x.property_type }} · {{ x.price|eur }} · opažen {{ x.first_seen|d }} – {{ x.last_seen|d }}{% if x.auction_date %} · dražba {{ x.auction_date|d }}{% endif %}{% if x.share %} · delež {{ x.share }}{% endif %}</div>
+<div class="small">{{ (x.description or '')[:600] }}</div></div>{% endfor %}</div>
+<div class="card"><h2>Zgodovina</h2><table><tbody>{% for e in events %}<tr><td class="small nowrap">{{ e.at|d }}</td><td>{{ e.kind }}</td><td class="small">{% if e.old_value %}{{ e.old_value|eur }} → {{ e.new_value|eur }}{% endif %} {{ e.note or '' }}</td></tr>{% else %}<tr><td class="muted">Ni sprememb.</td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% endblock %}

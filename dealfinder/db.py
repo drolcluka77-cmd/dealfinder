@@ -68,7 +68,9 @@ class DB:
                 if "".join(lines).strip():
                     self.execute("\n".join(lines))
         # migracije: nove kolone
-        for col, typ in (("fit_score", "INTEGER"), ("fit_reasons", "TEXT"), ("rank_score", "INTEGER")):
+        for col, typ in (("fit_score", "INTEGER"), ("fit_reasons", "TEXT"), ("rank_score", "INTEGER"),
+                         ("land_score", "INTEGER"), ("land_reasons", "TEXT"), ("land_rank", "INTEGER"),
+                         ("strategy", "TEXT")):
             try:
                 self.execute(f"ALTER TABLE properties ADD COLUMN {col} {typ}")
                 self.commit()

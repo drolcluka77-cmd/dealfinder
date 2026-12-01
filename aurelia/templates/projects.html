@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% from "_macros.html" import options, status_pill %}
+{% block content %}
+<h1>Projekti</h1>
+<div class="card" style="margin-bottom:16px"><table><thead><tr><th>Projekt</th><th>Vrsta</th><th>Faza</th><th class="right">Cena</th><th>Odprti procesi</th><th>Posodobljeno</th></tr></thead><tbody>
+{% for p in rows %}<tr><td><a href="/projekti/{{ p.id }}">{{ p.name }}</a><div class="small muted">{{ p.location or '' }}{% if p.municipality %} · občina {{ p.municipality }}{% endif %}</div></td>
+<td class="small">{{ PROJECT_KINDS.get(p.kind) }}</td><td>{{ status_pill(p.stage, PROJECT_STAGES) }}</td><td class="right nowrap">{{ p.price|eur }}</td><td>{{ p.open_proc }}</td><td class="small">{{ p.updated_at|d }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">Še ni projektov.</td></tr>{% endfor %}</tbody></table></div>
+<details class="card"><summary><b>Nov projekt</b></summary>
+<form method="post"><div class="row"><div><label>Ime</label><input name="name" required></div><div><label>Vrsta</label><select name="kind">{{ options(PROJECT_KINDS, 'zemljisce') }}</select></div>
+<div><label>Faza</label><select name="stage">{{ options(PROJECT_STAGES, 'ideja') }}</select></div><div><label>Lokacija</label><input name="location"></div><div><label>Občina</label><input name="municipality"></div><div><label>Cena (€)</label><input name="price"></div></div>
+<label>Opis</label><textarea name="summary"></textarea><div style="margin-top:10px"><button>Ustvari</button></div></form></details>
+{% endblock %}

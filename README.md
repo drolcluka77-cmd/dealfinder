@@ -1,4 +1,41 @@
-# Dealfinder – iskalnik distressed nepremičninskih priložnosti (MVP)
+# Aurelia Investments – portal + Dealfinder
+
+**Portal** (`aurelia/`, investments.aureliagroup.eu) je pregled nad vsemi procesi: priložnosti
+(zemljišča in hoteli iz Dealfinderja), projekti, procesi z občinami, državnimi ustanovami in arhitekti,
+investitorji, finančne projekcije, predstavitve za investitorje, odobritve sporočil in AI agenti.
+**Dealfinder** (`dealfinder/`) je motor za zajem in točkovanje priložnosti. Oba uporabljata isto bazo.
+
+## Portal
+
+| Stran | Kaj |
+|---|---|
+| Pregled | najboljša zemljišča in hoteli, procesi z rokom, projekti, odobritve, stroški agentov |
+| Priložnosti | zavihki *Razvojna zemljišča* (≤ `LAND_MAX_PRICE`, 300.000 €), *Butični hoteli* (≤ `HOTEL_MAX_PRICE`, 500.000 €), *Distress*; AI ocena; »Ustvari projekt« |
+| Projekti | faze, procesi, finančne projekcije (razvoj / hotel), predstavitve, dnevnik |
+| Procesi | občine, državne ustanove, arhitekti, investitorji, financiranje, pravno; roki in naslednji koraki; »Pripravi dopis (AI)« |
+| Kontakti | investitorji (pipeline od *predlog* do *zavezan*), občine, ustanove, arhitekti … |
+| Odobritve | **nič se ne pošlje brez tebe**: osnutke agentov urediš, odobriš in pošlješ, zavrneš ali vrneš v popravke |
+| Agenti | urnik (dnevi + ura po Ljubljani), mesečni proračun v USD, nastavitve, dnevnik zagonov, »Zaženi zdaj« |
+
+**Agenti** (Claude API, tečejo v oblaku v istem procesu kot portal):
+Deal Finder (privzeto pon + čet ob 6:00: zajem, točkovanje, AI ocena top 5 novih, digest ob ponedeljkih),
+Analitik priložnosti, Investor Finder (web_search; doda *predloge*, nikogar ne kontaktira),
+Pisec dopisov (osnutek v Odobritve; če e-mail ni znan, ga poišče na uradni strani),
+Ustvarjalec predstavitev (iz projekta + projekcije; natisni ali shrani PDF).
+
+**Railway – spremenljivke za portal:**
+`PORTAL_PASSWORD` (obvezno), `PORTAL_SECRET` (dolg naključen niz), `ANTHROPIC_API_KEY`,
+po želji `ANTHROPIC_MODEL` (privzeto `claude-sonnet-5-5`), `PORTAL_FROM` (preverjen pošiljatelj v Brevu),
+`PORTAL_REPLY_TO`, `BREVO_API_KEY`, `HOTEL_MAX_PRICE`, `LAND_MAX_PRICE`, `LAND_COUNTRIES` (SI),
+`AI_SWEEP_URLS`, `AI_SWEEP_MAX_PAGES`, ocene cen `AI_PRICE_IN` / `AI_PRICE_OUT` (USD / 1M tokenov).
+`railway.json` zažene `uvicorn aurelia.app:app`; ločen cron ni več potreben (Deal Finder teče po urniku v portalu).
+Domena: Railway → Settings → Networking → Custom domain `investments.aureliagroup.eu`, nato pri Neoservu CNAME na naslov, ki ga da Railway.
+
+Lokalno: `PORTAL_PASSWORD=test PORTAL_HTTPS=0 uvicorn aurelia.app:app --reload`
+
+---
+
+# Dealfinder – iskalnik distressed nepremičninskih priložnosti
 
 Vsak dan zajame sodne dražbe in oglase z Nepremicnine.net. Beleži zgodovino
 (prvič/zadnjič opaženo, spremembe cene, umike, ponovne objave) in združi isti
@@ -14,6 +51,7 @@ ob ponedeljkih pa pošlje digest z najboljšimi kandidati do `MAX_PRICE`.
 | **GoHome.si** | HTML seznam (`li.result`), združuje oglase ~34 agencij in portalov, vključno z zgodovino cene | kategorija »hiša«, do 80 strani |
 | **FINA Očevidnik** (HR) | uradni CSV celotnega registra sodnih e-dražb (`ponip.fina.hr/ocevidnik-web/preuzmi/csv`) | vse nepremičnine z nadmetanjem, ki še ni končano (~530) |
 | **PVP** (IT) | JSON API Portale delle Vendite Pubbliche; pot API-ja se poišče ob zagonu | prihajajoče prodaje v regijah `PVP_REGIONS` (privzeto FJK, Benečija, Toskana, Umbrija) do `MAX_PRICE` |
+| **AI zajem** (`aisweep`) | Claude iz strani izlušči oglase; če portal strežnik zavrne, stran prebere Claude z `web_fetch`. Blokad ne obhajamo. | `AI_SWEEP_URLS` (privzeto Casa.it Umbrija, Toskana), `AI_SWEEP_MAX_PAGES` strani |
 | **Nepremicnine.net** | HTML seznam kategorij (kartice `.property-box`), upošteva robots.txt, 4 s zamika | privzeto prvih 40 strani kategorije »hiša« (iz Railwaya trenutno 403) |
 
 Iz Nepremicnine.net se hranijo le povezava in osnovna dejstva (cena, m², leto,
@@ -40,6 +78,14 @@ kraj, prodajalec, kratek povzetek). Ne hranijo se slike in celotni opisi.
 | **kazen:** objekt ni prost (stanovalci/stvari; HR in IT podatek) | −10 |
 
 Uteži so v `dealfinder/scoring.py`, ključne besede v `dealfinder/config.py`.
+
+## Razvojna zemljišča (land fit, `dealfinder/landfit.py`)
+
+Zemljišča (posest, parcela, terreno … brez objekta nad 150 m²) dobijo strategijo `land` in land fit 0–100:
+zemljišče +20, stavbno/zazidljivo +25 (kmetijsko, gozd −30), pripravljenost (OPPN, dovoljenje, komunala) do +15,
+večja pozidava +5, velikost ≥5000 / ≥2500 / ≥`LAND_MIN_M2` m² +20 / +15 / +8 (manjše −20),
+≤15 / ≤35 km od Ljubljane ali drugega središča +15 / +8, država izven `LAND_COUNTRIES` −25.
+Skupna ocena = 60 % land fit + 40 % distress. Zemljišča se pri distress točkah ne kaznujejo več.
 
 ## Butični wellness hotel (privzeti način razvrščanja)
 

@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 
 from . import config, digest, scoring
 from .collectors.nepremicnine import NepremicnineCollector
+from .collectors.aisweep import AISweepCollector
 from .collectors.fina import FinaCollector
 from .collectors.gohome import GoHomeCollector
 from .collectors.pvp import PVPCollector
@@ -31,6 +32,7 @@ COLLECTORS = {
     "nepremicnine": NepremicnineCollector,
     "fina": FinaCollector,
     "pvp": PVPCollector,
+    "aisweep": AISweepCollector,
 }
 STAGES = ["kandidat", "desk_check", "ogled", "memo", "investitorji", "spv", "zavrnjeno"]
 
@@ -63,7 +65,7 @@ def main(argv=None):
     p = sub.add_parser("collect"); p.add_argument("--source", choices=list(COLLECTORS))
     sub.add_parser("score")
     p = sub.add_parser("top"); p.add_argument("--limit", type=int, default=25)
-    p.add_argument("--by", choices=["hotel", "distress"])
+    p.add_argument("--by", choices=["hotel", "land", "distress"])
     p = sub.add_parser("digest"); p.add_argument("--days", type=int, default=7)
     p.add_argument("--send", action="store_true"); p.add_argument("--out")
     p = sub.add_parser("run"); p.add_argument("--digest-weekday", type=int, default=0)

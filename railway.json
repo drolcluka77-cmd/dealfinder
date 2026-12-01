@@ -1,8 +1,8 @@
 {
   "$schema": "https://railway.com/railway.schema.json",
   "deploy": {
-    "startCommand": "python -m dealfinder run --digest-weekday 0",
-    "cronSchedule": "15 5 * * *",
-    "restartPolicyType": "NEVER"
+    "startCommand": "uvicorn aurelia.app:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'",
+    "healthcheckPath": "/health",
+    "restartPolicyType": "ON_FAILURE"
   }
 }

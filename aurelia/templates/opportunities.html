@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "_macros.html" import cand_row %}
+{% block content %}
+<h1>Priložnosti</h1>
+<div class="tabs"><a href="?tab=land" class="{{ 'on' if tab == 'land' }}">Razvojna zemljišča</a><a href="?tab=hotel" class="{{ 'on' if tab == 'hotel' }}">Butični hoteli</a><a href="?tab=distress" class="{{ 'on' if tab == 'distress' }}">Samo distress</a></div>
+<div class="card"><table><thead><tr><th>Ocena</th><th>Objekt</th><th class="right">Cena</th><th>Površina</th><th></th></tr></thead><tbody>
+{% for c in rows %}{{ cand_row(c, tab, linked) }}{% else %}<tr><td colspan="5" class="muted">Ni kandidatov v tej kategoriji. Deal Finder jih doda ob naslednjem zagonu.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

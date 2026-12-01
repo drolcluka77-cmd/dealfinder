@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% from "_macros.html" import options, status_pill, feed, note_form %}
+{% block content %}
+<h1>{{ c.organization or c.name }} {{ status_pill(c.status, INVESTOR_STATUS) }}</h1>
+<div class="grid g2">
+<div class="card"><form method="post"><input type="hidden" name="action" value="uredi">
+<div class="row"><div><label>Vrsta</label><select name="kind">{{ options(CONTACT_KINDS, c.kind) }}</select></div><div><label>Status</label><select name="status">{{ options(INVESTOR_STATUS, c.status) }}</select></div></div>
+<div class="row"><div><label>Organizacija</label><input name="organization" value="{{ c.organization or '' }}"></div><div><label>Ime in priimek</label><input name="name" value="{{ c.name or '' }}"></div><div><label>Vloga</label><input name="role" value="{{ c.role or '' }}"></div></div>
+<div class="row"><div><label>E-mail</label><input name="email" value="{{ c.email or '' }}"></div><div><label>Telefon</label><input name="phone" value="{{ c.phone or '' }}"></div><div><label>Spletna stran</label><input name="website" value="{{ c.website or '' }}"></div></div>
+<div class="row"><div><label>Kraj</label><input name="city" value="{{ c.city or '' }}"></div><div><label>Država</label><input name="country" value="{{ c.country or '' }}"></div><div><label>Vložek od (€)</label><input name="ticket_min" value="{{ c.ticket_min|int if c.ticket_min else '' }}"></div><div><label>Vložek do (€)</label><input name="ticket_max" value="{{ c.ticket_max|int if c.ticket_max else '' }}"></div></div>
+<label>Fokus</label><input name="focus" value="{{ c.focus or '' }}"><label>Vir</label><input name="source_url" value="{{ c.source_url or '' }}">
+<label>Opombe</label><textarea name="notes">{{ c.notes or '' }}</textarea><div style="margin-top:8px;display:flex;gap:10px;align-items:center"><button>Shrani</button>{% if c.website %}<a href="{{ c.website }}" target="_blank" rel="noopener" class="small">spletna stran ↗</a>{% endif %}{% if c.source_url %}<a href="{{ c.source_url }}" target="_blank" rel="noopener" class="small">vir ↗</a>{% endif %}</div></form>
+<details style="margin-top:16px"><summary class="small">Izbriši kontakt</summary><form method="post" onsubmit="return confirm('Izbrišem kontakt?')"><input type="hidden" name="action" value="izbrisi"><button class="danger">Izbriši</button></form></details></div>
+<div class="card"><h2>Procesi</h2><ul class="feed">{% for pr in processes %}<li><a href="/procesi/{{ pr.id }}">{{ pr.title }}</a> {{ status_pill(pr.status, PROCESS_STATUS) }}<span class="small muted">{% if pr.project_name %} · {{ pr.project_name }}{% endif %}</span></li>{% else %}<li class="muted">Ni procesov.</li>{% endfor %}</ul>
+<details style="margin-top:8px"><summary>Dodaj proces s tem kontaktom</summary><form method="post" action="/procesi"><input type="hidden" name="contact_id" value="{{ c.id }}"><input type="hidden" name="next" value="/kontakti/{{ c.id }}">
+<div class="row"><div><label>Vrsta</label><select name="kind">{{ options(PROCESS_KINDS, c.kind if c.kind in PROCESS_KINDS else 'drugo') }}</select></div><div><label>Rok</label><input type="date" name="due_date"></div></div><label>Naslov</label><input name="title" required><div style="margin-top:8px"><button>Dodaj</button></div></form></details>
+<h2 style="margin-top:18px">Dnevnik</h2>{{ note_form('/kontakti/' ~ c.id) }}<div style="margin-top:12px">{{ feed(activity) }}</div>
+<h2 style="margin-top:18px">Sporočila</h2><ul class="feed">{% for o in outbox %}<li>{{ status_pill(o.status, OUTBOX_STATUS) }} {{ o.subject }} <span class="small muted">{{ o.created_at|d }}</span></li>{% else %}<li class="muted">Ni sporočil.</li>{% endfor %}</ul></div>
+</div>
+{% endblock %}

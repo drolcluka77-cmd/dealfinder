@@ -4,7 +4,7 @@ import re
 import statistics
 from datetime import datetime, timezone
 
-from . import config, hotelfit
+from . import config, hotelfit, landfit
 from .util import norm_text, now_iso, parse_iso, share_is_full
 
 
@@ -131,8 +131,7 @@ def score_property(listings, events, medians, now=None):
         any(w in norm_text(l.get("property_type")) for w in ("zemlji", "terren"))
         for l in active
     )
-    if is_land and not any((l.get("area_m2") or 0) > 0 for l in active):
-        add(-10, "samo zemljišče, brez objekta")
+    # zemljišča se ne kaznujejo več: ocenjuje jih land fit (strategija "land")
 
     return max(0, min(100, pts)), why
 
@@ -149,31 +148,45 @@ def score_all(db, now=None):
         s, why = score_property(listings, events, medians, now_dt)
         f, fwhy = hotelfit.score_fit(listings)
         rank = hotelfit.combined(s, f) if config.RANK_BY == "hotel" else s
+        lf, lwhy = landfit.score_land(listings)
+        strategy = "land" if landfit.is_land(listings) else "hotel"
         db.execute(
             "UPDATE properties SET score = ?, score_reasons = ?, fit_score = ?, fit_reasons = ?, "
-            "rank_score = ?, scored_at = ? WHERE id = ?",
+            "rank_score = ?, land_score = ?, land_reasons = ?, land_rank = ?, strategy = ?, scored_at = ? WHERE id = ?",
             (s, json.dumps(why, ensure_ascii=False), f, json.dumps(fwhy, ensure_ascii=False), rank,
-             now_iso(), p["id"]),
+             lf, json.dumps(lwhy, ensure_ascii=False), hotelfit.combined(s, lf), strategy, now_iso(), p["id"]),
         )
     db.commit()
     return len(props)
 
 
 def top_candidates(db, limit=25, max_price=None, min_score=None, active_only=True, min_fit=None, by=None):
-    """by="hotel": filter fit >= FIT_MIN, razvrsti po skupni oceni; by="distress": po distress točkah."""
+    """by="hotel": hotel fit >= FIT_MIN, po skupni oceni, do HOTEL_MAX_PRICE;
+    by="land": razvojna zemljišča (land fit >= LAND_MIN), do LAND_MAX_PRICE;
+    by="distress": samo distress točke."""
     by = by or config.RANK_BY
-    max_price = config.MAX_PRICE if max_price is None else max_price
     if by == "hotel":
+        max_price = config.HOTEL_MAX_PRICE if max_price is None else max_price
         min_fit = config.FIT_MIN if min_fit is None else min_fit
         min_score = 0 if min_score is None else min_score
-        where, order = "COALESCE(p.fit_score, 0) >= ? AND p.score >= ?", "p.rank_score DESC, p.fit_score DESC"
+        where = "COALESCE(p.strategy, 'hotel') = 'hotel' AND COALESCE(p.fit_score, 0) >= ? AND p.score >= ?"
+        order = "p.rank_score DESC, p.fit_score DESC"
+        params = (min_fit, min_score, max_price)
+    elif by == "land":
+        max_price = config.LAND_MAX_PRICE if max_price is None else max_price
+        min_fit = config.LAND_MIN if min_fit is None else min_fit
+        min_score = 0 if min_score is None else min_score
+        where = "p.strategy = 'land' AND COALESCE(p.land_score, 0) >= ? AND p.score >= ?"
+        order = "p.land_rank DESC, p.land_score DESC"
         params = (min_fit, min_score, max_price)
     else:
+        max_price = config.MAX_PRICE if max_price is None else max_price
         min_score = config.MIN_SCORE if min_score is None else min_score
         where, order = "p.score >= ?", "p.score DESC"
         params = (min_score, max_price)
     rows = db.all(
-        "SELECT p.id AS property_id, p.score, p.score_reasons, p.fit_score, p.fit_reasons, p.rank_score, l.* "
+        "SELECT p.id AS property_id, p.score, p.score_reasons, p.fit_score, p.fit_reasons, p.rank_score, "
+        "p.land_score, p.land_reasons, p.land_rank, p.strategy, l.* "
         "FROM properties p JOIN listings l ON l.property_id = p.id "
         f"WHERE {where} AND l.price <= ? " + ("AND l.status = 'active' " if active_only else "")
         + f"ORDER BY {order}, l.price ASC",
@@ -186,6 +199,7 @@ def top_candidates(db, limit=25, max_price=None, min_score=None, active_only=Tru
         seen.add(r["property_id"])
         r["reasons"] = json.loads(r.pop("score_reasons") or "[]")
         r["fit_reasons"] = json.loads(r.get("fit_reasons") or "[]")
+        r["land_reasons"] = json.loads(r.get("land_reasons") or "[]")
         out.append(r)
         if len(out) >= limit:
             break

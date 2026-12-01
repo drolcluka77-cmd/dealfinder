@@ -1,0 +1,18 @@
+{% macro contact_label(c) %}{{ c.organization or '' }}{% if c.organization and c.name %} – {% endif %}{{ c.name or '' }}{% endmacro %}
+{% macro contact_select(contacts, selected=None, name='contact_id') %}
+<select name="{{ name }}"><option value="">– brez –</option>
+{% for k, lab in CONTACT_KINDS.items() %}{% set group = contacts|selectattr('kind', 'equalto', k)|list %}{% if group %}<optgroup label="{{ lab }}">
+{% for c in group %}<option value="{{ c.id }}" {{ 'selected' if selected == c.id }}>{{ contact_label(c) }}</option>{% endfor %}</optgroup>{% endif %}{% endfor %}
+</select>{% endmacro %}
+{% macro options(d, selected) %}{% for k, v in d.items() %}<option value="{{ k }}" {{ 'selected' if k == selected }}>{{ v }}</option>{% endfor %}{% endmacro %}
+{% macro status_pill(s, d) %}<span class="pill {{ 'warn' if s in ('caka','osnutek','predlog','popravki') else 'bad' if s in ('napaka','zavrnil','zavrnjeno','preklicano','opusceno') else 'grey' if s in ('zakljuceno','poslano') else '' }}">{{ d.get(s, s) }}</span>{% endmacro %}
+{% macro feed(items) %}<ul class="feed">{% for a in items %}<li><span class="muted small">{{ a.at|dt }} · {{ a.actor }}</span><br>{{ a.text|replace('\n', '<br>'|safe) }}</li>{% else %}<li class="muted">Ni zapisov.</li>{% endfor %}</ul>{% endmacro %}
+{% macro note_form(action_url) %}<form method="post" action="{{ action_url }}"><input type="hidden" name="action" value="opomba"><textarea name="text" placeholder="Zapiši opombo, klic, sestanek …" style="min-height:60px"></textarea><div style="margin-top:6px"><button class="sec">Dodaj zapis</button></div></form>{% endmacro %}
+{% macro cand_row(c, tab, linked) %}
+<tr><td class="score">{{ c.land_rank if tab == 'land' else c.rank_score if tab == 'hotel' else c.score }}<div class="small muted">{% if tab == 'land' %}zem. {{ c.land_score }}{% elif tab == 'hotel' %}hotel {{ c.fit_score }}{% endif %} · dist. {{ c.score }}</div></td>
+<td><a href="/prilike/{{ c.property_id }}">{{ c.title or 'brez naslova' }}</a><div class="small muted">{{ c.property_type or '' }} · {{ c.city or '' }} · {{ c.source }}{% if c.is_forced_sale %} · <span class="pill warn">dražba {{ c.auction_date|d }}</span>{% endif %}</div>
+<div class="reasons">{{ ((c.land_reasons if tab == 'land' else c.fit_reasons if tab == 'hotel' else []) + c.reasons)[:6]|join('; ') }}</div></td>
+<td class="nowrap right">{{ c.price|eur }}{% if c.estimated_price %}<div class="small muted">ocena {{ c.estimated_price|eur }}</div>{% endif %}</td>
+<td class="nowrap small">{{ c.area_m2|num }} m²<br>zem. {{ c.land_m2|num }} m²</td>
+<td class="nowrap">{% if linked and linked.get(c.property_id) %}<a class="pill" href="/projekti/{{ linked[c.property_id] }}">projekt</a>{% else %}<a href="{{ c.url }}" target="_blank" rel="noopener" class="small">oglas ↗</a>{% endif %}</td></tr>
+{% endmacro %}

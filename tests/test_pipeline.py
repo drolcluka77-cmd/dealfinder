@@ -364,3 +364,27 @@ def test_manual_import_once(db, tmp_path, monkeypatch):
     r1 = manual.import_pending(db, ingest, now_iso)
     r2 = manual.import_pending(db, ingest, now_iso)
     assert {x[1] for x in r1} == {"casa", "njuskalo"} and r2 == []
+
+
+def test_landfit_buildable_plot_near_ljubljana():
+    from dealfinder import landfit
+    l = {"status": "active", "property_type": "Posest, Zazidljiva parcela", "title": "Brezovica",
+         "description": "zazidljiva parcela, komunalno opremljena, primerna za vrstne hiše", "city": "Brezovica",
+         "land_m2": 3200, "area_m2": None, "price": 280000, "lat": None, "lon": None, "extra": {"country": "SI"}}
+    s, why = landfit.score_land([l])
+    assert landfit.is_land([l]) and s >= 60, why
+    farm = dict(l, property_type="Posest, Kmetijsko zemljišče", description="njiva", land_m2=600)
+    assert landfit.score_land([farm])[0] < 30
+    house = dict(l, property_type="Hiša", area_m2=200)
+    assert not landfit.is_land([house])
+
+
+def test_aisweep_to_listings_and_json():
+    from dealfinder import ai
+    from dealfinder.collectors.aisweep import to_listings
+    items = ai.extract_json('Tu je:\n```json\n[{"url": "/vendita/123", "price": "250000", "land_m2": 1500, '
+                            '"property_type": "Terreno edificabile", "country": "it"}]\n```')
+    ls = to_listings(items, "https://www.casa.it/vendita/case/umbria/")
+    assert ls[0].url == "https://www.casa.it/vendita/123" and ls[0].price == 250000
+    assert ls[0].source == "ai:casa" and ls[0].extra["country"] == "IT"
+    assert ai.extract_json('{"a": [1, 2]}') == {"a": [1, 2]}

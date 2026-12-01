@@ -36,6 +36,7 @@ def build(db, days=7, now=None, limit=25, by=None):
     since = (now - timedelta(days=days)).replace(microsecond=0).isoformat()
     by = by or config.RANK_BY
     cands = top_candidates(db, limit=limit, by=by)
+    lands = top_candidates(db, limit=15, by="land")
     events = db.all(
         "SELECT e.kind, e.at, e.old_value, e.new_value, e.note, l.title, l.url, l.source, l.source_id, "
         "l.price, l.extra, p.score FROM events e JOIN listings l ON l.id = e.listing_id "
@@ -61,6 +62,12 @@ def build(db, days=7, now=None, limit=25, by=None):
             lines.append(f"    hotel: {'; '.join(c.get('fit_reasons') or [])}")
         lines.append(f"    distress: {'; '.join(c['reasons'])}")
         lines.append(f"    {c['url']}  [{_label(c)}]")
+    lines += ["", f"RAZVOJNA ZEMLJIŠČA (≤ {_eur(config.LAND_MAX_PRICE)})"]
+    for c in lands:
+        lines.append(f"[skupaj {c.get('land_rank')} | zemljišče {c.get('land_score')} | distress {c['score']}] "
+                     f"{c['title']} – {_eur(c['price'])} · {c.get('land_m2') or '?'} m²")
+        lines.append(f"    {'; '.join(c.get('land_reasons') or [])}")
+        lines.append(f"    {c['url']}  [{_label(c)}]")
     lines += ["", "SPREMEMBE"]
     for e in events[:60]:
         delta = f" {_eur(e['old_value'])} → {_eur(e['new_value'])}" if e["kind"] in ("price_drop", "price_up") else ""
@@ -79,6 +86,13 @@ def build(db, days=7, now=None, limit=25, by=None):
         f"<td>{(c.get('auction_date') or '')[:10]}</td><td><small>{esc('; '.join((c.get('fit_reasons') or []) + c['reasons']))}</small></td></tr>"
         for c in cands
     )
+    land_rows = "".join(
+        f"<tr><td><b>{c.get('land_rank')}</b><br><small>zemljišče {c.get('land_score')}<br>distress {c['score']}</small></td>"
+        f"<td><a href='{esc(c['url'])}'>{esc(c['title'] or '')}</a><br><small>{esc(_label(c))}</small></td>"
+        f"<td>{_eur(c['price'])}</td><td>{c.get('land_m2') or '?'}</td>"
+        f"<td><small>{esc('; '.join((c.get('land_reasons') or []) + c['reasons']))}</small></td></tr>"
+        for c in lands
+    )
     ev = "".join(
         f"<li>{KIND_SL.get(e['kind'], e['kind'])}: <a href='{esc(e['url'])}'>{esc(e['title'] or '')}</a>"
         + (f" {_eur(e['old_value'])} → {_eur(e['new_value'])}" if e["kind"] in ("price_drop", "price_up") else "")
@@ -88,13 +102,16 @@ def build(db, days=7, now=None, limit=25, by=None):
     body = f"""<html><body style="font-family:Arial,sans-serif;font-size:14px">
 <h2>Dealfinder – zadnjih {days} dni</h2>
 <p>Novih oglasov: <b>{new_count}</b> · sprememb: <b>{len(events)}</b> · kandidatov: <b>{len(cands)}</b> · dražb pred nami: <b>{len(soon)}</b></p>
-<h3>{"Kandidati za butični wellness hotel" if by == "hotel" else "Najboljši kandidati"} (≤ {_eur(config.MAX_PRICE)})</h3>
+<h3>{"Kandidati za butični wellness hotel" if by == "hotel" else "Najboljši kandidati"} (≤ {_eur(config.HOTEL_MAX_PRICE)})</h3>
 <table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse">
 <tr><th>Score</th><th>Objekt</th><th>Cena</th><th>Tip</th><th>Dražba</th><th>Razlogi</th></tr>{rows}</table>
+<h3>Razvojna zemljišča (≤ {_eur(config.LAND_MAX_PRICE)})</h3>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse">
+<tr><th>Score</th><th>Zemljišče</th><th>Cena</th><th>m²</th><th>Razlogi</th></tr>{land_rows}</table>
 <h3>Spremembe</h3><ul>{ev}</ul>
 <p style="color:#888">Stari oglas ni dokaz, da se ne prodaja – preveri pri agentu/upravitelju. Pri dražbah preveri ZK, bremena in delež.</p>
 </body></html>"""
-    return {"subject": f"Dealfinder: {len(cands)} kandidatov, {len(events)} sprememb", "text": text, "html": body}
+    return {"subject": f"Dealfinder: {len(cands)} hotelov, {len(lands)} zemljišč, {len(events)} sprememb", "text": text, "html": body}
 
 
 def send(d):

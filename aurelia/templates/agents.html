@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% from "_macros.html" import status_pill %}
+{% block content %}
+<h1>Agenti</h1>
+<p class="muted">Agenti tečejo v oblaku po urniku (čas po Ljubljani), tudi ko je tvoj računalnik ugasnjen. Ko agent doseže mesečni proračun, se ustavi.</p>
+<div class="grid g2">
+{% for a in rows %}{% set d = AGENT_DEFS.get(a.key, {}) %}
+<div class="card"><h2>{{ a.name }} {% if a.enabled and a.days %}<span class="pill">po urniku</span>{% else %}<span class="pill grey">na zahtevo</span>{% endif %}</h2>
+<p class="small muted">{{ d.get('about', '') }}</p>
+<p class="small">Ta mesec: <b>{{ '%.2f'|format(a.month_cost) }} $</b> od {{ '%.0f'|format(a.monthly_budget_usd) }} $ · zadnji zagon: {{ a.last_run_at|dt or '–' }} UTC</p>
+<form method="post" action="/agenti/{{ a.key }}">
+<label><input type="checkbox" name="enabled" value="1" style="width:auto" {{ 'checked' if a.enabled }}> Vklopljen urnik</label>
+<label>Dnevi</label><div>{% set ds = (a.days or '').split(',') %}{% for i, n in [(0,'pon'),(1,'tor'),(2,'sre'),(3,'čet'),(4,'pet'),(5,'sob'),(6,'ned')] %}<label style="display:inline-block;margin-right:8px;color:inherit"><input type="checkbox" name="days" value="{{ i }}" style="width:auto" {{ 'checked' if i|string in ds }}> {{ n }}</label>{% endfor %}</div>
+<div class="row"><div><label>Ura (od)</label><input name="hour" value="{{ a.hour }}"></div><div><label>Mesečni proračun ($)</label><input name="budget" value="{{ '%g'|format(a.monthly_budget_usd) }}"></div></div>
+<details><summary class="small">Nastavitve (JSON)</summary><textarea name="config" style="min-height:160px;font-family:monospace;font-size:12px">{{ a.config_pretty }}</textarea></details>
+<div style="margin-top:8px;display:flex;gap:8px"><button class="sec">Shrani</button>{% if a.key in ('deal_finder', 'investor_finder') %}<button name="action" value="zazeni" {{ 'disabled' if (a.key == 'investor_finder' and not ai_on) }}>Zaženi zdaj</button>{% endif %}</div></form></div>
+{% endfor %}
+</div>
+<div class="card" style="margin-top:16px"><h2>Dnevnik zagonov</h2><table><thead><tr><th>Agent</th><th>Začetek (UTC)</th><th>Status</th><th>Povzetek</th><th class="right">Strošek</th></tr></thead><tbody>
+{% for r in runs %}<tr><td><a href="/agenti/zagon/{{ r.id }}">{{ AGENT_DEFS.get(r.agent_key, {}).get('name', r.agent_key) }}</a><div class="small muted">{{ r.run_trigger }}</div></td><td class="small nowrap">{{ r.started_at|dt }}</td><td>{{ status_pill(r.status, {'ok':'OK','running':'teče','napaka':'napaka','preskoceno':'preskočeno'}) }}</td><td class="small">{{ (r.summary or r.error or '')[:160] }}</td><td class="right small">{{ '%.3f'|format(r.cost_usd or 0) }} $</td></tr>
+{% else %}<tr><td colspan="5" class="muted">Še ni zagonov.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

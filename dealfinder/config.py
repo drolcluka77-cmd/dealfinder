@@ -61,10 +61,30 @@ FIT_WEIGHT = float(os.environ.get("FIT_WEIGHT", "0.6"))  # delež fit v skupni o
 FIT_MIN = _int("FIT_MIN", 40)                             # min. hotel fit za digest
 RANK_BY = os.environ.get("RANK_BY", "hotel")              # "hotel" ali "distress"
 
+# Cenovna pragova po strategiji (oglaševana / izklicna cena)
+HOTEL_MAX_PRICE = _int("HOTEL_MAX_PRICE", 500_000)
+LAND_MAX_PRICE = _int("LAND_MAX_PRICE", 300_000)
+
+# Razvojna zemljišča (stanovanjske stavbe, naselja hiš)
+LAND_MIN_M2 = _int("LAND_MIN_M2", 800)            # manjše parcele niso zanimive
+LAND_COUNTRIES = [c.strip().upper() for c in os.environ.get("LAND_COUNTRIES", "SI").split(",") if c.strip()]
+LAND_MIN = _int("LAND_MIN", 40)                   # min. land fit za seznam
+
+# AI zajem (Claude) za portale, ki jih navaden zajem ne dobi
+ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+ANTHROPIC_MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
+AI_SWEEP_URLS = [
+    u.strip() for u in os.environ.get(
+        "AI_SWEEP_URLS",
+        "https://www.casa.it/vendita/case/umbria/,https://www.casa.it/vendita/case/toscana/",
+    ).split(",") if u.strip()
+]
+AI_SWEEP_MAX_PAGES = _int("AI_SWEEP_MAX_PAGES", 3)   # strani na URL (?page=N)
+
 # Vklopljeni viri (ločeni z vejico)
 SOURCES = [
     s.strip()
-    for s in os.environ.get("SOURCES", "sodnedrazbe,edrazbe,gohome,nepremicnine,fina,pvp").split(",")
+    for s in os.environ.get("SOURCES", "sodnedrazbe,edrazbe,gohome,nepremicnine,fina,pvp,aisweep").split(",")
     if s.strip()
 ]
 

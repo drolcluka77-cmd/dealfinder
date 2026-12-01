@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ pj.name }} <span class="muted small">{{ MODELS[pj.model][0] }} · <a href="/projekti/{{ p.id }}">{{ p.name }}</a></span></h1>
+<div class="grid g2">
+<div class="card"><h2>Predpostavke</h2><form method="post"><label>Ime projekcije</label><input name="name" value="{{ pj.name }}">
+<table>{% for k, label, d, unit in fields %}<tr><td>{{ label }}</td><td style="width:150px"><input name="{{ k }}" value="{{ ('%g'|format(inputs[k])) }}"></td><td class="small muted">{{ unit }}</td></tr>{% endfor %}</table>
+<div style="margin-top:10px"><button>Preračunaj in shrani</button></div></form>
+<form method="post" style="margin-top:10px"><input type="hidden" name="action" value="izbrisi"><button class="sec small">Izbriši projekcijo</button></form></div>
+<div class="card"><h2>Rezultati</h2><table>{% for k, v in results.items() %}<tr><td>{{ k }}</td><td class="right nowrap"><b>{{ k|fmt(v) }}</b></td></tr>{% endfor %}</table>
+<p class="small muted">Ocene na podlagi predpostavk, ne zaveza. {% if pj.model == 'razvoj' %}Financiranje predpostavlja povprečno 55 % črpanje kredita. »Najvišja cena zemljišča« je rezidualna vrednost pri ciljni marži.{% else %}IRR upošteva letni denarni tok po obroku kredita in prodajo ob koncu obdobja po izstopni kapitalizacijski stopnji.{% endif %}</p></div>
+</div>
+{% endblock %}
