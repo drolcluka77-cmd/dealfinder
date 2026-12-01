@@ -4,6 +4,7 @@ Noben agent ne pošlje ničesar navzven: dopisi gredo v Odobritve (outbox),
 kjer jih pregledaš, urediš in šele nato pošlješ.
 """
 import json
+import os
 import re
 import threading
 import time
@@ -309,6 +310,7 @@ def run_letter_writer(db, cfg, process_id=None, purpose="", **_):
         + "ZGODOVINA:\n" + "\n".join(f"- {h['at'][:10]}: {h['text'][:300]}" for h in hist)
     )
     need_email = not (c and c["email"])
+    link = cfg.get("meeting_link") or os.environ.get("INVESTOR_MEETING_LINK", "")
     prompt = (
         f"{ctx}\n\nNAMEN DOPISA: {purpose or pr['next_step'] or pr['title']}\n\n"
         "Napiši vljuden, jedrnat poslovni dopis v slovenščini (za tujega prejemnika v angleščini) v imenu pošiljatelja. "
@@ -317,8 +319,8 @@ def run_letter_writer(db, cfg, process_id=None, purpose="", **_):
         + ("Prejemnikov e-mail ni znan: z web_search poišči uradni javni e-mail ustanove (npr. glavna pisarna/"
            "tajništvo) in navedi vir.\n" if need_email else "")
         + (f"Če dopis predlaga ali dogovarja sestanek (npr. z investitorjem), vanj vključi povezavo za izbiro termina "
-           f"»{cfg.get('meeting_label') or 'sestanek'}«: {cfg['meeting_link']} – prejemnik naj sam izbere termin.\n"
-           if cfg.get("meeting_link") else "")
+           f"»{cfg.get('meeting_label') or 'sestanek'}«: {link} – prejemnik naj sam izbere termin.\n"
+           if link else "")
         + f"Podpis:\n{cfg.get('signature', '')}\n\n"
         'Vrni SAMO JSON: {"to_email", "to_name", "subject", "body", "email_source"}'
     )
