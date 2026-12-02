@@ -234,6 +234,10 @@ def review_property(db, pid, read_listing=True):
     )
     text = ai.ask(prompt, tools=tools, max_tokens=1200)
     store.log(db, text, actor="agent:analitik", property_id=pid)
+    from .opps import parse_verdict, upsert_state
+    v = parse_verdict(text)
+    if v:
+        upsert_state(db, pid, ai_verdict=v, ai_at=now_iso())
     db.commit()
     return text
 

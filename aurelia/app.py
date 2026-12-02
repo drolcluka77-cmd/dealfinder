@@ -26,7 +26,7 @@ from starlette.staticfiles import StaticFiles
 from dealfinder import ai, scoring
 from dealfinder.util import now_iso
 
-from . import agents, finance, mail, store, templates_mail
+from . import agents, finance, mail, opps, store, templates_mail
 
 PASSWORD = os.environ.get("PORTAL_PASSWORD", "")
 SECRET = os.environ.get("PORTAL_SECRET") or secrets.token_hex(32)
@@ -101,16 +101,30 @@ def ival(v):
 
 
 # --------------------------------------------------------------------------- prijava
+FAILS = {}          # ip -> [časi napačnih poskusov]
+MAX_FAILS, WINDOW = 5, 15 * 60
+
+
+def _client_ip(request):
+    return request.client.host if request.client else "?"
+
+
 async def login(request: Request):
     error = None
     if request.method == "POST":
         form = await request.form()
+        ip, now = _client_ip(request), datetime.now(timezone.utc).timestamp()
+        FAILS[ip] = [t for t in FAILS.get(ip, []) if now - t < WINDOW]
+        if len(FAILS[ip]) >= MAX_FAILS:
+            return HTMLResponse(env.get_template("login.html").render(
+                error="Preveč napačnih poskusov. Poskusi znova čez 15 minut."), status_code=429)
         if not PASSWORD:
             error = "PORTAL_PASSWORD ni nastavljen na strežniku."
         elif hmac.compare_digest(str(form.get("password", "")), PASSWORD):
             request.session["ok"] = True
             return RedirectResponse("/", 303)
         else:
+            FAILS[ip].append(now)
             error = "Napačno geslo."
     return HTMLResponse(env.get_template("login.html").render(error=error))
 
@@ -144,6 +158,12 @@ async def dashboard(request, db):
         "month_cost": db.one("SELECT COALESCE(SUM(cost_usd),0) AS c FROM agent_runs WHERE started_at >= ?",
                              (datetime.now(timezone.utc).strftime("%Y-%m-01"),))["c"],
         "activity": db.all("SELECT * FROM activity ORDER BY at DESC LIMIT 10"),
+        "funnel": {
+            "najdeno": db.one("SELECT COUNT(DISTINCT property_id) AS n FROM listings WHERE first_seen >= ?", (week,))["n"],
+            "pregledano": db.one("SELECT COUNT(*) AS n FROM opp_state WHERE updated_at >= ?", (week,))["n"],
+            "ozji": db.one("SELECT COUNT(*) AS n FROM opp_state WHERE status = 'ozji'")["n"],
+            "projekti": db.one("SELECT COUNT(*) AS n FROM projects WHERE stage NOT IN ('zakljuceno','opusceno')")["n"],
+        },
     }
     return render(request, "dashboard.html", **ctx)
 
@@ -151,11 +171,34 @@ async def dashboard(request, db):
 # --------------------------------------------------------------------------- priložnosti
 @page
 async def opportunities(request, db):
-    tab = request.query_params.get("tab", "land")
-    tab = tab if tab in ("land", "hotel", "distress") else "land"
-    rows = scoring.top_candidates(db, limit=150, by=tab)
-    linked = {r["property_id"]: r["id"] for r in db.all("SELECT id, property_id FROM projects WHERE property_id IS NOT NULL")}
-    return render(request, "opportunities.html", rows=rows, tab=tab, linked=linked)
+    qp = request.query_params
+    tab = qp.get("tab", "land") if qp.get("tab") in ("land", "hotel", "distress") else "land"
+    seen_mark = opps.get_setting(db, "seen_mark") or (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+    f = {"view": qp.get("view") if qp.get("view") in opps.VIEWS else "pregled",
+         "country": qp.get("country", ""), "q": qp.get("q", "").strip(), "source": qp.get("source", ""),
+         "pmin": parse_num(qp.get("pmin")), "pmax": parse_num(qp.get("pmax")),
+         "auction": qp.get("auction") == "1", "verdict": qp.get("verdict", ""), "new": qp.get("new") == "1",
+         "since": seen_mark}
+    rows, counts = opps.query(db, tab, f)
+    sort = qp.get("sort", "ocena")
+    keyf = {"cena": lambda r: r.get("price") or 0, "eur_m2": lambda r: r.get("eur_m2") or 9e9,
+            "drazba": lambda r: r["auction_in"] if r.get("auction_in") is not None and r["auction_in"] >= 0 else 9e9,
+            "novo": lambda r: r.get("first_seen") or ""}.get(sort)
+    if keyf:
+        rows.sort(key=keyf, reverse=(sort == "novo"))
+    sources = sorted({r["source"] for r in scoring.top_candidates(db, limit=1500, by=tab)})
+    new_count = sum(1 for r in rows if (r.get("first_seen") or "") >= seen_mark)
+    return render(request, "opportunities.html", rows=rows[:300], total=len(rows), counts=counts, tab=tab, f=f,
+                  sort=sort, sources=sources, seen_mark=seen_mark, new_count=new_count,
+                  query=str(request.url.query), STATUSES=opps.STATUSES, VIEWS=opps.VIEWS,
+                  VERDICTS=opps.VERDICTS, COUNTRIES=opps.COUNTRIES)
+
+
+@page
+async def opportunities_seen(request, db):
+    opps.set_setting(db, "seen_mark", now_iso())
+    db.commit()
+    return back(request, request.headers.get("referer") or "/prilike", "Vse označeno kot videno.")
 
 
 @page
@@ -168,7 +211,9 @@ async def opportunity(request, db):
     events = db.all("SELECT * FROM events WHERE property_id = ? ORDER BY at DESC LIMIT 30", (pid,))
     notes = db.all("SELECT * FROM activity WHERE property_id = ? ORDER BY at DESC", (pid,))
     project = db.one("SELECT id, name FROM projects WHERE property_id = ?", (pid,))
-    return render(request, "opportunity.html", p=p, listings=listings, events=events, notes=notes, project=project)
+    state = db.one("SELECT * FROM opp_state WHERE property_id = ?", (pid,)) or {}
+    return render(request, "opportunity.html", p=p, listings=listings, events=events, notes=notes, project=project,
+                  state=state, STATUSES=opps.STATUSES, VERDICTS=opps.VERDICTS)
 
 
 @page
@@ -185,8 +230,18 @@ async def opportunity_action(request, db):
             "property_id": pid, "url": l["url"], "price": l["price"], "area_m2": l["area_m2"], "land_m2": l["land_m2"],
             "summary": (l["description"] or "")[:1000], "created_at": now_iso(), "updated_at": now_iso()})
         store.log(db, "Projekt ustvarjen iz priložnosti", project_id=prid, property_id=pid)
+        opps.upsert_state(db, pid, status="ozji")
         db.commit()
         return back(request, f"/projekti/{prid}", "Projekt ustvarjen.")
+    if action in opps.STATUSES:
+        l = db.one("SELECT MIN(price) AS p FROM listings WHERE property_id = ? AND status = 'active'", (pid,))
+        opps.upsert_state(db, pid, status=action, reason=(form.get("reason") or None),
+                          price_at=l["p"] if l else None)
+        store.log(db, f"Status: {opps.STATUSES[action]}" + (f" – {form.get('reason')}" if form.get("reason") else ""),
+                  property_id=pid)
+        db.commit()
+        ref = request.headers.get("referer") or f"/prilike/{pid}"
+        return RedirectResponse(ref, 303)
     if action == "ocena":
         agents.spawn("analyst", property_id=pid)
         return back(request, f"/prilike/{pid}", "Analitik ocenjuje – rezultat se prikaže v opombah čez približno minuto.")
@@ -655,6 +710,7 @@ routes = [
     Route("/health", health),
     Route("/", dashboard),
     Route("/prilike", opportunities),
+    Route("/prilike/videno", opportunities_seen, methods=["POST"]),
     Route("/prilike/{pid:int}", opportunity),
     Route("/prilike/{pid:int}/akcija", opportunity_action, methods=["POST"]),
     Route("/projekti", projects, methods=["GET", "POST"]),

@@ -41,7 +41,8 @@ NEPREMICNINE_MAX_PAGES = _int("NEPREMICNINE_MAX_PAGES", 40)
 GOHOME_PATHS = [
     p.strip() for p in os.environ.get(
         "GOHOME_PATHS",
-        "/nepremicnine/hisa,/nepremicnine/hotel,/nepremicnine/penzion,/nepremicnine/kmetija,/nepremicnine/vila",
+        "/nepremicnine/hisa,/nepremicnine/hotel,/nepremicnine/penzion,/nepremicnine/kmetija,/nepremicnine/vila,"
+        "/nepremicnine/zemljisce",
     ).split(",") if p.strip()
 ]
 GOHOME_MAX_PAGES = _int("GOHOME_MAX_PAGES", 20)

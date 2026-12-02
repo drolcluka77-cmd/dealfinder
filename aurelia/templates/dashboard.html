@@ -8,6 +8,12 @@
   <div class="card"><div class="muted small">Investitorji</div><div>{% for i in investors %}<span class="pill" style="margin:2px">{{ INVESTOR_STATUS.get(i.status, i.status) }}: {{ i.n }}</span>{% else %}<span class="muted">še ni</span>{% endfor %}</div><a class="small" href="/kontakti?kind=investitor">Investitorji →</a></div>
   <div class="card"><div class="muted small">Strošek agentov ta mesec (ocena)</div><div class="stat">{{ '%.2f'|format(month_cost) }} $</div><a class="small" href="/agenti">Agenti →</a></div>
 </div>
+<div class="card" style="margin-bottom:16px"><h2>Lijak priložnosti</h2>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+<a href="/prilike?new=1" class="card" style="padding:10px 16px;text-decoration:none"><div class="muted small">Najdeno (7 dni)</div><div class="stat">{{ funnel.najdeno }}</div></a><span class="muted">→</span>
+<div class="card" style="padding:10px 16px"><div class="muted small">Pregledano (7 dni)</div><div class="stat">{{ funnel.pregledano }}</div></div><span class="muted">→</span>
+<a href="/prilike?view=ozji" class="card" style="padding:10px 16px;text-decoration:none"><div class="muted small">Ožji izbor</div><div class="stat">{{ funnel.ozji }}</div></a><span class="muted">→</span>
+<a href="/projekti" class="card" style="padding:10px 16px;text-decoration:none"><div class="muted small">Projekti</div><div class="stat">{{ funnel.projekti }}</div></a></div></div>
 <div class="grid g2">
   <div class="card"><h2>Najboljša zemljišča</h2><table><tbody>{% for c in lands %}{{ cand_row(c, 'land', {}) }}{% else %}<tr><td class="muted">Ni kandidatov – zaženi Deal Finder.</td></tr>{% endfor %}</tbody></table><a class="small" href="/prilike?tab=land">Vsa zemljišča →</a></div>
   <div class="card"><h2>Najboljši hoteli</h2><table><tbody>{% for c in hotels %}{{ cand_row(c, 'hotel', {}) }}{% else %}<tr><td class="muted">Ni kandidatov.</td></tr>{% endfor %}</tbody></table><a class="small" href="/prilike?tab=hotel">Vsi hoteli →</a></div>

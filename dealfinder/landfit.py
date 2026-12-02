@@ -46,7 +46,12 @@ def _hits(words, text):
 
 
 def is_land(listings):
-    """True, če gre za zemljišče brez (pomembnega) objekta."""
+    """True, če gre za zemljišče brez (pomembnega) objekta.
+    Če tip oglasa pove, da je zemljišče, velja ne glede na površino (portali pogosto
+    velikost parcele vpišejo kot površino); če to piše le v naslovu, mora biti objekt < 150 m²."""
+    ptype = norm_text(" ".join(l.get("property_type") or "" for l in listings))
+    if _hits(LAND_TYPES, ptype) and not _hits(["his", "stanovanj", "hotel", "penzion", "vila", "casa", "rustico"], ptype):
+        return True
     text = norm_text(" ".join(f"{l.get('property_type') or ''} {l.get('title') or ''}" for l in listings))
     area = max((l.get("area_m2") or 0) for l in listings)
     return bool(_hits(LAND_TYPES, text)) and area < 150
@@ -67,7 +72,7 @@ def score_land(listings):
     text = norm_text(" ".join(
         f"{l.get('title') or ''} {l.get('property_type') or ''} {l.get('description') or ''}" for l in active
     ))
-    land = max((l.get("land_m2") or 0) for l in active)
+    land = max((l.get("land_m2") or 0) for l in active) or max((l.get("area_m2") or 0) for l in active)
     price = min((l.get("price") or 0) for l in active) or None
     country = next(((l.get("extra") or {}).get("country") for l in active if (l.get("extra") or {}).get("country")), None)
 

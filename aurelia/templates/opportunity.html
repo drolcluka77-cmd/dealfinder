@@ -9,6 +9,9 @@
   <h3>Ocene</h3>
   <p><span class="pill">strategija: {{ 'zemljišče' if p.strategy == 'land' else 'hotel' }}</span> <span class="pill">distress {{ p.score }}</span> <span class="pill">hotel fit {{ p.fit_score }}</span> <span class="pill">zemljišče {{ p.land_score }}</span></p>
   <div class="reasons"><b>Distress:</b> {{ (p.score_reasons|jsonload)|join('; ') }}<br><b>Hotel:</b> {{ (p.fit_reasons|jsonload)|join('; ') }}<br><b>Zemljišče:</b> {{ (p.land_reasons|jsonload)|join('; ') }}</div>
+  <p style="margin-top:12px">Status: <b>{{ STATUSES.get(state.get('status') or 'nova') }}</b>{% if state.get('reason') %} – {{ state.reason }}{% endif %}{% if state.get('ai_verdict') %} · AI: <b>{{ VERDICTS.get(state.ai_verdict) }}</b>{% endif %}</p>
+  <form method="post" action="/prilike/{{ p.id }}/akcija" style="display:flex;gap:6px;flex-wrap:wrap"><input name="reason" placeholder="razlog (neobvezno)" style="max-width:220px">
+  <button class="sec" name="action" value="zanimiva">👍 Zanimiva</button><button class="sec" name="action" value="ozji">⭐ Ožji izbor</button><button class="sec" name="action" value="zavrnjena">✕ Zavrni</button></form>
   <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
   {% if project %}<a class="btn" href="/projekti/{{ project.id }}">Odpri projekt: {{ project.name }}</a>{% else %}
   <form method="post" action="/prilike/{{ p.id }}/akcija" class="inline"><input type="hidden" name="action" value="projekt"><button>Ustvari projekt</button></form>{% endif %}

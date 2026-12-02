@@ -56,6 +56,9 @@ def parse_list_page(html):
 
         lm = LAND_RE.search(desc)
         land = _num(lm.group(1) or lm.group(2)) if lm else None
+        if ptype and re.search(r"zemlji|parcel|posest", ptype, re.I):
+            # pri zemljiščih je m2 v naslovu velikost parcele, ne objekta
+            land, area = land or area, None
         ym = YEAR_RE.search(desc)
 
         out.append(

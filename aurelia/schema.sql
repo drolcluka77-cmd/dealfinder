@@ -142,3 +142,18 @@ CREATE TABLE IF NOT EXISTS templates (
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS opp_state (
+    property_id BIGINT PRIMARY KEY,
+    status TEXT NOT NULL DEFAULT 'nova',
+    reason TEXT,
+    price_at REAL,
+    ai_verdict TEXT,
+    ai_at TEXT,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS settings (
+    key TEXT PRIMARY KEY,
+    value TEXT
+);

@@ -1,8 +1,53 @@
-{% extends "base.html" %}{% from "_macros.html" import cand_row %}
+{% extends "base.html" %}
 {% block content %}
+{% macro qs(over) %}{% set d = {'tab': tab, 'view': f.view, 'country': f.country, 'q': f.q, 'source': f.source, 'pmin': (f.pmin|int if f.pmin else ''), 'pmax': (f.pmax|int if f.pmax else ''), 'auction': ('1' if f.auction else ''), 'verdict': f.verdict, 'new': ('1' if f.new else ''), 'sort': sort} %}{% for k, v in over.items() %}{% set _ = d.update({k: v}) %}{% endfor %}?{% for k, v in d.items() if v %}{{ k }}={{ v|urlencode }}{{ '&' if not loop.last }}{% endfor %}{% endmacro %}
+<style>
+.opp td{padding:9px 8px}.opp tr.st-zanimiva{background:#f6fbf8}.opp tr.st-ozji,.opp tr.st-projekt{background:#fffaf0}
+.acts{display:flex;gap:4px}.acts button{padding:3px 8px;font-size:13px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.acts button.on{background:var(--acc);color:#fff;border-color:var(--acc)}.acts button:hover{border-color:var(--acc)}
+.big{font-size:15px;font-weight:700}.tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:8px;margin-right:3px;white-space:nowrap}
+.t-new{background:#1f5c4a;color:#fff}.t-drop{background:#fde8e0;color:#a5531a}.t-auc{background:#fbeee2;color:#a5531a}.t-auc.soon{background:#a32a2a;color:#fff}
+.v-zanimivo{background:#dff1e7;color:#1f5c4a}.v-preveriti{background:#fff3d6;color:#8a6200}.v-ni{background:#f3e3e3;color:#a32a2a}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:12px}.filters>div{min-width:120px}.filters label{margin-top:0}
+.flag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-right:4px}
+</style>
 <h1>Priložnosti</h1>
 <div class="tabs"><a href="?tab=land" class="{{ 'on' if tab == 'land' }}">Razvojna zemljišča</a><a href="?tab=hotel" class="{{ 'on' if tab == 'hotel' }}">Butični hoteli</a><a href="?tab=distress" class="{{ 'on' if tab == 'distress' }}">Samo distress</a></div>
-<div class="card"><table><thead><tr><th>Ocena</th><th>Objekt</th><th class="right">Cena</th><th>Površina</th><th></th></tr></thead><tbody>
-{% for c in rows %}{{ cand_row(c, tab, linked) }}{% else %}<tr><td colspan="5" class="muted">Ni kandidatov v tej kategoriji. Deal Finder jih doda ob naslednjem zagonu.</td></tr>{% endfor %}
-</tbody></table></div>
+<div class="tabs">{% for k, v in VIEWS.items() %}<a href="{{ qs({'view': k}) }}" class="{{ 'on' if f.view == k }}">{{ v }} <span class="small">({{ counts[k] }})</span></a>{% endfor %}
+<span style="flex:1"></span>{% if new_count %}<span class="tag t-new" style="align-self:center">{{ new_count }} novih</span>{% endif %}
+<form method="post" action="/prilike/videno" class="inline"><button class="sec small" title="Oznaka NOVO se pokaže samo pri oglasih, najdenih po tem kliku">Označi vse kot videne</button></form></div>
+<form class="filters card" method="get"><input type="hidden" name="tab" value="{{ tab }}"><input type="hidden" name="view" value="{{ f.view }}">
+<div><label>Država</label><select name="country"><option value="">vse</option>{% for k, v in COUNTRIES.items() %}<option value="{{ k }}" {{ 'selected' if f.country == k }}>{{ v }}</option>{% endfor %}</select></div>
+<div style="min-width:160px"><label>Kraj / iskanje</label><input name="q" value="{{ f.q }}" placeholder="npr. Brezovica, Toscana"></div>
+<div><label>Cena od</label><input name="pmin" value="{{ f.pmin|int if f.pmin else '' }}" style="width:110px"></div>
+<div><label>Cena do</label><input name="pmax" value="{{ f.pmax|int if f.pmax else '' }}" style="width:110px"></div>
+<div><label>Vir</label><select name="source"><option value="">vsi</option>{% for s in sources %}<option {{ 'selected' if f.source == s }}>{{ s }}</option>{% endfor %}</select></div>
+<div><label>AI verdikt</label><select name="verdict"><option value="">vsi</option>{% for k, v in VERDICTS.items() %}<option value="{{ k }}" {{ 'selected' if f.verdict == k }}>{{ v }}</option>{% endfor %}</select></div>
+<div><label>Razvrsti</label><select name="sort">{% for k, v in [('ocena','po oceni'),('novo','najnovejše'),('cena','najcenejše'),('eur_m2','€/m²'),('drazba','rok dražbe')] %}<option value="{{ k }}" {{ 'selected' if sort == k }}>{{ v }}</option>{% endfor %}</select></div>
+<div style="min-width:auto"><label><input type="checkbox" name="auction" value="1" style="width:auto" {{ 'checked' if f.auction }}> samo dražbe</label><label><input type="checkbox" name="new" value="1" style="width:auto" {{ 'checked' if f.new }}> samo nove</label></div>
+<div style="min-width:auto"><button>Filtriraj</button> <a href="?tab={{ tab }}" class="small">počisti</a></div></form>
+
+<div class="card"><table class="opp"><thead><tr><th>Ocena</th><th>Priložnost</th><th class="right">Cena</th><th class="right">{{ 'Parcela' if tab == 'land' else 'Objekt' }}</th><th>Signali</th><th>AI</th><th>Odločitev</th></tr></thead><tbody>
+{% for c in rows %}
+<tr class="st-{{ c.state }}">
+<td class="nowrap"><div class="big">{{ c.land_rank if tab == 'land' else c.rank_score if tab == 'hotel' else c.score }}</div><div class="small muted">{% if tab == 'land' %}zem. {{ c.land_score }}{% elif tab == 'hotel' %}hotel {{ c.fit_score }}{% endif %} · dist. {{ c.score }}</div></td>
+<td>{% if c.first_seen and c.first_seen >= seen_mark %}<span class="tag t-new">NOVO</span>{% endif %}{% if c.resurfaced %}<span class="tag t-drop">zavrnjena – cena padla</span>{% endif %}<a href="/prilike/{{ c.property_id }}"><b>{{ c.title or 'brez naslova' }}</b></a>
+<div class="small muted">{% if c.country %}<span class="flag">{{ c.country }}</span>{% endif %}{{ c.city or '' }} · {{ c.property_type or '' }} · <a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.source }} ↗</a></div>
+<div class="reasons">{{ ((c.land_reasons if tab == 'land' else c.fit_reasons if tab == 'hotel' else []) + c.reasons)[:4]|join(' · ') }}</div>
+{% if c.reason and c.state == 'zavrnjena' %}<div class="small" style="color:var(--bad)">Zavrnjeno: {{ c.reason }}</div>{% endif %}</td>
+<td class="right nowrap"><div class="big">{{ c.price|eur }}</div>{% if c.eur_m2 %}<div class="small">{{ c.eur_m2|num }} €/m²</div>{% endif %}{% if c.discount %}<div class="small" style="color:var(--acc)">−{{ (c.discount*100)|round|int }} % pod oceno</div>{% endif %}</td>
+<td class="right nowrap">{% if tab == 'land' %}{{ (c.land_m2 or c.area_m2)|num }} m²{% else %}{{ c.area_m2|num }} m²<div class="small muted">zem. {{ c.land_m2|num }}</div>{% endif %}</td>
+<td class="small">{% if c.auction_in is not none and c.auction_in >= 0 %}<span class="tag t-auc {{ 'soon' if c.auction_in <= 14 }}">dražba čez {{ c.auction_in }} d</span><br>{% elif c.is_forced_sale %}<span class="tag t-auc">dražba{% if c.sale_round %} {{ c.sale_round }}. krog{% endif %}</span><br>{% endif %}
+{% if c.drop_pct %}<span class="tag t-drop">↓ {{ (c.drop_pct*100)|round|int }} %{% if c.drop_n > 1 %} ({{ c.drop_n }}×){% endif %}</span><br>{% endif %}
+{% if c.days_on_market is not none %}<span class="muted">{{ c.days_on_market }} dni na trgu</span>{% endif %}</td>
+<td>{% if c.ai_verdict %}<span class="tag v-{{ c.ai_verdict.split()[0] }}">{{ VERDICTS.get(c.ai_verdict) }}</span>{% else %}<form method="post" action="/prilike/{{ c.property_id }}/akcija" class="inline"><input type="hidden" name="action" value="ocena"><button class="sec small" style="padding:2px 7px" title="AI oceni to priložnost" {{ 'disabled' if not ai_on }}>🤖</button></form>{% endif %}</td>
+<td>{% if c.state == 'projekt' %}<a class="pill" href="/projekti/{{ c.project_id }}">projekt →</a>{% else %}
+<div class="acts">
+<form method="post" action="/prilike/{{ c.property_id }}/akcija"><button name="action" value="zanimiva" class="{{ 'on' if c.state == 'zanimiva' }}" title="Zanimiva">👍</button></form>
+<form method="post" action="/prilike/{{ c.property_id }}/akcija"><button name="action" value="ozji" class="{{ 'on' if c.state == 'ozji' }}" title="Ožji izbor">⭐</button></form>
+<form method="post" action="/prilike/{{ c.property_id }}/akcija" onsubmit="var r=prompt('Razlog zavrnitve (neobvezno):', ''); if(r===null) return false; this.reason.value=r;"><input type="hidden" name="reason"><button name="action" value="zavrnjena" class="{{ 'on' if c.state == 'zavrnjena' }}" title="Zavrni">✕</button></form>
+{% if c.state != 'nova' %}<form method="post" action="/prilike/{{ c.property_id }}/akcija"><button name="action" value="nova" title="Ponastavi">↺</button></form>{% endif %}
+</div>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">Ni priložnosti za te filtre.</td></tr>{% endfor %}
+</tbody></table>{% if total > rows|length %}<p class="small muted">Prikazanih {{ rows|length }} od {{ total }} – zoži filtre.</p>{% endif %}</div>
 {% endblock %}
