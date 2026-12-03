@@ -108,6 +108,8 @@ def run_agent(key, run_trigger="rocno", **params):
             except Exception as e:  # noqa: BLE001
                 db.conn.rollback()
                 status, error = "napaka", f"{e!r}\n{traceback.format_exc()[-1500:]}"
+                print(f"[agent {key}] NAPAKA: {error}", flush=True)
+            print(f"[agent {key}] {status}: {(summary or '')[:1500]}", flush=True)
             store.update(db, "agent_runs", run_id, {
                 "status": status, "finished_at": now_iso(), "summary": summary[:4000],
                 "cost_usd": ai.cost_usd(), "error": error})
@@ -176,6 +178,7 @@ def run_deal_finder(db, cfg, **_):
         except Exception as e:  # noqa: BLE001
             db.conn.rollback()
             lines.append(f"{name}: NAPAKA {e!r}")
+        print(f"[deal_finder] {lines[-1][:300]}", flush=True)
     for fname, src, n, stats in import_pending(db, ingest, now_iso):
         lines.append(f"ročni uvoz {fname} ({src}): {n} oglasov")
     lines.append(f"ocenjenih objektov: {scoring.score_all(db)}")
@@ -192,6 +195,7 @@ def run_deal_finder(db, cfg, **_):
                 try:
                     review_property(db, c["property_id"], read_listing=False)
                 except Exception as e:  # noqa: BLE001
+                    db.conn.rollback()
                     lines.append(f"ocena #{c['property_id']}: NAPAKA {e!r}")
     if datetime.now(TZ).weekday() in (cfg.get("digest_days") or []):
         try:
