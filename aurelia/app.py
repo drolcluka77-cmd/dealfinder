@@ -164,6 +164,7 @@ async def dashboard(request, db):
             "ozji": db.one("SELECT COUNT(*) AS n FROM opp_state WHERE status = 'ozji'")["n"],
             "projekti": db.one("SELECT COUNT(*) AS n FROM projects WHERE stage NOT IN ('zakljuceno','opusceno')")["n"],
         },
+        "auction_months": opps.auctions_by_month(db),
     }
     return render(request, "dashboard.html", **ctx)
 
@@ -177,7 +178,7 @@ async def opportunities(request, db):
     f = {"view": qp.get("view") if qp.get("view") in opps.VIEWS else "pregled",
          "country": qp.get("country", ""), "q": qp.get("q", "").strip(), "source": qp.get("source", ""),
          "pmin": parse_num(qp.get("pmin")), "pmax": parse_num(qp.get("pmax")),
-         "auction": qp.get("auction") == "1", "verdict": qp.get("verdict", ""), "new": qp.get("new") == "1",
+         "auction": qp.get("auction") == "1", "full": qp.get("full") == "1", "verdict": qp.get("verdict", ""), "new": qp.get("new") == "1",
          "since": seen_mark}
     rows, counts = opps.query(db, tab, f)
     sort = qp.get("sort", "ocena")

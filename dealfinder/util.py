@@ -47,6 +47,16 @@ def to_float(v):
         return None
 
 
+def share_is_explicit_full(share):
+    """True samo, če je delež izrecno celoten: '1/1', '2/2', 'celota', '1/1 (celota)'."""
+    if not share:
+        return False
+    if re.search(r"celot|cijel|intero|100\s*%", str(share), re.I):
+        return True
+    m = re.match(r"\s*(\d+)\s*/\s*(\d+)", str(share))
+    return bool(m and m.group(1) == m.group(2))
+
+
 def share_is_full(share):
     if not share:
         return True

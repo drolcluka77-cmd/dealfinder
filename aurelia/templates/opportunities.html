@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-{% macro qs(over) %}{% set d = {'tab': tab, 'view': f.view, 'country': f.country, 'q': f.q, 'source': f.source, 'pmin': (f.pmin|int if f.pmin else ''), 'pmax': (f.pmax|int if f.pmax else ''), 'auction': ('1' if f.auction else ''), 'verdict': f.verdict, 'new': ('1' if f.new else ''), 'sort': sort} %}{% for k, v in over.items() %}{% set _ = d.update({k: v}) %}{% endfor %}?{% for k, v in d.items() if v %}{{ k }}={{ v|urlencode }}{{ '&' if not loop.last }}{% endfor %}{% endmacro %}
+{% macro qs(over) %}{% set d = {'tab': tab, 'view': f.view, 'country': f.country, 'q': f.q, 'source': f.source, 'pmin': (f.pmin|int if f.pmin else ''), 'pmax': (f.pmax|int if f.pmax else ''), 'auction': ('1' if f.auction else ''), 'full': ('1' if f.full else ''), 'verdict': f.verdict, 'new': ('1' if f.new else ''), 'sort': sort} %}{% for k, v in over.items() %}{% set _ = d.update({k: v}) %}{% endfor %}?{% for k, v in d.items() if v %}{{ k }}={{ v|urlencode }}{{ '&' if not loop.last }}{% endfor %}{% endmacro %}
 <style>
 .opp td{padding:9px 8px}.opp tr.st-zanimiva{background:#f6fbf8}.opp tr.st-ozji,.opp tr.st-projekt{background:#fffaf0}
 .acts{display:flex;gap:4px}.acts button{padding:3px 8px;font-size:13px;background:#fff;color:var(--ink);border:1px solid var(--line)}
@@ -24,7 +24,7 @@
 <div><label>Vir</label><select name="source"><option value="">vsi</option>{% for s in sources %}<option {{ 'selected' if f.source == s }}>{{ s }}</option>{% endfor %}</select></div>
 <div><label>AI verdikt</label><select name="verdict"><option value="">vsi</option>{% for k, v in VERDICTS.items() %}<option value="{{ k }}" {{ 'selected' if f.verdict == k }}>{{ v }}</option>{% endfor %}</select></div>
 <div><label>Razvrsti</label><select name="sort">{% for k, v in [('ocena','po oceni'),('novo','najnovejše'),('cena','najcenejše'),('eur_m2','€/m²'),('drazba','rok dražbe')] %}<option value="{{ k }}" {{ 'selected' if sort == k }}>{{ v }}</option>{% endfor %}</select></div>
-<div style="min-width:auto"><label><input type="checkbox" name="auction" value="1" style="width:auto" {{ 'checked' if f.auction }}> samo dražbe</label><label><input type="checkbox" name="new" value="1" style="width:auto" {{ 'checked' if f.new }}> samo nove</label></div>
+<div style="min-width:auto"><label><input type="checkbox" name="auction" value="1" style="width:auto" {{ 'checked' if f.auction }}> samo dražbe</label><label><input type="checkbox" name="new" value="1" style="width:auto" {{ 'checked' if f.new }}> samo nove</label><label><input type="checkbox" name="full" value="1" style="width:auto" {{ 'checked' if f.full }}> samo delež 1/1</label></div>
 <div style="min-width:auto"><button>Filtriraj</button> <a href="?tab={{ tab }}" class="small">počisti</a></div></form>
 
 <div class="card"><table class="opp"><thead><tr><th>Ocena</th><th>Priložnost</th><th class="right">Cena</th><th class="right">{{ 'Parcela' if tab == 'land' else 'Objekt' }}</th><th>Signali</th><th>AI</th><th>Odločitev</th></tr></thead><tbody>
@@ -38,6 +38,7 @@
 <td class="right nowrap"><div class="big">{{ c.price|eur }}</div>{% if c.eur_m2 %}<div class="small">{{ c.eur_m2|num }} €/m²</div>{% endif %}{% if c.discount %}<div class="small" style="color:var(--acc)">−{{ (c.discount*100)|round|int }} % pod oceno</div>{% endif %}</td>
 <td class="right nowrap">{% if tab == 'land' %}{{ (c.land_m2 or c.area_m2)|num }} m²{% else %}{{ c.area_m2|num }} m²<div class="small muted">zem. {{ c.land_m2|num }}</div>{% endif %}</td>
 <td class="small">{% if c.auction_in is not none and c.auction_in >= 0 %}<span class="tag t-auc {{ 'soon' if c.auction_in <= 14 }}">dražba čez {{ c.auction_in }} d</span><br>{% elif c.is_forced_sale %}<span class="tag t-auc">dražba{% if c.sale_round %} {{ c.sale_round }}. krog{% endif %}</span><br>{% endif %}
+{% if c.share_full %}<span class="tag v-zanimivo">delež 1/1</span><br>{% elif c.share_partial %}<span class="tag v-ni">delež {{ c.share }}</span><br>{% endif %}
 {% if c.drop_pct %}<span class="tag t-drop">↓ {{ (c.drop_pct*100)|round|int }} %{% if c.drop_n > 1 %} ({{ c.drop_n }}×){% endif %}</span><br>{% endif %}
 {% if c.days_on_market is not none %}<span class="muted">{{ c.days_on_market }} dni na trgu</span>{% endif %}</td>
 <td>{% if c.ai_verdict %}<span class="tag v-{{ c.ai_verdict.split()[0] }}">{{ VERDICTS.get(c.ai_verdict) }}</span>{% else %}<form method="post" action="/prilike/{{ c.property_id }}/akcija" class="inline"><input type="hidden" name="action" value="ocena"><button class="sec small" style="padding:2px 7px" title="AI oceni to priložnost" {{ 'disabled' if not ai_on }}>🤖</button></form>{% endif %}</td>

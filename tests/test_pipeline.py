@@ -388,3 +388,9 @@ def test_aisweep_to_listings_and_json():
     assert ls[0].url == "https://www.casa.it/vendita/123" and ls[0].price == 250000
     assert ls[0].source == "ai:casa" and ls[0].extra["country"] == "IT"
     assert ai.extract_json('{"a": [1, 2]}') == {"a": [1, 2]}
+
+
+def test_full_share_bonus():
+    from dealfinder.util import share_is_explicit_full
+    assert share_is_explicit_full("1/1") and share_is_explicit_full("1/1 (celota)") and share_is_explicit_full("celota")
+    assert not share_is_explicit_full(None) and not share_is_explicit_full("1/2")

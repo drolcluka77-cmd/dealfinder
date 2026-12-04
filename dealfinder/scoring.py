@@ -5,7 +5,7 @@ import statistics
 from datetime import datetime, timezone
 
 from . import config, hotelfit, landfit
-from .util import norm_text, now_iso, parse_iso, share_is_full
+from .util import norm_text, now_iso, parse_iso, share_is_explicit_full, share_is_full
 
 
 def _has_kw(text, words):
@@ -121,6 +121,11 @@ def score_property(listings, events, medians, now=None):
                 add(15, f"€/m² {r:.0%} mediane kraja")
             elif r < 0.75:
                 add(8, f"€/m² {r:.0%} mediane kraja")
+
+    # celoten lastniški delež na dražbi je velika prednost (brez solastnikov in predkupnih zapletov)
+    if any(l.get("is_forced_sale") for l in active) and any(share_is_explicit_full(l.get("share")) for l in active) \
+            and all(share_is_full(l.get("share")) for l in active):
+        add(15, "celoten delež 1/1")
 
     # kazni
     if any(not share_is_full(l.get("share")) for l in active):

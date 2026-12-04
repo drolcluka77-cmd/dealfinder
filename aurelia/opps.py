@@ -4,6 +4,7 @@ import re
 from datetime import date, datetime, timezone
 
 from dealfinder import scoring
+from dealfinder.util import share_is_explicit_full, share_is_full
 from dealfinder.util import now_iso
 
 STATUSES = {"nova": "Nova", "zanimiva": "Zanimiva", "ozji": "Ožji izbor", "zavrnjena": "Zavrnjena"}
@@ -105,6 +106,8 @@ def enrich(db, rows, tab):
         r["drop_pct"] = (1 - r["price"] / orig) if orig and r.get("price") and orig > r["price"] else None
         r["days_on_market"] = _days_between(ex.get("listed_at") or r.get("first_seen"), today)
         r["auction_in"] = -_days_between(r.get("auction_date"), today) if r.get("auction_date") else None
+        r["share_full"] = share_is_explicit_full(r.get("share"))
+        r["share_partial"] = not share_is_full(r.get("share"))
         r["resurfaced"] = bool(r["state"] == "zavrnjena" and st.get("price_at") and r.get("price")
                                and r["price"] <= st["price_at"] * (1 - RESURFACE_DROP))
     return rows
@@ -128,6 +131,8 @@ def query(db, tab, f):
             continue
         if f.get("auction") and not r.get("is_forced_sale"):
             continue
+        if f.get("full") and not r.get("share_full"):
+            continue
         if f.get("verdict") and r.get("ai_verdict") != f["verdict"]:
             continue
         if f.get("new") and since and (r.get("first_seen") or "") < since:
@@ -140,3 +145,20 @@ def query(db, tab, f):
         if f["view"] == "vse" or f["view"] == view:
             out.append(r)
     return out, counts
+
+
+def auctions_by_month(db, months=12):
+    """Število novih dražb (prisilnih prodaj), ki jih je Deal Finder prvič opazil, po mesecih in državah."""
+    rows = db.all(
+        "SELECT SUBSTR(l.first_seen, 1, 7) AS m, l.source, COUNT(*) AS n FROM listings l "
+        "WHERE l.is_forced_sale = 1 OR l.is_forced_sale = TRUE GROUP BY 1, 2 ORDER BY 1"
+        if db.kind == "sqlite" else
+        "SELECT SUBSTR(l.first_seen, 1, 7) AS m, l.source, COUNT(*) AS n FROM listings l "
+        "WHERE l.is_forced_sale GROUP BY 1, 2 ORDER BY 1")
+    out = {}
+    for r in rows:
+        c = SOURCE_COUNTRY.get(r["source"], "drugo")
+        out.setdefault(r["m"], {}).setdefault(c, 0)
+        out[r["m"]][c] += r["n"]
+    keys = sorted(out)[-months:]
+    return [(k, out[k], sum(out[k].values())) for k in keys]

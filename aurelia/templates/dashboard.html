@@ -22,6 +22,10 @@
   {% else %}<tr><td class="muted">Ni odprtih procesov.</td></tr>{% endfor %}</tbody></table><a class="small" href="/procesi">Vsi procesi →</a></div>
   <div class="card"><h2>Aktivni projekti</h2><table><tbody>{% for p in projects %}<tr><td><a href="/projekti/{{ p.id }}">{{ p.name }}</a><div class="small muted">{{ PROJECT_KINDS.get(p.kind) }} · {{ p.location or '' }}</div></td><td>{{ status_pill(p.stage, PROJECT_STAGES) }}</td></tr>{% else %}<tr><td class="muted">Še ni projektov. Ustvari jih iz priložnosti ali na strani Projekti.</td></tr>{% endfor %}</tbody></table></div>
   <div class="card"><h2>Zadnji zagoni agentov</h2><table><tbody>{% for r in runs %}<tr><td><a href="/agenti/zagon/{{ r.id }}">{{ AGENT_DEFS.get(r.agent_key, {}).get('name', r.agent_key) }}</a><div class="small muted">{{ r.started_at|dt }} UTC · {{ r.run_trigger }}</div></td><td>{{ status_pill(r.status, {'ok':'OK','running':'teče','napaka':'napaka','preskoceno':'preskočeno'}) }}</td><td class="small right">{{ '%.3f'|format(r.cost_usd or 0) }} $</td></tr>{% else %}<tr><td class="muted">Agenti še niso tekli.</td></tr>{% endfor %}</tbody></table></div>
+  <div class="card"><h2>Nove dražbe po mesecih</h2>
+  {% set mx = (auction_months|map(attribute=2)|max) if auction_months else 1 %}
+  <table><tbody>{% for m, by, n in auction_months %}<tr><td class="nowrap small">{{ m }}</td><td style="width:60%"><div style="background:var(--acc);height:10px;border-radius:5px;width:{{ (n / mx * 100)|round }}%"></div></td><td class="right"><b>{{ n }}</b></td><td class="small muted">{% for c, k in by.items() %}{{ c }} {{ k }} {% endfor %}</td></tr>{% else %}<tr><td class="muted">Še ni podatkov.</td></tr>{% endfor %}</tbody></table>
+  <p class="small muted">Šteje dražbe, ko jih Deal Finder prvič opazi (od 27. 11. 2026). Prvi mesec vsebuje tudi vse dražbe, ki so takrat že tekle.</p></div>
   <div class="card"><h2>Zadnje dogajanje</h2>{{ feed(activity) }}</div>
 </div>
 {% endblock %}
