@@ -151,10 +151,7 @@ def auctions_by_month(db, months=12):
     """Število novih dražb (prisilnih prodaj), ki jih je Deal Finder prvič opazil, po mesecih in državah."""
     rows = db.all(
         "SELECT SUBSTR(l.first_seen, 1, 7) AS m, l.source, COUNT(*) AS n FROM listings l "
-        "WHERE l.is_forced_sale = 1 OR l.is_forced_sale = TRUE GROUP BY 1, 2 ORDER BY 1"
-        if db.kind == "sqlite" else
-        "SELECT SUBSTR(l.first_seen, 1, 7) AS m, l.source, COUNT(*) AS n FROM listings l "
-        "WHERE l.is_forced_sale GROUP BY 1, 2 ORDER BY 1")
+        "WHERE COALESCE(l.is_forced_sale, 0) = 1 GROUP BY 1, 2 ORDER BY 1")
     out = {}
     for r in rows:
         c = SOURCE_COUNTRY.get(r["source"], "drugo")
